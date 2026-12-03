@@ -1,0 +1,29 @@
+name: job-digest
+
+# Daily HN/YC intern + junior + voice-AI postings, emailed to Shaurya.
+# Script: scripts/job_digest.py (stdlib only, no installs). Sends nothing on a
+# day with zero matches. JOBS_DIGEST_TO is optional: without it the digest goes
+# to GMAIL_ADDRESS (the outreach inbox).
+on:
+  schedule:
+    - cron: '0 3 * * *'   # 8:30am IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Send digest
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          JOBS_DIGEST_TO: ${{ secrets.JOBS_DIGEST_TO }}
+        run: python scripts/job_digest.py
