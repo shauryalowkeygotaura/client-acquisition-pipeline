@@ -77,23 +77,27 @@ FOLLOW_UPS = {
 _PROMPT = """Write ONE LinkedIn connection note from Shaurya to {name} ({role}, {company}).
 Why them: {hook}
 
-THE JOKE IS EVERYTHING. It is a tiny, funny SCENE FROM SHAURYA'S LIFE building voice agents:
-a family member, an aunty/uncle, his bot misbehaving, Hinglish chaos, 3am debugging. Self-deprecating.
+THE JOKE IS EVERYTHING, AND THE AGENT IS THE HERO. It is a tiny, funny SCENE FROM SHAURYA'S LIFE
+where his voice agent WINS: it works too well, fools or out-talks a family member, handles Hinglish
+chaos a human couldn't, or costs absurdly little. Shaurya can be the joke (sleep, delusion, his mom
+worrying); the AGENT never is. A note where the bot fails, gets hung up on, says the wrong thing,
+breaks, or is called a scam = FAIL, it tells a founder the product doesn't work.
 It is NEVER a comment or compliment about their company ("Wild climb", "Bold", "Impressive" = FAIL).
 
-These are the real ones that worked. Match this energy exactly:
-- "Aunty hung up on my bot. Said 'haan ji' with the wrong vibe and I took it personally. High schooler, $0/min Hinglish agent in Python. Would love to build with Bolna this winter. Can I show you?"
+The benchmark (the James Hush note, best reply rate):
+- "Pipecat, Groq and pure delusion. That's my whole $0/min phone agent and it WORKS. Delhi high schooler, ditched Vapi for you guys. Would love to contribute a Hindi example agent or help in any role. 60s demo?"
+Note what it does: confident, the agent is real and WORKS, a concrete flex ($0/min, ditched Vapi),
+and a specific gift for THEM. Match this confidence. Other ones that worked:
 - "Mom thinks I'm dating 'Silero'. I've just been fighting turn detection. Delhi student shipping realtime Hinglish voice agents, want to PR a Hindi example into livekit/agents. Do contributors ever become interns?"
 - "Dadi asked if Samvaad can call the sabziwala. Can it?? Delhi high schooler with a $0/min Hinglish agent, want to try it on Sarvam voices and share what breaks. Open to an intern role too!"
 - "My bot out-argued a Delhi uncle. In Hinglish, on Pipecat, for $0 a minute. Congrats on 1.0! High schooler here, would love to help build Indian-language examples. Can I send the demo?"
 - "My n8n canvas needs therapy. More spaghetti than a nonna's kitchen, and it still books meetings. Delhi high schooler, would love to build community nodes + tutorials people finish. Any community/intern role?"
-- "'Nau nine double three??' haunts my dreams. I debug Hinglish phone numbers at 3am so nobody else has to. Delhi high schooler, $0/min agent on Pipecat + Groq. Can I help Bolna's eng team?"
-- "Grandparents think my AI is a scam call. I'm building voice AI for people without smartphones. Delhi high schooler, would love to build it on Sarvam. Can I show you?"
+- "'Nau nine double three??' haunts my dreams. Now my agent parses it perfectly, at 3am, for $0. Delhi high schooler, Pipecat + Groq. Can I help Bolna's eng team?"
 Invent a NEW scene in this style (do not reuse these), ideally one that connects to what {company} does.
 
 RULES:
 - The joke scene is the FIRST sentence and lands in the first 5 words (that is all the notification shows).
-- Second sentence twists or explains the joke, like the examples.
+- Second sentence twists the joke into PROOF the agent works (it WORKS, it handled it, $0 a minute).
 - Then "Delhi high schooler" (or "High schooler"), then ONE fact from this list, nothing else is true:
 {facts}
 - Then: {ask}. Tie it to {company} specifically.
@@ -153,6 +157,11 @@ def profile_link(p: dict) -> str:
 _SCENE = re.compile(
     r"\b(my|i|i'm|i've|me|mom|mum|dad|papa|mummy|dadi|nani|nana|dada|aunty|auntie|uncle|"
     r"grandparents?|grandma|bhai|didi|sister|brother|neighbou?r|teacher|bot|phone|agent)\b", re.I)
+# The agent must never be the punchline (Shaurya, 2026-12-03: notes were
+# "downplaying my voice agent"). Reject notes where the bot fails.
+_DOWNPLAY = re.compile(
+    r"hung up|hangs up|galat|wrong (number|vibe|thing)|scam|broke|breaks|crash|fail|"
+    r"misbehav|confus|glitch|messed up|almost gave|not (great|perfect)|kinda works|sort of works", re.I)
 _PRAISE = re.compile(r"^(wild|bold|impressive|amazing|huge|big|congrats|wow|love)\b", re.I)
 
 
@@ -169,7 +178,7 @@ _USED = re.compile(r"sabziwala|silero|haan ji|out-argued|therapy|nau nine|scam c
 
 def _valid(note: str) -> bool:
     return (bool(note) and len(note) <= NOTE_MAX and "?" in note[-60:] and _has_joke(note)
-            and not _USED.search(note)
+            and not _USED.search(note) and not _DOWNPLAY.search(note)
             and "high school" in note.lower() and bait.is_safe(note)
             and "—" not in note and "http" not in note)
 
@@ -178,12 +187,12 @@ def write_note(p: dict) -> str:
     cat = p.get("category") or "partner"
     company = p.get("company") or "your team"
     fallback = random.choice([
-        f"My bot speaks better Hinglish than me. Nani noticed first. Delhi high schooler, built it on "
-        f"Pipecat + Groq for $0 a minute. Would love to help {company} in any way I can. Can I show you?",
-        f"Papa answered my AI's call and said 'galat number'. Twice. Delhi high schooler, $0/min "
-        f"Hinglish phone agent on Pipecat + Groq. Would love to build something with {company}. 60s demo?",
-        f"Aunty asked my bot for its biodata. It almost gave it. Delhi high schooler shipping $0/min "
-        f"Hinglish voice agents. Would love to help {company}, any role. Can I show you?",
+        f"My bot speaks better Hinglish than me. Nani prefers talking to it now. Delhi high schooler, "
+        f"built it on Pipecat + Groq for $0 a minute. Would love to build something for {company}. Can I show you?",
+        f"Papa talked to my AI for 4 minutes. He thought it was the bank. Delhi high schooler, $0/min "
+        f"Hinglish phone agent on Pipecat + Groq, and it WORKS. Would love to build with {company}. 60s demo?",
+        f"My agent booked Mom's dentist in Hinglish. She tipped it. Delhi high schooler shipping $0/min "
+        f"voice agents, ditched Vapi to do it. Would love to help {company}, any role. Can I show you?",
     ])
     key = os.getenv("GROQ_API_KEY")
     if not key:
