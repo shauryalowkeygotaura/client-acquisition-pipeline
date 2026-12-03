@@ -4,9 +4,9 @@ name: job-digest
 # Script: scripts/job_digest.py (stdlib only, no installs). Sends nothing on a
 # day with zero matches. JOBS_DIGEST_TO is optional: without it the digest goes
 # to GMAIL_ADDRESS (the outreach inbox).
+# Cron OFF 2026-12-03: replaced by the private job-hunt repo's daily cloud agent
+# (hand-picked jobs + tailored resumes). Manual runs still work.
 on:
-  schedule:
-    - cron: '0 3 * * *'   # 8:30am IST daily
   workflow_dispatch:
 
 permissions:
