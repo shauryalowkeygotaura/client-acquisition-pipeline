@@ -1,6 +1,6 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-03T11:49:41Z",
+  "ts": "2026-12-04T06:09:05Z",
   "sending": {
     "paused": false
   },
@@ -19,6 +19,6 @@
   "waiting": 1,
   "gate_blocks": 5,
   "encrypted": "desk.enc.json",
-  "people_queued": 6,
+  "people_queued": 1,
   "linkedin_queued": 0
 }
