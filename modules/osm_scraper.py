@@ -40,7 +40,18 @@ OVERPASS_URL = os.getenv("OVERPASS_URL", "https://overpass-api.de/api/interprete
 _USER_AGENT = "client-acquisition-pipeline/1.0 (lead research; contact via website)"
 _TIMEOUT_S = int(os.getenv("OVERPASS_TIMEOUT_S", "60"))
 _SLEEP_BETWEEN_QUERIES_S = float(os.getenv("OVERPASS_SLEEP_S", "1.5"))
-_MAX_PER_NICHE = int(os.getenv("OSM_MAX_PER_NICHE", "80"))
+# Was 80. With an unordered cap, Overpass returned the SAME first 80 elements
+# every run, so by Dec 2026 every run was "2105 found, 0 new": the contactable
+# ones were already in Sheets and the rest had no phone/site. Now the query asks
+# only for contactable elements (_CONTACT_FILTER) and the cap is high enough to
+# reach past the ones already saved.
+_MAX_PER_NICHE = int(os.getenv("OSM_MAX_PER_NICHE", "1000"))
+# Fallback mirror when the main instance 502s/504s (it did on 2026-12-10).
+OVERPASS_MIRROR = os.getenv("OVERPASS_MIRROR", "https://overpass.kumi.systems/api/interpreter")
+# Overpass regex-key filter: element has at least one tag the pipeline can act on.
+_CONTACT_KEYS = ("phone", "mobile", "website", "email",
+                 "contact:phone", "contact:mobile", "contact:website", "contact:email")
+_CONTACT_FILTER = '[~"^(' + "|".join(re.escape(k) for k in _CONTACT_KEYS) + ')$"~"."]'
 
 # Aggregator / platform domains that are not the business's own site.
 _DIRECTORY_DOMAINS = (
@@ -117,7 +128,9 @@ def _own_website(website: str | None) -> str | None:
 
 def _build_query(city: str, filters: list[str]) -> str:
     area = _area_name(city).replace('"', "")
-    body = "\n  ".join(filters)
+    # Every filter is a fixed literal from OSM_NICHE_FILTERS ending in
+    # "(area.a);"; the contact filter is spliced in just before the area clause.
+    body = "\n  ".join(f.replace("(area.a);", f"{_CONTACT_FILTER}(area.a);") for f in filters)
     # Match an administrative boundary by name, then pull the elements inside it.
     return (
         f'[out:json][timeout:{_TIMEOUT_S}];\n'
@@ -127,14 +140,31 @@ def _build_query(city: str, filters: list[str]) -> str:
     )
 
 
-def _post_overpass(query: str) -> list[dict]:
-    data = urllib.parse.urlencode({"data": query}).encode()
-    req = urllib.request.Request(
-        OVERPASS_URL, data=data, headers={"User-Agent": _USER_AGENT}
-    )
+def _post_once(url: str, data: bytes) -> list[dict]:
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": _USER_AGENT})
     with urllib.request.urlopen(req, timeout=_TIMEOUT_S + 10) as resp:
-        payload = json.load(resp)
+        if resp.status != 200:
+            raise RuntimeError(f"Overpass HTTP {resp.status}")
+        try:
+            payload = json.load(resp)
+        except ValueError as e:
+            raise RuntimeError(f"Overpass returned non-JSON: {e}") from e
+    if not isinstance(payload, dict):
+        raise RuntimeError("Overpass returned an unexpected payload")
     return payload.get("elements", []) or []
+
+
+def _post_overpass(query: str) -> list[dict]:
+    """Main instance first; on any failure, one try on the mirror."""
+    data = urllib.parse.urlencode({"data": query}).encode()
+    try:
+        return _post_once(OVERPASS_URL, data)
+    except Exception as first:
+        if not OVERPASS_MIRROR or OVERPASS_MIRROR == OVERPASS_URL:
+            raise
+        log.warning("Overpass main failed (%s); retrying on mirror", first)
+        time.sleep(_SLEEP_BETWEEN_QUERIES_S)
+        return _post_once(OVERPASS_MIRROR, data)
 
 
 def _to_lead(el: dict, city: str, niche: str) -> dict | None:
@@ -157,7 +187,8 @@ def _to_lead(el: dict, city: str, niche: str) -> dict | None:
         return None
 
     website = _own_website(tags.get("website") or tags.get("contact:website"))
-    phone = (tags.get("phone") or tags.get("contact:phone") or "").strip()
+    phone = (tags.get("phone") or tags.get("contact:phone") or tags.get("mobile")
+             or tags.get("contact:mobile") or "").strip()
     email = (tags.get("email") or tags.get("contact:email") or "").strip()
     biz_type = tags.get("amenity") or tags.get("healthcare") or tags.get("shop") or ""
 

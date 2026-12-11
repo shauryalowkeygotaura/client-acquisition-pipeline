@@ -40,6 +40,14 @@ def _load_accounts() -> list[dict]:
     GMAIL_ACCOUNTS = JSON array:
         [{"address": "you@gmail.com", "password": "app-pw"}, ...]
 
+    A domain mailbox (OpenInbox on Cloudflare, sending through Brevo/Resend)
+    adds its relay, e.g.
+        {"address": "shaurya@yourdomain.in", "password": "<smtp key>",
+         "smtp_host": "smtp-relay.brevo.com", "smtp_port": 587,
+         "login": "<brevo smtp login>"}
+    Replies land in OpenInbox, which forwards a copy to Gmail, so the IMAP
+    reply loop keeps working unchanged.
+
     Falls back to the original GMAIL_ADDRESS + GMAIL_APP_PASSWORD pair
     so existing setups keep working without any config change.
     """
@@ -58,6 +66,26 @@ def _load_accounts() -> list[dict]:
     if addr and pwd:
         return [{"address": addr, "password": pwd}]
     return []
+
+
+# Relays an account may name. Whitelist, not free text: a typo'd or injected
+# host must not receive the SMTP password.
+_ALLOWED_SMTP_HOSTS = {"smtp.gmail.com", "smtp-relay.brevo.com", "smtp.resend.com",
+                       "in-v3.mailjet.com"}
+
+
+def _smtp_target(acct: dict) -> tuple[str, int, str]:
+    """(host, port, login) for an account. Gmail when nothing is set."""
+    host = str(acct.get("smtp_host") or SMTP_HOST).strip().lower()
+    if host not in _ALLOWED_SMTP_HOSTS:
+        raise smtplib.SMTPException(f"smtp_host {host!r} is not an allowed relay")
+    try:
+        port = int(acct.get("smtp_port") or SMTP_PORT)
+    except (TypeError, ValueError):
+        port = SMTP_PORT
+    if port not in (25, 587, 2525):
+        raise smtplib.SMTPException(f"smtp_port {port} is not a STARTTLS port")
+    return host, port, str(acct.get("login") or acct["address"])
 
 
 def _pick_account(accounts: list[dict]) -> dict | None:
@@ -274,9 +302,10 @@ def send(
     sent_message_id = msg["Message-ID"]
 
     try:
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+        host, port, login = _smtp_target(acct)
+        with smtplib.SMTP(host, port, timeout=30) as server:
             server.starttls()
-            server.login(acct["address"], acct["password"])
+            server.login(login, acct["password"])
             server.send_message(msg)
         _increment_count(acct["address"])
         # v3: record this send to the warmup tab. Best-effort — never blocks.
