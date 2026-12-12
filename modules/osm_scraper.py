@@ -46,8 +46,16 @@ _SLEEP_BETWEEN_QUERIES_S = float(os.getenv("OVERPASS_SLEEP_S", "1.5"))
 # only for contactable elements (_CONTACT_FILTER) and the cap is high enough to
 # reach past the ones already saved.
 _MAX_PER_NICHE = int(os.getenv("OSM_MAX_PER_NICHE", "1000"))
-# Fallback mirror when the main instance 502s/504s (it did on 2026-12-10).
-OVERPASS_MIRROR = os.getenv("OVERPASS_MIRROR", "https://overpass.kumi.systems/api/interpreter")
+# Fallback chain when the main instance 502s/504s (it did on 2026-12-10/11).
+# Probed 2026-12-12: kumi and private.coffee answer 200 with an HTML error page
+# (that is what "Overpass returned non-JSON" was on run 48863140343); mail.ru
+# answered JSON in 16 s. Comma-separated, tried in order, then main once more.
+OVERPASS_MIRRORS = [u.strip() for u in os.getenv(
+    "OVERPASS_MIRRORS",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter,"
+    "https://overpass.kumi.systems/api/interpreter",
+).split(",") if u.strip().startswith("https://")]
+_RETRY_MAIN_AFTER_S = float(os.getenv("OVERPASS_RETRY_MAIN_S", "15"))
 # Overpass regex-key filter: element has at least one tag the pipeline can act on.
 _CONTACT_KEYS = ("phone", "mobile", "website", "email",
                  "contact:phone", "contact:mobile", "contact:website", "contact:email")
@@ -155,16 +163,27 @@ def _post_once(url: str, data: bytes) -> list[dict]:
 
 
 def _post_overpass(query: str) -> list[dict]:
-    """Main instance first; on any failure, one try on the mirror."""
+    """Main instance, then each mirror, then main once more after a pause.
+
+    Raises the LAST error if every endpoint fails, so the caller logs it and
+    moves on to the next niche instead of the whole run dying.
+    """
     data = urllib.parse.urlencode({"data": query}).encode()
-    try:
-        return _post_once(OVERPASS_URL, data)
-    except Exception as first:
-        if not OVERPASS_MIRROR or OVERPASS_MIRROR == OVERPASS_URL:
-            raise
-        log.warning("Overpass main failed (%s); retrying on mirror", first)
-        time.sleep(_SLEEP_BETWEEN_QUERIES_S)
-        return _post_once(OVERPASS_MIRROR, data)
+    chain = [OVERPASS_URL] + [m for m in OVERPASS_MIRRORS if m != OVERPASS_URL]
+    last: Exception | None = None
+    for i, url in enumerate(chain + [OVERPASS_URL]):
+        if i == len(chain):
+            time.sleep(_RETRY_MAIN_AFTER_S)
+        elif i:
+            time.sleep(_SLEEP_BETWEEN_QUERIES_S)
+        try:
+            return _post_once(url, data)
+        except Exception as e:  # noqa: BLE001 - any endpoint failure -> next one
+            last = e
+            log.warning("Overpass %s failed (%s); trying next endpoint",
+                        urlparse(url).netloc, e)
+    assert last is not None
+    raise last
 
 
 def _to_lead(el: dict, city: str, niche: str) -> dict | None:
