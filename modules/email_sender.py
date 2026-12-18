@@ -98,7 +98,12 @@ def _pick_account(accounts: list[dict]) -> dict | None:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     best = None
     best_count = MAX_PER_ACCOUNT + 1
+    from . import sender_auth
     for acct in accounts:
+        # A domain without SPF, DKIM and DMARC lands in spam and drags its
+        # reputation down with it: never send from one.
+        if not sender_auth.usable(acct):
+            continue
         key = f"{acct['address']}|{today}"
         count = _send_counts.get(key, 0)
         # v3 warmup-adjusted cap
