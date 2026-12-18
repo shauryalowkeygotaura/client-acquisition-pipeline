@@ -1,19 +1,19 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-17T15:56:06Z",
+  "ts": "2026-12-18T15:53:41Z",
   "sending": {
     "paused": false
   },
   "funnel": {
-    "found": 773,
-    "contacted": 49,
+    "found": 812,
+    "contacted": 51,
     "replied": 1,
     "interested": 1,
     "handoff": 1,
     "booked": 0,
     "client": 0
   },
-  "sent_14d": 0,
+  "sent_14d": 2,
   "bounced_14d": 0,
   "replied_14d": 0,
   "waiting": 1,

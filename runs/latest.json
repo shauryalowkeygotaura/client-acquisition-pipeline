@@ -1,11 +1,11 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-17T15:56:05Z",
+  "ts": "2026-12-18T15:53:40Z",
   "mode": "replies",
   "status": "ok",
   "summary": "0 new replies (handed to Shaurya), 0 email follow-ups, 0 opt-outs",
   "metrics": {
-    "inbox_msgs": 261,
+    "inbox_msgs": 312,
     "replies_handled": 0,
     "replies_new": 0,
     "optouts": 0,
