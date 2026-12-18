@@ -17,6 +17,8 @@ from serpapi import GoogleSearch
 
 from config import LLM_BASE_URL, LLM_MODEL
 
+from . import site_signals
+
 log = logging.getLogger(__name__)
 
 FIRECRAWL_API_KEY = os.getenv("FIRECRAWL_API_KEY")
@@ -131,6 +133,11 @@ def run(data: dict) -> dict:
     news_text = _search_company_news(company_name, location)
 
     hooks = _extract_hooks(profile_text, news_text, company_name, poster_name)
+
+    # No profile and no news: open with what their own website says.
+    if not hooks.get("person_hook") and not hooks.get("company_hook"):
+        fact = data.get("site_fact") or ""
+        hooks = {**hooks, "company_hook": fact, "site_line": site_signals.as_opener(fact)}
 
     if hooks.get("person_hook"):
         log.info("[PERSONALIZER] Person hook for %s: %s", company_name, hooks["person_hook"])

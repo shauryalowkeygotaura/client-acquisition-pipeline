@@ -27,7 +27,8 @@ def short_name(company: str, max_words: int = 3) -> str:
     # Stop at the first "ender" word after the distinctive part, so
     # "Sharma Dental Clinic Jaipur" -> "Sharma Dental Clinic" -> trimmed below.
     for i, w in enumerate(words):
-        if i >= 1 and w.lower().strip(".,'") in _ENDERS:
+        # "The Dental White Clinic": "the" is not the distinctive part.
+        if i >= (2 if words[0].lower() == "the" else 1) and w.lower().strip(".,'") in _ENDERS:
             words = words[: i + 1]
             break
     # A trailing generic "clinic" adds nothing a person would say.

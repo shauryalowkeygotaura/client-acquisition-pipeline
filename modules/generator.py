@@ -524,6 +524,36 @@ def _strip_tail(head: str) -> str:
     return "\n".join(lines).strip()
 
 
+# Anything the model says about their hours or their website.
+_SITE_CLAIM = re.compile(
+    r"\d\s*[ap]\.?m\b|\byour (?:web)?site\b|"
+    r"\byou(?:'re| are)? (?:close|closed|shut) (?:at|from|between|for|daily|every|all)\b", re.I)
+
+
+def pin_site_line(text: str, line: str) -> str:
+    """Say the website fact in our words, never the model's.
+
+    On 2026-12-16 a test generation turned "10am to 2pm and 5pm to 8pm" into
+    "You close at 2pm daily". Every sentence the model wrote about their hours
+    or site is dropped, and the checked line goes in after the school line.
+    """
+    if not text or not line:
+        return text
+    kept = []
+    for row in text.split("\n"):
+        parts = re.split(r"(?<=[.!?])\s+", row)
+        left = [p for p in parts if not _SITE_CLAIM.search(p)]
+        if left or not row.strip():
+            kept.append(" ".join(left))
+    at = next((i for i, row in enumerate(kept)
+               if re.search(r"student|school", row, re.I)), None)
+    if at is None:
+        kept = [line, ""] + kept
+    else:
+        kept[at + 1:at + 1] = ["", line]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
+
+
 def compose_email(head: str, company: str) -> str:
     short = names.short_name(company)
     offer = random.choice(_OFFER_BLOCKS).format(short=short)
@@ -554,7 +584,12 @@ def _guard_subject(result: dict) -> str:
 def run(data: dict) -> dict:
     result = generate(data)
     email_body, variant_id = _select_variant(result)
-    body = compose_email(email_body, result.get("company_name", ""))
+    # A real call to the clinic is the stronger opener, so it wins.
+    line = "" if result.get("call_check") else result.get("site_line") or ""
+    for field in ("linkedin_msg", "whatsapp_msg", "instagram_msg"):
+        if result.get(field):
+            result[field] = pin_site_line(result[field], line)
+    body = compose_email(pin_site_line(email_body, line), result.get("company_name", ""))
 
     # Pattern-interrupt subject + one-line apology as the very first line
     # (modules/bait.py). BAIT_SUBJECTS=0 falls back to the plain guarded subject.

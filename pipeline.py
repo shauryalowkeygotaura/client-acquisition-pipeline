@@ -130,6 +130,15 @@ CALL_CHECK_FIRST = os.getenv("CALL_CHECK_FIRST") == "1"
 SEND_CHECKED_MAX = int(os.getenv("SEND_CHECKED_MAX", "10"))
 AWAITING_CHECK = "awaiting_call_check"
 
+# Leads found outside office hours wait here for send_deferred() (2026-12-16).
+# GitHub starts this job hours late (19:25 to 05:01 IST in December), so most
+# runs finish outside the window. Those leads were saved, skipped, and then
+# deduped as "already in Sheets" by every later run: never emailed.
+AWAITING_WINDOW = "awaiting_send_window"
+# First-touch emails per IST day. Both senders count against it; if the scrape
+# and the hourly sender overlap the day can end a few over, never double-sent.
+SEND_DAILY_MAX = int(os.getenv("SEND_DAILY_MAX", "10"))
+
 
 def send_checked() -> int:
     """Email leads whose after-hours call check is done. Returns emails sent."""
@@ -169,17 +178,76 @@ def send_checked() -> int:
         if not ok:
             print(f"    [CALL CHECK] {company}: send failed, will retry next run")
             continue
-        now = datetime.now(timezone.utc).isoformat()
-        sheets_writer.update_field(slug, "email_sent", "TRUE")
-        sheets_writer.update_field(slug, "sent_at", now)
-        sheets_writer.update_field(slug, "message_id", msg_id)
-        sheets_writer.update_field(slug, "sender_account", sender)
-        sheets_writer.update_field(slug, "status", "sent")
-        sheets_writer.update_channel(slug, "email")
-        audit.append("email_sender", "send", slug, ok=True,
-                     detail={"channel": "email", "tier": "call_checked", "message_id": msg_id,
-                             "sender": sender})
+        _mark_emailed(slug, msg_id, sender, "call_checked")
         print(f"    [CALL CHECK] emailed {company} with its call-check opener")
+        sent_n += 1
+    return sent_n
+
+
+def _mark_emailed(slug: str, msg_id: str, sender: str, tier: str) -> None:
+    sheets_writer.update_field(slug, "email_sent", "TRUE")
+    sheets_writer.update_field(slug, "sent_at", datetime.now(timezone.utc).isoformat())
+    sheets_writer.update_field(slug, "message_id", msg_id)
+    sheets_writer.update_field(slug, "sender_account", sender)
+    sheets_writer.update_field(slug, "status", "sent")
+    sheets_writer.update_channel(slug, "email")
+    audit.append("email_sender", "send", slug, ok=True,
+                 detail={"channel": "email", "tier": tier, "message_id": msg_id, "sender": sender})
+
+
+def _emailed_today(leads: list[dict]) -> int:
+    ist = ZoneInfo("Asia/Kolkata")
+    today, n = datetime.now(ist).date(), 0
+    for lead in leads:
+        if lead.get("email_sent") != "TRUE":
+            continue
+        try:
+            at = datetime.fromisoformat(str(lead.get("sent_at") or ""))
+        except ValueError:
+            continue
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=timezone.utc)
+        n += at.astimezone(ist).date() == today
+    return n
+
+
+def send_deferred() -> int:
+    """Email leads that were found outside office hours, best score first.
+
+    Only .github/workflows/send.yml calls this. One caller, one concurrency
+    group: two jobs reading the sheet at once would email a clinic twice.
+    """
+    leads = sheets_writer.get_all_leads()
+    room = SEND_DAILY_MAX - _emailed_today(leads)
+    waiting = [x for x in leads
+               if x.get("status") == AWAITING_WINDOW and x.get("email_sent") != "TRUE"
+               and x.get("opted_out") != "yes" and x.get("email") and x.get("slug")]
+
+    def score(lead: dict) -> int:
+        try:
+            return int(lead.get("lead_score") or 0)
+        except ValueError:
+            return 0
+
+    print(f"  [DEFERRED] {len(waiting)} waiting, room for {max(room, 0)} more today")
+    sent_n = 0
+    for lead in sorted(waiting, key=score, reverse=True):
+        if sent_n >= room:
+            break
+        if not _in_send_window(lead.get("location", "")):
+            continue
+        company = lead.get("company_name", "")
+        ok_target, why = lead_gate.check(lead)
+        if not ok_target:
+            sheets_writer.update_field(lead["slug"], "status", "off_target")
+            print(f"    [DEFERRED] {company}: off-target ({why}), not sending")
+            continue
+        ok, msg_id, sender = email_sender.send(dict(lead))
+        if not ok:
+            print(f"    [DEFERRED] {company}: not sent, stays in the queue")
+            continue
+        _mark_emailed(lead["slug"], msg_id, sender, "deferred")
+        print(f"    [DEFERRED] emailed {company}")
         sent_n += 1
     return sent_n
 
@@ -194,6 +262,7 @@ def run():
     learned = learning.load()  # previous run's learned channel order (self-improving)
     total_saved = 0
     total_emailed = checked_sent  # call-checked sends count toward this run
+    emailed_before = _emailed_today(existing) - checked_sent
     total_linkedin = 0
     total_whatsapp = 0
     total_instagram = 0
@@ -381,6 +450,22 @@ def run():
                         except Exception as e:
                             print(f"  [OPTIMIZER] Failed: {e}")
 
+                slug = data["slug"]
+
+                # Hold for the after-hours call check (see CALL_CHECK_FIRST).
+                # Before the window check, or a lead found at night never gets held.
+                if CALL_CHECK_FIRST and data.get("phone") and data.get("email"):
+                    sheets_writer.update_field(slug, "status", AWAITING_CHECK)
+                    print(f"      [HOLD] {company}: waiting for the after-hours call check")
+                    continue
+
+                # ── Daily cap: the rest wait in the queue ─────────────────
+                if data.get("email") and emailed_before + total_emailed >= SEND_DAILY_MAX:
+                    if saved:
+                        sheets_writer.update_field(slug, "status", AWAITING_WINDOW)
+                    print(f"      [QUEUED] {company}: today's {SEND_DAILY_MAX} emails are used up")
+                    continue
+
                 # ── Timezone window check ─────────────────────────────────
                 location = data.get("location", "")
                 if not _in_send_window(location):
@@ -389,14 +474,9 @@ def run():
                           f"Run pipeline between 9am–6pm local time.")
                     audit.append("pipeline", "skip", company, ok=True,
                                  detail={"reason": "tz_window", "location": location or "unknown"})
-                    continue
-
-                slug = data["slug"]
-
-                # Hold for the after-hours call check (see CALL_CHECK_FIRST).
-                if CALL_CHECK_FIRST and data.get("phone") and data.get("email"):
-                    sheets_writer.update_field(slug, "status", AWAITING_CHECK)
-                    print(f"      [HOLD] {company}: waiting for the after-hours call check")
+                    if saved and data.get("email"):
+                        sheets_writer.update_field(slug, "status", AWAITING_WINDOW)
+                        print(f"      [QUEUED] {company}: will be emailed in office hours")
                     continue
 
                 sent = {"email": False, "linkedin": False,
@@ -705,6 +785,8 @@ if __name__ == "__main__":
             run_audit_verify()
         elif mode == "send-checked":
             print(f"Call-checked leads emailed: {send_checked()}")
+        elif mode == "send-deferred":
+            print(f"Deferred leads emailed: {send_deferred()}")
         else:
             run()
     except Exception as e:

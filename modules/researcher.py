@@ -8,9 +8,15 @@ import dns.resolver
 from firecrawl import FirecrawlApp
 from serpapi import GoogleSearch  # pip: google-search-results
 
+from . import site_reader, site_signals
+
 log = logging.getLogger(__name__)
 
 FIRECRAWL_API_KEY = os.getenv("FIRECRAWL_API_KEY")
+
+# Set on the first "out of credits" answer. The 2026-12-15 run asked 761 more
+# times after the first refusal.
+_firecrawl_spent = False
 
 
 def parse_domain(website: str) -> str | None:
@@ -302,10 +308,25 @@ def scrape_company(job: dict) -> dict:
         "linkedin_url": None,
         "instagram_handle": "",
         "scraped_details": "",
+        "website_text": "",
+        "site_fact": "",
         "tone": "professional",
     }
 
-    if website and FIRECRAWL_API_KEY:
+    # Free plain-HTTP read first; Firecrawl only for pages that need JavaScript.
+    global _firecrawl_spent
+    site = site_reader.read(website)
+    if site and site.readable:
+        research["scraped_details"] = site.text[:3000]
+        research["website_text"] = site.text
+        research["site_fact"] = site_signals.best_fact(site.text)
+        research.update(extract_structured_fields(site.text))
+        research["instagram_handle"] = extract_instagram_handle(site.html)
+        emails = (extract_emails_from_html(site.html) or extract_email_from_text(site.text)
+                  or extract_email_from_text(desc_text))
+        if emails:
+            research["email"] = emails[0]
+    elif website and FIRECRAWL_API_KEY and not _firecrawl_spent:
         try:
             app = FirecrawlApp(api_key=FIRECRAWL_API_KEY)
             result = app.scrape(website, formats=["markdown", "html"])
@@ -347,6 +368,9 @@ def scrape_company(job: dict) -> dict:
 
         except Exception as e:
             log.error("Firecrawl failed for %s (%s): %s", company_name, website, e)
+            if "insufficient credits" in str(e).lower():
+                _firecrawl_spent = True
+                log.error("Firecrawl is out of credits; not asking again this run")
             research["scraped_details"] = desc_text[:2000]
     else:
         research["scraped_details"] = desc_text[:2000]
