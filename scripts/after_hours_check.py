@@ -79,17 +79,41 @@ def preflight() -> None:
             "  winget install Google.PlatformTools\n"
             "then reopen the terminal so adb is on PATH."
         )
-    out = _adb(["devices"], use_shell=False)
-    devices = [l for l in out.splitlines()[1:] if l.strip().endswith("device")]
-    if not devices:
+    if not _devices():
+        wireless_connect()
+    if not _devices():
         sys.exit(
-            "No phone found by adb.\n"
-            "Fix: plug the phone in by USB, turn on Developer options > USB debugging,\n"
-            "and accept the 'Allow USB debugging' prompt on the phone. Then run `adb devices`."
+            "No phone found by adb (USB or Wi-Fi).\n"
+            "Fix, wireless (once): phone and PC on the same Wi-Fi, Developer options >\n"
+            "  Wireless debugging ON > 'Pair device with pairing code', then on the PC:\n"
+            "  adb pair <ip:port shown> <code>\n"
+            "Or plug in by USB with USB debugging on and accept the prompt."
         )
     probe = _adb(["shell", "content query --uri content://call_log/calls --projection date --sort 'date DESC' --where 'type=2'"])
     if "Error" in probe or "Permission" in probe:
         sys.exit(f"Phone call log is not readable over adb:\n{probe.strip()}")
+
+
+def _devices() -> list[str]:
+    out = _adb(["devices"])
+    return [l.split()[0] for l in out.splitlines()[1:] if l.strip().endswith("device")]
+
+
+# adb mdns lines look like: "adb-XYZ-abc  _adb-tls-connect._tcp  192.168.1.7:41235"
+_MDNS = re.compile(r"_adb-tls-connect\._tcp\.?\s+(\d{1,3}(?:\.\d{1,3}){3}):(\d{2,5})\b")
+
+
+def wireless_connect() -> None:
+    """Reach a phone already paired for Wireless debugging. Its port changes
+    every time Wireless debugging restarts, so find it by mDNS, never by a saved
+    port. Only IPv4:port values matched by _MDNS reach `adb connect`."""
+    for _ in range(3):
+        for ip, port in _MDNS.findall(_adb(["mdns", "services"])):
+            print(f"  connecting to phone over Wi-Fi at {ip}:{port}")
+            _adb(["connect", f"{ip}:{port}"], timeout=15)
+        if _devices():
+            return
+        time.sleep(5)
 
 
 def _adb(args: list[str], use_shell: bool = False, timeout: int = 30) -> str:
@@ -276,6 +300,16 @@ def cmd_run(args) -> None:
     print("Done. The next pipeline run emails these leads with their call-check line.")
 
 
+def cmd_nightly(args) -> None:
+    """Unattended run for Task Scheduler: check the phone first, so a night
+    with no phone on the Wi-Fi plans nothing and every lead simply waits."""
+    print(f"[{datetime.now(IST):%Y-%m-%d %H:%M}] nightly call check")
+    preflight()
+    cmd_plan(argparse.Namespace(n=args.n, window=args.window, auto=True))
+    if any(s["state"] == "planned" for s in load_plan()["slots"]):
+        cmd_run(argparse.Namespace(ring_seconds=args.ring_seconds))
+
+
 def cmd_status(_args) -> None:
     plan = load_plan()
     if not plan["slots"]:
@@ -295,8 +329,12 @@ def main() -> None:
     r = sub.add_parser("run")
     r.add_argument("--ring-seconds", type=int, default=30)
     sub.add_parser("status")
+    nt = sub.add_parser("nightly", help="hands-off: auto plan + auto dial (Task Scheduler)")
+    nt.add_argument("--n", type=int, default=5)
+    nt.add_argument("--window", default="20:40-22:10")
+    nt.add_argument("--ring-seconds", type=int, default=30)
     args = ap.parse_args()
-    {"plan": cmd_plan, "run": cmd_run, "status": cmd_status}[args.cmd](args)
+    {"plan": cmd_plan, "run": cmd_run, "status": cmd_status, "nightly": cmd_nightly}[args.cmd](args)
 
 
 if __name__ == "__main__":
