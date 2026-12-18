@@ -141,15 +141,21 @@ SEND_DAILY_MAX = int(os.getenv("SEND_DAILY_MAX", "10"))
 
 
 def send_checked() -> int:
-    """Email leads whose after-hours call check is done. Returns emails sent."""
+    """Email leads whose after-hours call check is done. Returns emails sent.
+
+    Only .github/workflows/send.yml calls this (before send_deferred, same
+    concurrency group), so two jobs can never email the same clinic. Counts
+    against SEND_DAILY_MAX like every other first touch.
+    """
     try:
         leads = sheets_writer.get_all_leads()
     except Exception as e:
         print(f"  [CALL CHECK] could not read sheet: {e}")
         return 0
+    room = min(SEND_CHECKED_MAX, SEND_DAILY_MAX - _emailed_today(leads))
     sent_n = 0
     for lead in leads:
-        if sent_n >= SEND_CHECKED_MAX:
+        if sent_n >= room:
             break
         if lead.get("status") != AWAITING_CHECK or not lead.get("call_check_at"):
             continue
@@ -219,8 +225,11 @@ def send_deferred() -> int:
     """
     leads = sheets_writer.get_all_leads()
     room = SEND_DAILY_MAX - _emailed_today(leads)
+    # With the call check switched off, leads it was holding join the normal
+    # queue instead of waiting forever for a call that will never happen.
+    queued = {AWAITING_WINDOW} if CALL_CHECK_FIRST else {AWAITING_WINDOW, AWAITING_CHECK}
     waiting = [x for x in leads
-               if x.get("status") == AWAITING_WINDOW and x.get("email_sent") != "TRUE"
+               if x.get("status") in queued and x.get("email_sent") != "TRUE"
                and x.get("opted_out") != "yes" and x.get("email") and x.get("slug")]
 
     def score(lead: dict) -> int:
@@ -254,15 +263,13 @@ def send_deferred() -> int:
 
 def run():
     print(f"[{datetime.now(timezone.utc).isoformat()}] Pipeline starting...")
-    # Leads checked last night go out first, inside office hours.
-    checked_sent = send_checked()
-    if checked_sent:
-        print(f"  [CALL CHECK] {checked_sent} call-checked lead(s) emailed")
+    # Call-checked leads are sent by send.yml (send-checked), not here: this
+    # job has no concurrency group, so sending them here too could double-send.
     existing = sheets_writer.get_all_leads()
     learned = learning.load()  # previous run's learned channel order (self-improving)
     total_saved = 0
-    total_emailed = checked_sent  # call-checked sends count toward this run
-    emailed_before = _emailed_today(existing) - checked_sent
+    total_emailed = 0
+    emailed_before = _emailed_today(existing)
     total_linkedin = 0
     total_whatsapp = 0
     total_instagram = 0

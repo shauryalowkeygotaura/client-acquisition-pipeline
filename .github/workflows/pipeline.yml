@@ -8,6 +8,7 @@ on:
 env:
   SENDING_PAUSED: ${{ vars.SENDING_PAUSED }}   # kill switch: gh variable set SENDING_PAUSED --body 1
   SEND_DAILY_MAX: ${{ vars.SEND_DAILY_MAX || '10' }}
+  CALL_CHECK_FIRST: ${{ vars.CALL_CHECK_FIRST }}   # hold phone leads for scripts/after_hours_check.py
   MAX_PER_ACCOUNT: ${{ vars.MAX_PER_ACCOUNT || '50' }}
   DESK_PASSPHRASE: ${{ secrets.DESK_PASSPHRASE }}   # encrypts runs/desk.enc.json
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

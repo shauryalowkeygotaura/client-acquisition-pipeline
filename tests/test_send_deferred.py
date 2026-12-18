@@ -66,3 +66,38 @@ def test_off_target_is_retired_not_sent(world):
 def test_a_failed_send_stays_queued(world):
     world["leads"], world["ok"] = [lead("a")], False
     assert pipeline.send_deferred() == 0 and world["fields"] == {}
+
+
+# ── after-hours call check (send_checked + the hold release) ────────────────
+def checked(slug, **kw):
+    return lead(slug, status=pipeline.AWAITING_CHECK, call_check_at="2026-12-19T15:10:00+00:00",
+                call_check="I called them at 8:40pm. It rang out.", **kw)
+
+
+@pytest.fixture
+def no_llm(monkeypatch):
+    monkeypatch.setattr(pipeline.generator, "run", lambda d: {**d, "email_subject": "s", "email_body": "b"})
+
+
+def test_checked_leads_respect_the_daily_cap(world, no_llm):
+    now = datetime.now(timezone.utc).isoformat()
+    done = {"email_sent": "TRUE", "status": "sent", "sent_at": now}
+    world["leads"] = [lead("x", **done), lead("y", **done), checked("a"), checked("b")]
+    assert pipeline.send_checked() == 1
+
+
+def test_unchecked_holds_are_not_sent_by_send_checked(world, no_llm):
+    world["leads"] = [lead("a", status=pipeline.AWAITING_CHECK)]
+    assert pipeline.send_checked() == 0 and world["sent"] == []
+
+
+def test_holds_stay_held_while_call_check_is_on(world, monkeypatch):
+    monkeypatch.setattr(pipeline, "CALL_CHECK_FIRST", True)
+    world["leads"] = [lead("a", status=pipeline.AWAITING_CHECK)]
+    assert pipeline.send_deferred() == 0
+
+
+def test_holds_drain_into_the_queue_when_call_check_is_off(world, monkeypatch):
+    monkeypatch.setattr(pipeline, "CALL_CHECK_FIRST", False)
+    world["leads"] = [lead("a", status=pipeline.AWAITING_CHECK)]
+    assert pipeline.send_deferred() == 1 and world["sent"] == ["a"]
