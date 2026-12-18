@@ -128,6 +128,9 @@ OPTIMIZER_INTERVAL = 50
 # isn't plugged in: `gh variable set CALL_CHECK_FIRST --body 1` to switch on.
 CALL_CHECK_FIRST = os.getenv("CALL_CHECK_FIRST") == "1"
 SEND_CHECKED_MAX = int(os.getenv("SEND_CHECKED_MAX", "10"))
+# Only leads worth a cold call are held for a call check (Shaurya has the phone
+# 14:00-16:00 only, so ~5 calls a day). Everyone else is emailed as usual.
+CALL_CHECK_MIN_SCORE = int(os.getenv("CALL_CHECK_MIN_SCORE", str(SCORE_HIGH)))
 AWAITING_CHECK = "awaiting_call_check"
 
 # Leads found outside office hours wait here for send_deferred() (2026-12-16).
@@ -461,7 +464,8 @@ def run():
 
                 # Hold for the after-hours call check (see CALL_CHECK_FIRST).
                 # Before the window check, or a lead found at night never gets held.
-                if CALL_CHECK_FIRST and data.get("phone") and data.get("email"):
+                if (CALL_CHECK_FIRST and data.get("phone") and data.get("email")
+                        and score >= CALL_CHECK_MIN_SCORE):
                     sheets_writer.update_field(slug, "status", AWAITING_CHECK)
                     print(f"      [HOLD] {company}: waiting for the after-hours call check")
                     continue

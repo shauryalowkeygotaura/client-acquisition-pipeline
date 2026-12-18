@@ -21,6 +21,12 @@ Dial modes:
                    be pre-declared to your carrier, and 3 complaints in 10 days
                    can get a number actioned. Use only if you accept that risk.
 
+Daily, hands-off (2026-12-19): Shaurya has the phone 14:00-16:00 only, which
+is also most clinics' lunch gap. Task Scheduler (AfterHoursCallCheck) starts
+`daily` at 14:00: it waits for the paired phone to show up on the Wi-Fi, calls
+the highest-scoring held leads (score >= CALL_MIN_SCORE) in 14:05-15:55, and
+if someone ANSWERS it does not hang up: Shaurya has the phone and can pitch.
+
 Usage (from the repo root, phone plugged in with USB debugging on):
   doppler run -- python scripts/after_hours_check.py plan --n 5
   doppler run -- python scripts/after_hours_check.py run
@@ -50,6 +56,8 @@ IST = ZoneInfo("Asia/Kolkata")
 PLAN_FILE = ROOT / "runs" / "call_plan.local.json"
 AWAITING = "awaiting_call_check"
 MIN_GAP_MIN = 6
+WINDOW = "14:05-15:55"  # when Shaurya has the phone (also the clinic lunch gap)
+CALL_MIN_SCORE = 7      # only leads good enough to cold-call if they pick up
 LOG_WAIT_SECONDS = 240  # tap mode: how long to wait for the call to happen + end
 _PHONE_OK = re.compile(r"^\+91[6-9]\d{9}$|^\+91[1-5]\d{9}$")
 
@@ -129,6 +137,37 @@ def dial(phone: str, auto: bool) -> None:
     _adb(["shell", f"am start -a {action} -d tel:{phone}"])
 
 
+# TelephonyRegistry dump: "Foreground call state: N". PreciseCallState
+# ACTIVE=1 (answered), DIALING=3, ALERTING=4 (ringing), IDLE=0, DISCONNECTED=7.
+_FG = re.compile(r"Foreground call state:\s*(\d+)")
+
+
+def call_state() -> int | None:
+    """Foreground precise call state, or None if this phone's dump hides it."""
+    states = [int(x) for x in _FG.findall(_adb(["shell", "dumpsys telephony.registry"]))]
+    if not states:
+        return None
+    return 1 if 1 in states else max(states)
+
+
+def ring_or_answer(ring_seconds: int) -> bool:
+    """Let it ring. Hang up after ring_seconds unless someone answers.
+    Returns True if answered (then waits for Shaurya to finish the call)."""
+    deadline = time.time() + ring_seconds
+    while time.time() < deadline:
+        time.sleep(1.5)
+        st = call_state()
+        if st == 1:
+            print("\a  >>> THEY PICKED UP. You're live on the phone: pitch them.")
+            while call_state() not in (0, 7, None):
+                time.sleep(3)
+            return True
+        if st in (0, 7):  # call already ended (busy / rejected)
+            return False
+    hang_up()
+    return False
+
+
 def hang_up() -> None:
     _adb(["shell", "input keyevent KEYCODE_ENDCALL"])
 
@@ -200,13 +239,18 @@ def cmd_plan(args) -> None:
         if lead.get("status") != AWAITING or lead.get("call_check_at"):
             continue
         phone = normalise_phone(lead.get("phone", ""))
-        if phone and lead.get("slug"):
+        score = _num(lead.get("lead_score"))
+        if phone and lead.get("slug") and score >= CALL_MIN_SCORE:
             candidates.append({"slug": lead["slug"], "company": lead.get("company_name", ""),
-                               "phone": phone})
+                               "phone": phone, "score": score,
+                               "rating": _num(lead.get("rating"))})
     if not candidates:
-        print("No leads waiting for a call check. (Is CALL_CHECK_FIRST=1 set on the pipeline?)")
+        print(f"No leads (score >= {CALL_MIN_SCORE}) waiting for a call check. "
+              "(Is CALL_CHECK_FIRST=1 set on the pipeline?)")
         return
-    random.shuffle(candidates)
+    # Best first: these are the ones worth a live pitch if someone answers.
+    random.shuffle(candidates)  # random among equals
+    candidates.sort(key=lambda c: (c["score"], c["rating"]), reverse=True)
     picks = candidates[: args.n]
 
     now = datetime.now(IST)
@@ -224,6 +268,13 @@ def cmd_plan(args) -> None:
     for s in plan["slots"]:
         print(f"  {datetime.fromisoformat(s['at']).strftime('%a %H:%M:%S')}  {s['company']}")
     print("Now run:  doppler run -- python scripts/after_hours_check.py run")
+
+
+def _num(v) -> float:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _sentence(call_ms: int) -> str:
@@ -258,8 +309,7 @@ def cmd_run(args) -> None:
         since_ms = int(time.time() * 1000) - 5_000
         dial(slot["phone"], auto)
         if auto:
-            time.sleep(args.ring_seconds)
-            hang_up()
+            ring_or_answer(args.ring_seconds)
             time.sleep(4)
         else:
             print(f"\a  >>> TAP CALL on the phone now: {slot['company']}. "
@@ -300,10 +350,32 @@ def cmd_run(args) -> None:
     print("Done. The next pipeline run emails these leads with their call-check line.")
 
 
-def cmd_nightly(args) -> None:
-    """Unattended run for Task Scheduler: check the phone first, so a night
-    with no phone on the Wi-Fi plans nothing and every lead simply waits."""
-    print(f"[{datetime.now(IST):%Y-%m-%d %H:%M}] nightly call check")
+def wait_for_phone(until: datetime) -> bool:
+    """Poll for the phone (USB or paired Wi-Fi) until `until`."""
+    while datetime.now(IST) < until:
+        if _devices():
+            return True
+        wireless_connect()
+        if _devices():
+            return True
+        time.sleep(60)
+    return False
+
+
+def cmd_daily(args) -> None:
+    """Unattended run for Task Scheduler. Waits for the phone; a day it never
+    shows up plans nothing and every lead simply waits for tomorrow."""
+    now = datetime.now(IST)
+    print(f"[{now:%Y-%m-%d %H:%M}] daily call check")
+    if now.weekday() == 6:
+        print("Sunday: clinics are shut, a rang-out call proves nothing. Skipping.")
+        return
+    start, end = parse_window(args.window, now)
+    # Need room for n calls MIN_GAP_MIN apart before the window closes.
+    latest = end - timedelta(minutes=(args.n - 1) * MIN_GAP_MIN + 5)
+    if not wait_for_phone(latest):
+        print("Phone never showed up on USB or Wi-Fi. Leads wait for tomorrow.")
+        return
     preflight()
     cmd_plan(argparse.Namespace(n=args.n, window=args.window, auto=True))
     if any(s["state"] == "planned" for s in load_plan()["slots"]):
@@ -324,17 +396,17 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan")
     p.add_argument("--n", type=int, default=5, help="calls tonight (default 5)")
-    p.add_argument("--window", default="20:40-22:10", help="IST window, default 20:40-22:10")
+    p.add_argument("--window", default=WINDOW, help=f"IST window, default {WINDOW}")
     p.add_argument("--auto", action="store_true", help="dial without a tap (see TRAI note)")
     r = sub.add_parser("run")
     r.add_argument("--ring-seconds", type=int, default=30)
     sub.add_parser("status")
-    nt = sub.add_parser("nightly", help="hands-off: auto plan + auto dial (Task Scheduler)")
+    nt = sub.add_parser("daily", help="hands-off: wait for phone, auto plan + auto dial")
     nt.add_argument("--n", type=int, default=5)
-    nt.add_argument("--window", default="20:40-22:10")
-    nt.add_argument("--ring-seconds", type=int, default=30)
+    nt.add_argument("--window", default=WINDOW)
+    nt.add_argument("--ring-seconds", type=int, default=25)
     args = ap.parse_args()
-    {"plan": cmd_plan, "run": cmd_run, "status": cmd_status, "nightly": cmd_nightly}[args.cmd](args)
+    {"plan": cmd_plan, "run": cmd_run, "status": cmd_status, "daily": cmd_daily}[args.cmd](args)
 
 
 if __name__ == "__main__":

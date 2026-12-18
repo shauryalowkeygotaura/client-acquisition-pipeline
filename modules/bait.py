@@ -13,7 +13,7 @@ Hard limits, because the cost of a bad subject is a phishing report:
   * lowercase, no punctuation tricks, no "RE:" / "FWD:" fakes.
   * the apology always comes BEFORE the school line, as its own paragraph.
 
-Call-check pairs are only used when the clinic really rang out after hours.
+Call-check pairs are only used when the clinic really rang out.
 """
 from __future__ import annotations
 
@@ -44,13 +44,14 @@ GENERAL: list[tuple[str, str]] = [
      "Sorry for the subject. I couldn't think of a normal way to say this."),
 ]
 
-# Only when call_check says the clinic rang out after hours. True by construction.
+# Only when call_check says the clinic rang out (calls run 14:00-16:00, the
+# lunch gap). True by construction: no subject may claim a time of day.
 CALL_CHECK: list[tuple[str, str]] = [
     ("i called {short} and the phone won",
      "Sorry for the subject. It's true though, let me explain."),
     ("{short} ghosted me (it's fine)",
      "Sorry for the subject line. You didn't really ghost me, I promise this makes sense."),
-    ("i rang {short} at night and learned something",
+    ("i rang {short} and learned something",
      "Sorry for the subject. I'll keep the rest short."),
 ]
 

@@ -90,6 +90,30 @@ def stage_of(lead: dict) -> str:
     return "found"
 
 
+def missed_calls(leads: list[dict]) -> list[dict]:
+    """Clinics the daily call check rang (scripts/after_hours_check.py), newest
+    first: when, whether it rang out or someone answered, and whether the email
+    with that line has gone yet. Phone included so Shaurya can call back; this
+    only ever travels inside desk.enc.json."""
+    out = []
+    for lead in leads:
+        at = _when(lead.get("call_check_at"))
+        if not at:
+            continue
+        said = (lead.get("call_check") or "").strip()
+        out.append({
+            "company": lead.get("company_name") or "?",
+            "phone": lead.get("phone") or "",
+            "called_at": _iso(at),
+            "outcome": "answered" if said.upper() == "ANSWERED" else "rang out",
+            "score": lead.get("lead_score") or "",
+            "rating": lead.get("rating") or "",
+            "emailed": str(lead.get("email_sent", "")).upper() == "TRUE",
+            "stage": stage_of(lead),
+        })
+    return sorted(out, key=lambda r: r["called_at"], reverse=True)[:60]
+
+
 FUNNEL = ("found", "contacted", "replied", "interested", "handoff", "booked", "client")
 
 
@@ -160,6 +184,7 @@ def build(leads: list[dict], rejections: list[dict], sending: dict) -> tuple[dic
         "campaigns": sorted(({"niche": k, **v} for k, v in camp.items()),
                             key=lambda c: c["sent"], reverse=True),
         "gate_rejections": list(reversed(rejections))[:20],
+        "missed_calls": missed_calls(leads),
     }
     try:
         from modules import linkedin_daily

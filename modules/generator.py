@@ -165,7 +165,7 @@ def build_prompt(data: dict) -> str:
             "\nCALL CHECK (verified: Shaurya really called this clinic himself):\n"
             f"{call_check}\n"
             "MANDATORY RULE: this IS the WHY THEM line in every email body and DM. Use the exact day "
-            "and time given. Say it flatly, no drama, no blame (e.g. 'I called at 8:52pm on Tuesday. "
+            "and time given. Say it flatly, no drama, no blame (e.g. 'I called at 2:40pm on Tuesday. "
             "It rang out.'). Never add a number of calls, a percentage, or a guess about lost patients.\n"
         )
 
