@@ -17,7 +17,9 @@ log = logging.getLogger(__name__)
 
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
-MAX_PER_ACCOUNT = 50  # Gmail cold email best practice: ≤50/inbox/day
+# Per inbox per day, after warmup (10 in week 1, 25 in week 2).
+# Repo variable MAX_PER_ACCOUNT; Gmail cold email best practice is 50 or fewer.
+MAX_PER_ACCOUNT = min(50, int(os.getenv("MAX_PER_ACCOUNT") or 50))
 
 # Default MIMEText("plain", "utf-8") would base64-encode the body, which
 # (a) breaks downstream payload inspection and (b) gets harsher spam scoring

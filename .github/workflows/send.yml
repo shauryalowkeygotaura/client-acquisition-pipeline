@@ -19,6 +19,7 @@ permissions:
 
 env:
   SENDING_PAUSED: ${{ vars.SENDING_PAUSED }}
+  MAX_PER_ACCOUNT: ${{ vars.MAX_PER_ACCOUNT || '50' }}
   SEND_DAILY_MAX: ${{ vars.SEND_DAILY_MAX || '10' }}
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
   GOOGLE_SHEETS_ID: ${{ secrets.GOOGLE_SHEETS_ID }}
