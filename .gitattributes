@@ -1,0 +1,2 @@
+# Append-only logs: two workflows that both added lines keep both.
+runs/*.jsonl merge=union
