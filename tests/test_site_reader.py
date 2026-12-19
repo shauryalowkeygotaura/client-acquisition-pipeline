@@ -76,32 +76,74 @@ def test_hiring_the_front_desk_beats_hours():
     assert "hiring" in site_signals.best_fact("We are hiring a receptionist. Open Mon 10am to 8pm")
 
 
-def test_research_never_touches_firecrawl_when_the_site_reads(monkeypatch):
-    _serve(monkeypatch, {"https://smile.in": _Resp(HOME), "https://smile.in/contact-us": _Resp(CONTACT)})
-    monkeypatch.setattr(researcher, "FIRECRAWL_API_KEY", "k")
-    monkeypatch.setattr(researcher, "FirecrawlApp", lambda **k: (_ for _ in ()).throw(AssertionError))
-    monkeypatch.setattr(researcher, "_is_valid_email_domain", lambda e: True)
-    out = researcher.run({"company_name": "Smile Dental", "company_website": "smile.in"})
-    assert out["email"] == "asha@smile.in" and "split" not in out["site_fact"] and out["site_fact"]
+class _Page:
+    def __init__(self, html): self.html, self.markdown = html, site_reader.parse(html)[0]
 
 
-def test_firecrawl_is_asked_once_after_credits_run_out(monkeypatch):
-    calls = []
-
-    class Broke:
+def _firecrawl(monkeypatch, scrape):
+    class App:
         def __init__(self, **k): pass
-        def scrape(self, *a, **k):
-            calls.append(1)
-            raise RuntimeError("Payment Required: Insufficient credits to perform this request")
-
-    monkeypatch.setattr(site_reader, "read", lambda w: None)
+        def scrape(self, url, **k): return scrape(url)
     monkeypatch.setattr(researcher, "FIRECRAWL_API_KEY", "k")
     monkeypatch.setattr(researcher, "_firecrawl_spent", False)
-    monkeypatch.setattr(researcher, "FirecrawlApp", Broke)
+    monkeypatch.setattr(researcher, "FirecrawlApp", App)
+    monkeypatch.setattr(researcher, "_is_valid_email_domain", lambda e: True)
     monkeypatch.setattr("modules.email_finder.find_personal_email", lambda **k: None)
+
+
+def test_firecrawl_goes_first_and_follows_the_contact_link(monkeypatch):
+    seen = []
+    pages = {"smile.in": HOME, "https://smile.in/contact-us": CONTACT}
+    _firecrawl(monkeypatch, lambda u: seen.append(u) or _Page(pages[u]))
+    monkeypatch.setattr(site_reader, "read", lambda *a, **k: (_ for _ in ()).throw(AssertionError))
+    out = researcher.run({"company_name": "Smile Dental", "company_website": "smile.in"})
+    assert seen == list(pages) and out["email"] == "asha@smile.in" and out["site_fact"]
+
+
+def test_free_reader_takes_over_when_credits_run_out(monkeypatch):
+    calls = []
+
+    def broke(url):
+        calls.append(url)
+        raise RuntimeError("Payment Required: Insufficient credits to perform this request")
+
+    _firecrawl(monkeypatch, broke)
+    _serve(monkeypatch, {"https://smile.in": _Resp(HOME), "https://smile.in/contact-us": _Resp(CONTACT)})
     for _ in range(3):
-        researcher.run({"company_name": "A", "company_website": "a.in"})
+        out = researcher.run({"company_name": "Smile Dental", "company_website": "smile.in"})
+        assert out["email"] == "asha@smile.in" and out["website_text"]
     assert len(calls) == 1
+
+
+def test_one_failed_page_does_not_turn_firecrawl_off(monkeypatch):
+    calls = []
+
+    def limited(url):
+        calls.append(url)
+        raise RuntimeError("Rate limit exceeded")
+
+    _firecrawl(monkeypatch, limited)
+    _serve(monkeypatch, {"https://smile.in": _Resp(HOME)})
+    for _ in range(2):
+        assert researcher.run({"company_name": "S", "company_website": "smile.in"})["website_text"]
+    assert len(calls) == 2
+
+
+def test_documents_never_cost_credits(monkeypatch):
+    _firecrawl(monkeypatch, lambda u: (_ for _ in ()).throw(AssertionError))
+    monkeypatch.setattr(site_reader, "read", lambda *a, **k: None)
+    researcher.run({"company_name": "S", "company_website": "https://x.in/list.pdf"})
+    assert not site_reader.is_page_url("https://x.in/list.PDF") and site_reader.is_page_url("smile.in")
+
+
+def test_only_javascript_pages_are_rendered(monkeypatch):
+    drawn = []
+    monkeypatch.setattr(site_reader, "_render", lambda u: drawn.append(u) or (u, HOME if "contact" not in u else CONTACT))
+    _serve(monkeypatch, {"https://plain.in": _Resp(HOME), "https://js.in": _Resp("<div id=root></div>")})
+    assert site_reader.read("plain.in", render=True).readable and drawn == []
+    assert not site_reader.read("js.in").readable and drawn == []
+    assert site_reader.read("js.in", render=True).pages == 2 and len(drawn) == 2
+    assert site_reader.read("gone.in", render=True) is None and len(drawn) == 2
 
 
 def test_site_fact_is_the_fallback_hook_only(monkeypatch):

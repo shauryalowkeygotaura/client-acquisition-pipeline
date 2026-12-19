@@ -1,10 +1,10 @@
-"""Read a business's own website with plain HTTP. No key, no credits, no browser.
+"""Read a business's own website for free: plain HTTP, then a local browser for JavaScript pages.
 
 Added 2026-12-16. The 2026-12-15 run found 2,340 leads and emailed 0: Firecrawl
 had no credits left, all 761 page reads failed, and without a page there is no
 email, no fact to open with, and no score above the cut. On 120 of those same
-failed sites plain requests read 81 (Scrapling read 74), so this is the first
-reader now and Firecrawl only covers pages that need JavaScript.
+failed sites plain requests read 81 (Scrapling read 74). Since 2026-12-19 Firecrawl
+goes first while it has credits (researcher.py) and this reads everything else.
 
 At most two pages per business: the homepage and the contact page it links to.
 Websites come from scraped listings, so every URL and every redirect is checked
@@ -36,6 +36,7 @@ _HEADERS = {
 }
 _CHALLENGE = re.compile(r"just a moment\.\.\.|sgcaptcha|cf-chl-|verify you are human", re.I)
 _CONTACT = re.compile(r"contact|reach[-_ ]?us|appointment", re.I)
+_FILE = re.compile(r"\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|zip)$", re.I)
 _SKIP_TAGS = {"script", "style", "noscript", "template", "svg"}
 
 
@@ -139,6 +140,39 @@ def _host(url: str) -> str:
     return (urlparse(url).hostname or "").removeprefix("www.")
 
 
+def is_page_url(url: str) -> bool:
+    """Not a document: Firecrawl charges one credit per PDF page."""
+    return not _FILE.search(urlparse(url).path)
+
+
+def contact_link(base: str, html: str) -> str | None:
+    return _contact_link(base, parse(html)[1])
+
+
+def _render(url: str) -> tuple[str, str] | None:
+    """(final url, html) after the page's scripts ran, in the Chromium the workflow installs."""
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            try:
+                page = browser.new_page(user_agent=_HEADERS["User-Agent"])
+                page.route("**/*", lambda r: r.continue_() if r.request.resource_type in
+                           ("document", "script", "xhr", "fetch") and is_public_url(r.request.url) else r.abort())
+                page.goto(url, timeout=20000, wait_until="domcontentloaded")
+                try:
+                    page.wait_for_function("n => document.body.innerText.length > n", arg=MIN_TEXT, timeout=8000)
+                except Exception:
+                    pass  # still short: the caller decides
+                final, html = page.url, page.content()
+            finally:
+                browser.close()
+    except Exception as e:
+        log.info("site_reader: could not render %s: %s", url, type(e).__name__)
+        return None
+    return (final, html) if is_public_url(final) else None
+
+
 def _contact_link(base: str, links: list[tuple[str, str]]) -> str | None:
     for href, label in links:
         target = urljoin(base, href).split("#")[0]
@@ -148,8 +182,9 @@ def _contact_link(base: str, links: list[tuple[str, str]]) -> str | None:
     return None
 
 
-def read(website: str | None) -> Site | None:
-    """The homepage plus its contact page, or None if the site can't be read."""
+def read(website: str | None, render: bool = False) -> Site | None:
+    """The homepage plus its contact page, or None if the site can't be read.
+    render: open pages that are empty without JavaScript in a browser."""
     if not website:
         return None
     raw = website.strip()
@@ -164,9 +199,16 @@ def read(website: str | None) -> Site | None:
         return None
     url, html = home
     text, links = parse(html)
+    get = _get
+    if render and len(text) < MIN_TEXT:
+        drawn = _render(url)
+        if drawn:
+            url, html = drawn
+            text, links = parse(html)
+            get = _render
     pages = 1
     contact = _contact_link(url, links)
-    extra = _get(contact) if contact else None
+    extra = get(contact) if contact else None
     if extra:
         html += "\n" + extra[1]
         text += " " + parse(extra[1])[0]

@@ -181,8 +181,8 @@ def send_checked() -> int:
         except Exception as e:
             print(f"    [CALL CHECK] {company}: generation failed ({e}), will retry next run")
             continue
-        for field in ("email_subject", "email_body", "message_variant_id"):
-            sheets_writer.update_field(slug, field, data.get(field, ""))
+        sheets_writer.update_fields(slug, {
+            f: data.get(f, "") for f in ("email_subject", "email_body", "message_variant_id")})
         ok, msg_id, sender = email_sender.send(data)
         if not ok:
             print(f"    [CALL CHECK] {company}: send failed, will retry next run")
@@ -194,12 +194,7 @@ def send_checked() -> int:
 
 
 def _mark_emailed(slug: str, msg_id: str, sender: str, tier: str) -> None:
-    sheets_writer.update_field(slug, "email_sent", "TRUE")
-    sheets_writer.update_field(slug, "sent_at", datetime.now(timezone.utc).isoformat())
-    sheets_writer.update_field(slug, "message_id", msg_id)
-    sheets_writer.update_field(slug, "sender_account", sender)
-    sheets_writer.update_field(slug, "status", "sent")
-    sheets_writer.update_channel(slug, "email")
+    sheets_writer.mark_sent(slug, msg_id, sender, status="sent")
     audit.append("email_sender", "send", slug, ok=True,
                  detail={"channel": "email", "tier": tier, "message_id": msg_id, "sender": sender})
 
@@ -508,11 +503,7 @@ def run():
                         print(f"      [EMAIL HIGH] → {data['email']}")
                         ok, msg_id, sender = email_sender.send(data)
                         if ok:
-                            sheets_writer.update_field(slug, "email_sent", "TRUE")
-                            sheets_writer.update_field(slug, "sent_at", datetime.now(timezone.utc).isoformat())
-                            sheets_writer.update_field(slug, "message_id", msg_id)
-                            sheets_writer.update_field(slug, "sender_account", sender)
-                            sheets_writer.update_channel(slug, "email")
+                            sheets_writer.mark_sent(slug, msg_id, sender)
                             total_emailed += 1
                             sent["email"] = True
                             audit.append("email_sender", "send", slug, ok=True,
@@ -577,11 +568,7 @@ def run():
                         print(f"      [EMAIL MED] → {data['email']}")
                         ok, msg_id, sender = email_sender.send(data)
                         if ok:
-                            sheets_writer.update_field(slug, "email_sent", "TRUE")
-                            sheets_writer.update_field(slug, "sent_at", datetime.now(timezone.utc).isoformat())
-                            sheets_writer.update_field(slug, "message_id", msg_id)
-                            sheets_writer.update_field(slug, "sender_account", sender)
-                            sheets_writer.update_channel(slug, "email")
+                            sheets_writer.mark_sent(slug, msg_id, sender)
                             total_emailed += 1
                             sent["email"] = True
                             audit.append("email_sender", "send", slug, ok=True,

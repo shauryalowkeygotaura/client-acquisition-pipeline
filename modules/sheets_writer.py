@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 
 import gspread
 from gspread.exceptions import APIError
+from gspread.utils import rowcol_to_a1
 from google.oauth2.service_account import Credentials
 
 log = logging.getLogger(__name__)
@@ -68,26 +69,42 @@ NICHE_ANALYTICS_HEADERS = [
 ]
 
 
-def get_sheet(tab: str = "leads", retries: int = 4, backoff: float = 2.0):
+class _PatientClient(gspread.HTTPClient):
+    """Waits out Google's per-minute quota instead of failing (2026-12-18: rows were lost, and an
+    email whose "sent" mark is lost gets sent twice). 429 means nothing was written, so any call may
+    be repeated; after a 5xx only reads are, since a write may have gone through."""
+
+    WAITS = (5, 15, 30, 60)
+
+    def request(self, method, *args, **kwargs):
+        for wait in (*self.WAITS, None):
+            try:
+                return super().request(method, *args, **kwargs)
+            except APIError as e:
+                status = e.response.status_code
+                again = status == 429 or (status >= 500 and method.lower() == "get")
+                if wait is None or not again:
+                    raise
+                log.warning("Sheets API %s, trying again in %ds", status, wait)
+                time.sleep(wait)
+
+
+_tabs: dict[tuple[str, str], gspread.Worksheet] = {}
+
+
+def get_sheet(tab: str = "leads"):
+    """The tab, opened once per process: opening costs two of the 60 reads a minute allows."""
     creds_json = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON")
     sheet_id = os.getenv("GOOGLE_SHEETS_ID")
     if not creds_json:
         raise RuntimeError("GOOGLE_SERVICE_ACCOUNT_JSON env var is not set.")
     if not sheet_id:
         raise RuntimeError("GOOGLE_SHEETS_ID env var is not set.")
-    creds = Credentials.from_service_account_info(json.loads(creds_json), scopes=SCOPES)
-    client = gspread.authorize(creds)
-    for attempt in range(retries):
-        try:
-            return client.open_by_key(sheet_id).worksheet(tab)
-        except APIError as e:
-            status = e.response.status_code if hasattr(e, "response") else 0
-            if status in (429, 500, 502, 503, 504) and attempt < retries - 1:
-                wait = backoff ** attempt
-                log.warning("Sheets API %s on attempt %d — retrying in %.1fs", status, attempt + 1, wait)
-                time.sleep(wait)
-            else:
-                raise
+    if (sheet_id, tab) not in _tabs:
+        creds = Credentials.from_service_account_info(json.loads(creds_json), scopes=SCOPES)
+        client = gspread.authorize(creds, http_client=_PatientClient)
+        _tabs[sheet_id, tab] = client.open_by_key(sheet_id).worksheet(tab)
+    return _tabs[sheet_id, tab]
 
 
 def get_all_leads() -> list[dict]:
@@ -256,20 +273,28 @@ def save(data: dict, existing: list[dict] | None = None) -> bool:
     return True
 
 
-def update_field(slug: str, field: str, value: str):
+def update_fields(slug: str, fields: dict[str, str]):
+    """Set several columns of one lead in a single write: all of them land, or none do."""
     sheet = get_sheet("leads")
-    values = sheet.get_all_values()
-    if not values:
-        raise ValueError("Sheet is empty")
-        
-    # Find slug in the first column (slug)
-    for i, row in enumerate(values):
-        if i == 0: continue # Skip header
-        if row and row[0] == slug:
-            col = HEADERS.index(field) + 1
-            sheet.update_cell(i + 1, col, value)
-            return
-    raise ValueError(f"Slug not found: {slug}")
+    slugs = sheet.col_values(1)
+    if slug not in slugs[1:]:
+        raise ValueError(f"Slug not found: {slug}")
+    row = slugs.index(slug, 1) + 1
+    sheet.batch_update(
+        [{"range": rowcol_to_a1(row, HEADERS.index(name) + 1), "values": [[value]]}
+         for name, value in fields.items()],
+        value_input_option="USER_ENTERED")
+
+
+def update_field(slug: str, field: str, value: str):
+    update_fields(slug, {field: value})
+
+
+def mark_sent(slug: str, message_id: str, sender: str, **more: str):
+    """Record a first email. One write, so a lead can't end up emailed but not marked."""
+    update_fields(slug, {
+        "email_sent": "TRUE", "sent_at": datetime.now(timezone.utc).isoformat(),
+        "message_id": message_id or "", "sender_account": sender or "", "channel_used": "email", **more})
 
 
 def get_by_slug(slug: str) -> dict | None:
@@ -283,11 +308,11 @@ def get_by_slug(slug: str) -> dict | None:
 def update_reply(slug: str, reply_status: str, conversation_stage: str,
                  objection_type: str = ""):
     """Update reply tracking fields after a reply is received and classified."""
-    update_field(slug, "reply_status", reply_status)
-    update_field(slug, "conversation_stage", conversation_stage)
-    update_field(slug, "replied_at", datetime.now(timezone.utc).isoformat())
+    fields = {"reply_status": reply_status, "conversation_stage": conversation_stage,
+              "replied_at": datetime.now(timezone.utc).isoformat()}
     if objection_type:
-        update_field(slug, "objection_type", objection_type)
+        fields["objection_type"] = objection_type
+    update_fields(slug, fields)
 
 
 def increment_follow_up(slug: str):

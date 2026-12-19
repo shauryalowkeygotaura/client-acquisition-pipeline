@@ -280,6 +280,45 @@ def extract_structured_fields(markdown: str) -> dict:
     return fields
 
 
+def _firecrawl_read(website: str) -> site_reader.Site | None:
+    """Homepage, plus the contact page when the homepage shows no email. None hands the page to the
+    free readers: no key, out of credits, rate limited, or the page failed."""
+    global _firecrawl_spent
+    if not FIRECRAWL_API_KEY or _firecrawl_spent or not site_reader.is_page_url(website):
+        return None
+
+    def page(app, url):
+        got = app.scrape(url, formats=["markdown", "html"], timeout=30000)
+        return got.markdown or "", got.html or ""
+
+    try:
+        app = FirecrawlApp(api_key=FIRECRAWL_API_KEY)
+        text, html = page(app, website)
+        base = website if "://" in website else f"https://{website}"
+        pages = 1
+        contact = site_reader.contact_link(base, html)
+        if contact and not (extract_emails_from_html(html) or extract_email_from_text(text)):
+            try:
+                more_text, more_html = page(app, contact)
+                text, html, pages = f"{text}\n{more_text}", f"{html}\n{more_html}", 2
+            except Exception as e:
+                _note_spent(e)
+                log.warning("Firecrawl could not read %s: %s", contact, e)
+    except Exception as e:
+        _note_spent(e)
+        log.warning("Firecrawl could not read %s, using the free reader: %s", website, e)
+        return None
+    site = site_reader.Site(url=base, html=html, text=text, pages=pages)
+    return site if site.readable else None
+
+
+def _note_spent(error: Exception) -> None:
+    global _firecrawl_spent
+    if "insufficient credits" in str(error).lower():
+        _firecrawl_spent = True
+        log.error("Firecrawl is out of credits; the free readers do the rest of this run")
+
+
 def scrape_company(job: dict) -> dict:
     """
     Enrich a job dict with company research.
@@ -313,67 +352,21 @@ def scrape_company(job: dict) -> dict:
         "tone": "professional",
     }
 
-    # Free plain-HTTP read first; Firecrawl only for pages that need JavaScript.
-    global _firecrawl_spent
-    site = site_reader.read(website)
+    # Firecrawl while it has credits, then the free readers.
+    site = (_firecrawl_read(website) or site_reader.read(website, render=True)) if website else None
+    emails = []
     if site and site.readable:
         research["scraped_details"] = site.text[:3000]
         research["website_text"] = site.text
         research["site_fact"] = site_signals.best_fact(site.text)
         research.update(extract_structured_fields(site.text))
-        research["instagram_handle"] = extract_instagram_handle(site.html)
-        emails = (extract_emails_from_html(site.html) or extract_email_from_text(site.text)
-                  or extract_email_from_text(desc_text))
-        if emails:
-            research["email"] = emails[0]
-    elif website and FIRECRAWL_API_KEY and not _firecrawl_spent:
-        try:
-            app = FirecrawlApp(api_key=FIRECRAWL_API_KEY)
-            result = app.scrape(website, formats=["markdown", "html"])
-            markdown = result.markdown or ""
-            html = result.html or ""
-
-            research["scraped_details"] = markdown[:3000]
-            structured = extract_structured_fields(markdown)
-            research.update(structured)
-
-            # Social handle from the business's own page. HTML first: the footer
-            # icon links survive there but often get dropped from the markdown
-            # conversion, which is why this reads both.
-            handle = extract_instagram_handle(html, markdown)
-            if handle:
-                research["instagram_handle"] = handle
-                log.info("Instagram handle for %s: @%s", company_name, handle)
-
-            emails = extract_emails_from_html(html) or extract_email_from_text(markdown)
-
-            # /contact fallback if no email on homepage
-            if not emails:
-                contact_url = website.rstrip("/") + "/contact"
-                try:
-                    contact_result = app.scrape(contact_url, formats=["markdown", "html"])
-                    contact_html = contact_result.html or ""
-                    contact_md = contact_result.markdown or ""
-                    emails = (extract_emails_from_html(contact_html)
-                              or extract_email_from_text(contact_md))
-                except Exception as e:
-                    log.warning("Contact page scrape failed for %s: %s", contact_url, e)
-
-            if emails:
-                research["email"] = emails[0]
-            elif desc_text:
-                emails = extract_email_from_text(desc_text)
-                if emails:
-                    research["email"] = emails[0]
-
-        except Exception as e:
-            log.error("Firecrawl failed for %s (%s): %s", company_name, website, e)
-            if "insufficient credits" in str(e).lower():
-                _firecrawl_spent = True
-                log.error("Firecrawl is out of credits; not asking again this run")
-            research["scraped_details"] = desc_text[:2000]
+        research["instagram_handle"] = extract_instagram_handle(site.html, site.text)
+        emails = extract_emails_from_html(site.html) or extract_email_from_text(site.text)
     else:
         research["scraped_details"] = desc_text[:2000]
+    emails = emails or extract_email_from_text(desc_text)
+    if emails:
+        research["email"] = emails[0]
 
     research["linkedin_url"] = find_linkedin_url(poster_name, company_name)
 

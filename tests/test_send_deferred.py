@@ -15,9 +15,8 @@ def lead(slug, score="5", **kw):
 def world(monkeypatch):
     state = {"leads": [], "sent": [], "fields": {}, "open": True, "ok": True}
     monkeypatch.setattr(pipeline.sheets_writer, "get_all_leads", lambda: state["leads"])
-    monkeypatch.setattr(pipeline.sheets_writer, "update_field",
-                        lambda s, f, v: state["fields"].setdefault(s, {}).__setitem__(f, v))
-    monkeypatch.setattr(pipeline.sheets_writer, "update_channel", lambda *a: None)
+    monkeypatch.setattr(pipeline.sheets_writer, "update_fields",
+                        lambda s, f: state["fields"].setdefault(s, {}).update(f))
     monkeypatch.setattr(pipeline.audit, "append", lambda *a, **k: None)
     monkeypatch.setattr(pipeline, "_in_send_window", lambda loc: state["open"])
     monkeypatch.setattr(pipeline, "SEND_DAILY_MAX", 3)
