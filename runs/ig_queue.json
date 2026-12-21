@@ -1,12 +1,33 @@
 {
-  "generated_at": "2026-12-17T13:22:29.709116+00:00",
+  "generated_at": "2026-12-21T13:26:42.716598+00:00",
   "min_score": 7,
   "target": 20,
-  "count": 0,
+  "count": 2,
   "skipped": {
-    "no_handle": 754,
-    "below_a_tier": 19
+    "no_handle": 807,
+    "below_a_tier": 27
   },
-  "cities": [],
-  "leads": []
+  "cities": [
+    "unknown"
+  ],
+  "leads": [
+    {
+      "slug": "jaipur-hematology-centre",
+      "company_name": "Jaipur Hematology Centre",
+      "handle": "hematologistdr",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Jaipur, Rajasthan miss calls after hours\ni built a voice agent that picks up the phone and books appointments"
+    },
+    {
+      "slug": "orthopedic-spine-surgeon-dr-uday-pote",
+      "company_name": "Orthopedic Spine Surgeon ,Dr Uday Pote",
+      "handle": "drorthopedicc",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 7,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nyou run a practice in pune, right?\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    }
+  ]
 }
