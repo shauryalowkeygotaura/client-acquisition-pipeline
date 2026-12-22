@@ -1,16 +1,43 @@
 {
-  "generated_at": "2026-12-21T13:26:42.716598+00:00",
+  "generated_at": "2026-12-22T14:02:09.350592+00:00",
   "min_score": 7,
   "target": 20,
-  "count": 2,
+  "count": 9,
   "skipped": {
-    "no_handle": 807,
-    "below_a_tier": 27
+    "no_handle": 837,
+    "below_a_tier": 33
   },
   "cities": [
     "unknown"
   ],
   "leads": [
+    {
+      "slug": "dr-gargi-pal",
+      "company_name": "Dr Gargi Pal",
+      "handle": "gargi1308",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nit's for gynecology clinics in Mumbai so i'm messaging to you\ni built a thing that picks up the clinic phone when no one can + books the appointment\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "dr-riti-shah",
+      "company_name": "Dr. Riti Shah",
+      "handle": "drritishah",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Mumbai, Maharashtra often miss calls after hours\ni built a thing that picks up the clinic phone when no one can + books the appointment\n\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "dr-s-a-merchant",
+      "company_name": "Dr. S. A. Merchant",
+      "handle": "advance_heart_failure_clinic",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\ni saw your clinic is in mumbai, which is cool\ni built a thing that picks up the clinic phone when no one can + books the appointment\n can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
     {
       "slug": "jaipur-hematology-centre",
       "company_name": "Jaipur Hematology Centre",
@@ -19,6 +46,42 @@
       "niche": "medical",
       "score": 8,
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Jaipur, Rajasthan miss calls after hours\ni built a voice agent that picks up the phone and books appointments"
+    },
+    {
+      "slug": "naavya-eye-care",
+      "company_name": "Naavya Eye Care",
+      "handle": "naavyaeyecare",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists opening hours of 10:30am to 8pm.\ni built a thing that picks up the phone when no one can and books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "24byme-diabetes-treatment-clinic",
+      "company_name": "24byMe Diabetes Treatment Clinic",
+      "handle": "24byme",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 7,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nyou run a service business in Mumbai\ni built a thing that picks up the clinic phone when no one can + books the appointment\n can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "dr-tejashree-bakre",
+      "company_name": "Dr. Tejashree Bakre",
+      "handle": "drtejashree_bakre",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 7,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in mumbai miss late calls\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "modern-physio",
+      "company_name": "Modern Physio",
+      "handle": "modern.physio2006",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 7,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists 9am to 1pm and 5pm to 9pm, with no hours listed between 1pm and 5pm.\n\ni built a thing that picks up the clinic phone when no one can + books the appointment\n\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
       "slug": "orthopedic-spine-surgeon-dr-uday-pote",

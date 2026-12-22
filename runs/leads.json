@@ -1,80 +1,48 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-21T13:26:38Z",
-  "count": 23,
+  "ts": "2026-12-22T14:02:05Z",
+  "count": 36,
   "leads": [
     {
-      "label": "Orchard",
+      "label": "Modern Physio",
       "source": "osm",
       "niche": "medical",
+      "score": 7,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91-8233402489",
+      "whatsapp": "+91-8233402489",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Chinmay Nursing Home, Wadala",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Mukul Dabholkar",
+      "source": "osm",
+      "niche": "dental",
       "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "9999431999",
-      "whatsapp": "9999431999",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Kurtkoti Nursing Home",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Disha Diagnostic Center",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Shakun Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Walimbe Eye Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-20-24221206",
-      "whatsapp": "+91-20-24221206",
+      "city": "Mumbai, Maharashtra",
+      "phone": "+91 9167306952",
+      "whatsapp": "+91 9167306952",
       "website": "",
       "channels": {
         "email": true,
@@ -84,11 +52,27 @@
       }
     },
     {
-      "label": "Star Polyclinic",
+      "label": "DR ANOOP DHAMANGOANKAR",
       "source": "osm",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
+      "city": "Mumbai, Maharashtra",
+      "phone": "+91-9819419898",
+      "whatsapp": "+91-9819419898",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Cruelty Free Cosmetics",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
       "phone": "",
       "whatsapp": "",
       "website": "",
@@ -100,253 +84,13 @@
       }
     },
     {
-      "label": "Dr. Sanjay Kolte Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91 9822009490",
-      "whatsapp": "+91 9822009490",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Shirish Hiremath - Cardiologist",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "FeverCare- Centre for Infectious Diseases",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9341313022",
-      "whatsapp": "+91-9341313022",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "PAI RAITURKAR IVF CLINIC",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Asian Ortho - Spine Clinic Aundh Pune",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9527997575",
-      "whatsapp": "+91-9527997575",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "IMMUNOLOGY & RHEUMATOLOGY CLINIC",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Pain Management Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-7507027270",
-      "whatsapp": "+91-7507027270",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Barve's The Bone and Joint Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-7588288041",
-      "whatsapp": "+91-7588288041",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Anvi ENT & Thyroid Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Panacea Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9890929863",
-      "whatsapp": "+91-9890929863",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "SHUBHANAND CLINIC",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9860460412",
-      "whatsapp": "+91-9860460412",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "JEEVAN SPARSH EYE HOSPITAL",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Purunanda Surgical and Eye Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "020-26834439",
-      "whatsapp": "020-26834439",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Robotic, Laparoscopic Uro-Surgeon",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Bhupeshkumar Kaware",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Diabetologist Endocrinologist In Pune - Dr Milind Patil SHRI SWAMI DIABETES,& ENDOCRINE CENTER",
+      "label": "Dr. Kaushal Malhan",
       "source": "osm",
       "niche": "dental",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-7420872139",
-      "whatsapp": "+91-7420872139",
+      "city": "Mumbai, Maharashtra",
+      "phone": "+91-9820175923",
+      "whatsapp": "+91-9820175923",
       "website": "",
       "channels": {
         "email": false,
@@ -356,11 +100,475 @@
       }
     },
     {
-      "label": "0 to 9 Women’s Care & Fertility Center",
+      "label": "Shri Gowalia Tank Shankheswara Parshwanath Jain Medical Centre & Kankutara Diagnostic Medical Centre",
       "source": "osm",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Shivam Diagnostic Center",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Health Apex Multi Speciality Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Anuvansh Fertility & Women's Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Anuvansh Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Mumbai, Maharashtra",
+      "phone": "+91 86527 88023",
+      "whatsapp": "+91 86527 88023",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Tisekar Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Walk In care",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Jain Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "24byMe Diabetes Treatment Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 7,
+      "city": "Mumbai, Maharashtra",
+      "phone": "+917400170047",
+      "whatsapp": "+917400170047",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Aabhaar Multispeciality Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Shree Chandraprabh Jain Medical Centre",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Slim N Grow Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Shiffa Welness",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Akash Dhuru - Cancer Specialist Surgeon (Siddhachal Hospital)",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Ashwini Laboratory & Polyclinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Warrier clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Aum ENT Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Ekam Speciality Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Gynaec Galaxyy",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Mumbai, Maharashtra",
+      "phone": "+91 77158 10228",
+      "whatsapp": "+91 77158 10228",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Vipulroy Rathod",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Mumbai, Maharashtra",
+      "phone": "+91 9820091763",
+      "whatsapp": "+91 9820091763",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Doctor Asif Khan",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "IItian's PACE - Andheri",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Mumbai, Maharashtra",
+      "phone": "7700050303",
+      "whatsapp": "7700050303",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sweven Montessori",
+      "source": "osm",
+      "niche": "optometry",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "98202 92046",
+      "whatsapp": "98202 92046",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "National Society For Equal Opportunities For the Handicapped - NASEOH",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Mumbai, Maharashtra",
+      "phone": "022-35284600",
+      "whatsapp": "022-35284600",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Basa balram Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sathya Veda Super Speciality Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sri Laxmi Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Abhi ENT Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Shruti Maternity and Surgical Nursing Home",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Ahmedabad, Gujarat",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Garims Nursing Home Pvt Ltd",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Noida, Uttar Pradesh",
       "phone": "",
       "whatsapp": "",
       "website": "",
