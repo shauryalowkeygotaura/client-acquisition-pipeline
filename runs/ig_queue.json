@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T13:53:00.849932+00:00",
+  "generated_at": "2026-12-24T13:36:36.189291+00:00",
   "min_score": 7,
   "target": 20,
-  "count": 9,
+  "count": 10,
   "skipped": {
-    "no_handle": 878,
-    "below_a_tier": 33
+    "no_handle": 917,
+    "below_a_tier": 35
   },
   "cities": [
     "unknown"
@@ -91,6 +91,15 @@
       "niche": "medical",
       "score": 7,
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nyou run a practice in pune, right?\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "wisedent-super-speciality-dental-clinic",
+      "company_name": "Wisedent Super Speciality Dental Clinic",
+      "handle": "wisedentdentalclinic",
+      "city": "unknown",
+      "niche": "dental",
+      "score": 7,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists 10:30am to 1:30pm and 5pm to 8:30pm, with no hours listed between 1:30pm and 5pm.\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     }
   ]
 }
