@@ -1,16 +1,25 @@
 {
-  "generated_at": "2026-12-24T13:36:36.189291+00:00",
+  "generated_at": "2026-12-25T13:15:09.139828+00:00",
   "min_score": 7,
   "target": 20,
-  "count": 10,
+  "count": 11,
   "skipped": {
-    "no_handle": 917,
-    "below_a_tier": 35
+    "no_handle": 951,
+    "below_a_tier": 39
   },
   "cities": [
     "unknown"
   ],
   "leads": [
+    {
+      "slug": "cloudnine",
+      "company_name": "CloudNine",
+      "handle": "cloudnine_care",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\ni'm looking at service businesses in Delhi for my work\ni built a thing that picks up the clinic phone when no one can + books the appointment\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
     {
       "slug": "dr-gargi-pal",
       "company_name": "Dr Gargi Pal",

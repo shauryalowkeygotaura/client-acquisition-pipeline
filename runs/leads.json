@@ -1,480 +1,16 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-24T13:36:31Z",
-  "count": 40,
+  "ts": "2026-12-25T13:15:04Z",
+  "count": 37,
   "leads": [
     {
-      "label": "Spring Dales Medical Centre",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Anmol Multispeciality Polyclinic and Diagnostic Center",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Khanna clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Benison IVF & Healthcare Clinic",
+      "label": "Centre For Behavioural Sciences",
       "source": "osm",
       "niche": "medical",
       "score": 6,
       "city": "Delhi, Delhi",
-      "phone": "+91 7290023950",
-      "whatsapp": "+91 7290023950",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Doctor D.K. Jain",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Surat Dental and Skin Care",
-      "source": "osm",
-      "niche": "dental",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Kharbanda Polyclinic & Dental",
-      "source": "osm",
-      "niche": "dental",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Primary Healthcare",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Janata Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Doctor Niyaz",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Doctor K.L. Jindal",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Doctor Ruchi Tandon",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Shreya Health Care",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Mahajan Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Fetal Medicine & Child Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Anil Handa",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "The Jrop Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Apollo Diagnostica Bones & Joints Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Anvaya Healthcare",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "+919810590625",
-      "whatsapp": "+919810590625",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Adorable Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Family Homeo Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. (Capt.) N. K. Sagar's Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Ayurvedic Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "North-Ex Psychiatry Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Yash Polyhealth Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Hearing Aid Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Sharma Multispeciality Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Tripti's Diet Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "1031914414",
-      "whatsapp": "1031914414",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Life Care Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Neha Chandrakar's Eye Clinic & Ocular Aesthetics",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Delhi, Delhi",
-      "phone": "+919205735991",
-      "whatsapp": "+919205735991",
+      "phone": "+91 9205006104",
+      "whatsapp": "+91 9205006104",
       "website": "",
       "channels": {
         "email": true,
@@ -484,7 +20,7 @@
       }
     },
     {
-      "label": "Doctor Dilish Malik",
+      "label": "FertiJoy IVF",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -500,7 +36,7 @@
       }
     },
     {
-      "label": "Perfect 5 Clinic",
+      "label": "Ahinsa Dham",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -516,7 +52,23 @@
       }
     },
     {
-      "label": "Pachouli Wellness Clinic",
+      "label": "CloudNine",
+      "source": "osm",
+      "niche": "medical",
+      "score": 8,
+      "city": "Delhi, Delhi",
+      "phone": "+91 99728-99728",
+      "whatsapp": "+91 99728-99728",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Poly Clinic Madipur",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -532,7 +84,7 @@
       }
     },
     {
-      "label": "Dolphin Skin Solutions",
+      "label": "DGD, NewLahore Shastri Nagar",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -548,7 +100,7 @@
       }
     },
     {
-      "label": "Under The Layers",
+      "label": "DGD, Gur Mandi",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -564,7 +116,7 @@
       }
     },
     {
-      "label": "Mush Skincare Clinic",
+      "label": "DGD, Bank Enclave",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -580,23 +132,7 @@
       }
     },
     {
-      "label": "DermaClinix",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "9188822270",
-      "whatsapp": "9188822270",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Indian Head Injury Foundation",
+      "label": "DGD Dilshad Garden",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -612,13 +148,125 @@
       }
     },
     {
-      "label": "Dr. Akash Dhuru - Cancer Specialist Surgeon",
+      "label": "DGD Kalkaji",
       "source": "osm",
-      "niche": "dental",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "DGD Babarpur",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "LearnningTree",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "JIMS",
+      "source": "osm",
+      "niche": "optometry",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+91 9871097501",
+      "whatsapp": "+91 9871097501",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Adriel High",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Delhi, Delhi",
+      "phone": "+91-011-27933377",
+      "whatsapp": "+91-011-27933377",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Hari Vidya Bhawan",
+      "source": "osm",
+      "niche": "optometry",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+91-9312037700",
+      "whatsapp": "+91-9312037700",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Bharti Vidya Bhawan",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "7011193662",
+      "whatsapp": "7011193662",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Omkar Speech and Hearing Clinic",
+      "source": "osm",
+      "niche": "medical",
       "score": 5,
       "city": "Mumbai, Maharashtra",
-      "phone": "100949532083",
-      "whatsapp": "100949532083",
+      "phone": "",
+      "whatsapp": "",
       "website": "",
       "channels": {
         "email": false,
@@ -628,16 +276,320 @@
       }
     },
     {
-      "label": "NSHM Knowledge Campus",
+      "label": "Doctor Sunil C. Ullal",
       "source": "osm",
       "niche": "medical",
-      "score": 6,
-      "city": "Kolkata, West Bengal",
-      "phone": "7063593666",
-      "whatsapp": "7063593666",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
       "website": "",
       "channels": {
-        "email": true,
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "सुविधा क्लिनिक, डॉ निपुल पटेल, एमबीबीएस - ठाकूर व्हिलेज",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Doctor Zeenat Bhalwani. Dermatologist & Cosmetologist.",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Nova IVF Fertility",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Mumbai, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Archana Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Kalpataru Homoeopathy Clinic, Bowenpally,",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Sagar's Homeopathy Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. M. Prashanthi Homoeo Physician",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sai Orthopaedic Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "DR. Raja Sekar's Skin, hair & laser clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Amrutha Multi Speciality Clinics",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Chitlus Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "SV Care Poly Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Esani Diabetes & Multi Speciality Center",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Ishta Woman & Children Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Bhavani Poly Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "B.Gandhi First Aid Center",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Mamatha Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Thanvik Smile Care",
+      "source": "osm",
+      "niche": "dental",
+      "score": 5,
+      "city": "Chennai, Tamil Nadu",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Gupta Integrated Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Indore, Madhya Pradesh",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
         "linkedin": false,
         "whatsapp": false,
         "instagram": false
