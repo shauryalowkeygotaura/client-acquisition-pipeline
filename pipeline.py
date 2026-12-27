@@ -49,7 +49,7 @@ from modules import (
     scraper, researcher, enricher, scorer, personalizer,
     generator, sheets_writer, email_sender, linkedin, whatsapp, instagram,
     reply_handler, analytics, optimizer, apollo_scraper, osm_scraper,
-    maps_scraper, run_metrics, learning, lead_gate,
+    maps_scraper, tapline_scraper, run_metrics, learning, lead_gate,
 )
 from modules.security_utils import get_audit_log
 
@@ -306,6 +306,7 @@ def run():
 
     cities = _select_cities()
     total_found = 0
+    total_tapline = 0
     scraper_errors = 0
     osm_rescued = False
     maps_backfilled = False
@@ -323,6 +324,14 @@ def run():
             scraper_errors += 1
             print(f"    Scraper failed for {city}: {e}")
         _stamp_source(jobs, _source_key(source_module))
+
+        # ── Tapline: today's paid Maps searches, on top of the main source ───
+        # First in line, because these carry a phone, a rating and often an
+        # email, and the day's send slots are few. Empty without a key.
+        extra = tapline_scraper.run(city)
+        _stamp_source(extra, "tapline")
+        total_tapline += len(extra)
+        jobs = extra + jobs
 
         # ── Maps backfill: last *paid* resort ────────────────────────────────
         # When the primary source comes up thin and SerpAPI quota remains, top up
@@ -653,6 +662,7 @@ def run():
             "no_contact_method": total_no_contact, "no_email_address": total_no_email,
             "tz_skipped": total_tz_skipped,
             "cities_scraped": len(cities), "lead_source": LEAD_SOURCE,
+            "tapline_found": total_tapline, "tapline_credits": tapline_scraper.spent,
             "osm_rescued": osm_rescued, "maps_backfilled": maps_backfilled,
             "effective_source": "osm" if (osm_rescued or source_label.startswith("OSM")) else LEAD_SOURCE,
         },
@@ -664,6 +674,9 @@ def run():
                          else "exhausted" if serp_left == 0
                          else "monthly free plan"),
             },
+            **({"tapline": {"limit": 99999, "left": tapline_scraper.refresh_credits(),
+                            "note": f"ends {tapline_scraper.EXPIRES}"}}
+               if tapline_scraper.enabled() else {}),
         },
     )
 

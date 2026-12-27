@@ -126,6 +126,7 @@ def build(leads: list[dict], rejections: list[dict], sending: dict) -> tuple[dic
         rows.append({
             "company": lead.get("company_name") or "?",
             "niche": lead.get("niche") or "",
+            "source": lead.get("source_type") or "older",
             "stage": stage_of(lead),
             "category": lead.get("reply_status") or "",
             "objection": lead.get("objection_type") or "",
@@ -160,11 +161,20 @@ def build(leads: list[dict], rejections: list[dict], sending: dict) -> tuple[dic
         c["interested"] += r["stage"] in ("interested", "handoff", "booked", "client")
         c["booked"] += r["stage"] in ("booked", "client")
 
+    # Which lead source earns replies. Counts only, so it can sit in the public file.
+    sources: dict[str, dict] = defaultdict(lambda: {"found": 0, "contacted": 0, "replied": 0})
+    for r in rows:
+        s = sources[r["source"]]
+        s["found"] += 1
+        s["contacted"] += r["stage"] != "found"
+        s["replied"] += bool(r["category"]) and r["stage"] != "bounced"
+
     public = {
         "pipeline": "client-acquisition",
         "ts": _iso(now),
         "sending": {"paused": bool(sending.get("paused"))},
         "funnel": funnel,
+        "sources": dict(sources),
         "sent_14d": len(recent),
         "bounced_14d": sum(r["stage"] == "bounced" for r in recent),
         "replied_14d": sum(bool(r["category"]) and r["stage"] != "bounced" for r in recent),

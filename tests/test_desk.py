@@ -67,3 +67,10 @@ def test_bounces_are_not_replies():
     public, private = desk.build([bounced], [], {"paused": False})
     assert public["funnel"]["contacted"] == 1 and public["funnel"]["replied"] == 0
     assert public["replied_14d"] == 0 and private["conversations"] == []
+
+
+def test_sources_are_counted_without_names():
+    public, private = desk.build([{**LEADS[0], "source_type": "tapline"}, LEADS[2]], [], {"paused": False})
+    assert public["sources"]["tapline"] == {"found": 1, "contacted": 1, "replied": 1}
+    assert public["sources"]["older"]["found"] == 1
+    assert private["waiting_on_you"][0]["source"] == "tapline"

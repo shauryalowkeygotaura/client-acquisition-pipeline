@@ -21,6 +21,10 @@ env:
   LINKEDIN_COOKIES_JSON: ${{ secrets.LINKEDIN_COOKIES_JSON }}
   FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
   SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+  # Google Maps leads (modules/tapline_scraper.py), on top of OSM. ~4 searches a
+  # weekday. The plan ends 2027-01-30, after which it switches itself off.
+  TAPLINE_API_KEY: ${{ secrets.TAPLINE_API_KEY }}
+  TAPLINE_RUN_CREDITS: ${{ vars.TAPLINE_RUN_CREDITS || '700' }}
   BOOKING_LINK: ${{ secrets.BOOKING_LINK }}
   # Email-finder cascade (modules/email_finder.py). Hunter first, Snov fallback.
   # Empty until the free-tier keys are created at hunter.io / snov.io and pasted

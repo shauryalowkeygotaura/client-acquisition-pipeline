@@ -392,6 +392,16 @@ def scrape_company(job: dict) -> dict:
             except Exception as e:
                 log.warning("email_finder failed for %s: %s", company_name, e)
 
+    # A blank here means "the website didn't say", not "there isn't one". Without
+    # this, the phone, address and email a source had already supplied were wiped
+    # for every clinic whose site was missing or silent. Shared mailboxes stay out.
+    known_email = (job.get("email") or "").strip()
+    if not research["email"] and known_email and not is_generic_mailbox(known_email) \
+            and _is_valid_email_domain(known_email):
+        research["email"] = known_email
+    for k in ("address", "phone", "hours", "instagram_handle"):
+        research[k] = research[k] or job.get(k) or ""
+
     return {**job, **research}
 
 
