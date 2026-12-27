@@ -60,7 +60,7 @@ def test_run_stays_inside_the_budget(monkeypatch):
     calls = []
     monkeypatch.setattr(t.requests, "get", lambda *a, **k: calls.append(1) or Reply(body={"results": [ITEM]}))
     assert sum(len(t.run(c)) for c in t.CITIES) >= 1
-    assert len(calls) == 700 // t.PAGE_COST and t.spent <= 700
+    assert len(calls) == t._budget() // t.PAGE_COST and t.spent <= t._budget()
 
 
 @pytest.mark.parametrize("status", [401, 402, 403, 429])

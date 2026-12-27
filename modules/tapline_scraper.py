@@ -32,6 +32,8 @@ QUERIES = [
     ("dental implant clinic", "dental"),
     ("physiotherapy clinic", "physio"),
     ("skin clinic", "medical"),
+    ("eye clinic", "optometry"),
+    ("multispeciality clinic", "medical"),
 ]
 
 spent = 0                    # credits charged by this run
@@ -45,9 +47,9 @@ def _key() -> str:
 
 def _budget() -> int:
     try:
-        return int(os.getenv("TAPLINE_RUN_CREDITS", "700"))
+        return int(os.getenv("TAPLINE_RUN_CREDITS", "1500"))
     except ValueError:
-        return 700
+        return 1500
 
 
 def enabled(today: date | None = None) -> bool:
