@@ -1,32 +1,240 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-25T13:15:04Z",
-  "count": 37,
+  "ts": "2026-12-28T14:25:08Z",
+  "count": 23,
   "leads": [
     {
-      "label": "Centre For Behavioural Sciences",
-      "source": "osm",
+      "label": "DR. MAHIMA'S EYE CLINIC",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+919549120753",
+      "whatsapp": "+919549120753",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "3D Vision Eye Hospital jaipur | Cataract, Squint and Paediatric Eye Specialist",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91-8058034567",
+      "whatsapp": "+91-8058034567",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Raghudeep Eye Hospital",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+911414043901",
+      "whatsapp": "+911414043901",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Abid Eye Care",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91 96644 94628",
+      "whatsapp": "+91 96644 94628",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Jai Eye Centre",
+      "source": "tapline",
+      "niche": "physio",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "09414036092",
+      "whatsapp": "09414036092",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "ASG Eye Hospital | Shyam Nagar, Jaipur",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+918040419777",
+      "whatsapp": "+918040419777",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "K.C.Memorial Eye Hospital",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91-141-2378811",
+      "whatsapp": "+91-141-2378811",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "iCare Hospital",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+919982994321",
+      "whatsapp": "+919982994321",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Jaipur Netralaya",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 6,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91 98288 92342",
+      "whatsapp": "+91 98288 92342",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Riddhi Eye Care",
+      "source": "tapline",
+      "niche": "optometry",
+      "score": 5,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+918561948413",
+      "whatsapp": "+918561948413",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Shubh Eyecare Centre & Opticals (Dr. Shubhnav Jain ) - Cataract Doctor |Motiyabind| Eye Doctor Gopalpura Jaipur",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 6,
+      "city": "Jaipur, Rajasthan",
+      "phone": "08043694062",
+      "whatsapp": "08043694062",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Nitesh Bansal",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 6,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91 94142 27970",
+      "whatsapp": "+91 94142 27970",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Anand Hospital & Eye Centre",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 7,
+      "city": "Jaipur, Rajasthan",
+      "phone": "1635271499",
+      "whatsapp": "1635271499",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Synergy Eye Care | Eye Clinic In Delhi | Child Eye | Glaucoma & Retina Surgery In Delhi | Lasik & Cataract Surgery In Delhi",
+      "source": "tapline",
       "niche": "medical",
       "score": 6,
       "city": "Delhi, Delhi",
-      "phone": "+91 9205006104",
-      "whatsapp": "+91 9205006104",
+      "phone": "+919266662116",
+      "whatsapp": "+919266662116",
       "website": "",
       "channels": {
-        "email": true,
+        "email": false,
         "linkedin": false,
         "whatsapp": false,
         "instagram": false
       }
     },
     {
-      "label": "FertiJoy IVF",
-      "source": "osm",
+      "label": "Shreya Eye Centre",
+      "source": "tapline",
       "niche": "medical",
-      "score": 5,
+      "score": 7,
       "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
+      "phone": "+91 9650772233",
+      "whatsapp": "+91 9650772233",
       "website": "",
       "channels": {
         "email": false,
@@ -36,189 +244,13 @@
       }
     },
     {
-      "label": "Ahinsa Dham",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "CloudNine",
-      "source": "osm",
-      "niche": "medical",
-      "score": 8,
-      "city": "Delhi, Delhi",
-      "phone": "+91 99728-99728",
-      "whatsapp": "+91 99728-99728",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Poly Clinic Madipur",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DGD, NewLahore Shastri Nagar",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DGD, Gur Mandi",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DGD, Bank Enclave",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DGD Dilshad Garden",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DGD Kalkaji",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DGD Babarpur",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "LearnningTree",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "JIMS",
-      "source": "osm",
-      "niche": "optometry",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "+91 9871097501",
-      "whatsapp": "+91 9871097501",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Adriel High",
-      "source": "osm",
+      "label": "Khanna Medicare Centre",
+      "source": "tapline",
       "niche": "medical",
       "score": 6,
       "city": "Delhi, Delhi",
-      "phone": "+91-011-27933377",
-      "whatsapp": "+91-011-27933377",
+      "phone": "9811087156",
+      "whatsapp": "9811087156",
       "website": "",
       "channels": {
         "email": true,
@@ -228,349 +260,29 @@
       }
     },
     {
-      "label": "Hari Vidya Bhawan",
-      "source": "osm",
-      "niche": "optometry",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "+91-9312037700",
-      "whatsapp": "+91-9312037700",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Bharti Vidya Bhawan",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "7011193662",
-      "whatsapp": "7011193662",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Omkar Speech and Hearing Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Mumbai, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Doctor Sunil C. Ullal",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Mumbai, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "सुविधा क्लिनिक, डॉ निपुल पटेल, एमबीबीएस - ठाकूर व्हिलेज",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Mumbai, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Doctor Zeenat Bhalwani. Dermatologist & Cosmetologist.",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Mumbai, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Nova IVF Fertility",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Mumbai, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Archana Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Kalpataru Homoeopathy Clinic, Bowenpally,",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Sagar's Homeopathy Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. M. Prashanthi Homoeo Physician",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Sai Orthopaedic Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DR. Raja Sekar's Skin, hair & laser clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Amrutha Multi Speciality Clinics",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Chitlus Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "SV Care Poly Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Esani Diabetes & Multi Speciality Center",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Ishta Woman & Children Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Bhavani Poly Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "B.Gandhi First Aid Center",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Mamatha Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Thanvik Smile Care",
-      "source": "osm",
+      "label": "KAILASH EYE CARE (PART OF COMET EYE HOSPITALS)",
+      "source": "tapline",
       "niche": "dental",
-      "score": 5,
-      "city": "Chennai, Tamil Nadu",
-      "phone": "",
-      "whatsapp": "",
+      "score": 6,
+      "city": "Delhi, Delhi",
+      "phone": "+91 8882679770",
+      "whatsapp": "+91 8882679770",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sehgal Superspeciality Eye Care",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 6,
+      "city": "Delhi, Delhi",
+      "phone": "+919266545467",
+      "whatsapp": "+919266545467",
       "website": "",
       "channels": {
         "email": false,
@@ -580,13 +292,77 @@
       }
     },
     {
-      "label": "Gupta Integrated Clinic",
-      "source": "osm",
-      "niche": "medical",
+      "label": "Mahavir nethralaya",
+      "source": "tapline",
+      "niche": "optometry",
       "score": 5,
-      "city": "Indore, Madhya Pradesh",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Delhi, Delhi",
+      "phone": "+918700681736",
+      "whatsapp": "+918700681736",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Save Sight Centre Eye Hospital",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 9,
+      "city": "Delhi, Delhi",
+      "phone": "+91-9210914391",
+      "whatsapp": "+91-9210914391",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Synergy Eye Care",
+      "source": "tapline",
+      "niche": "optometry",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+919266662115",
+      "whatsapp": "+919266662115",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Basu Eye Care Centre: Best Eye Hospital In Delhi",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 6,
+      "city": "Delhi, Delhi",
+      "phone": "+91 8235808080",
+      "whatsapp": "+91 8235808080",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Vikas Bharti",
+      "source": "osm",
+      "niche": "optometry",
+      "score": 6,
+      "city": "Delhi, Delhi",
+      "phone": "011-27052641",
+      "whatsapp": "011-27052641",
       "website": "",
       "channels": {
         "email": false,
