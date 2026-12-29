@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T14:25:13.222452+00:00",
+  "generated_at": "2026-12-29T14:09:51.407121+00:00",
   "min_score": 7,
   "target": 20,
   "count": 20,
   "skipped": {
-    "no_handle": 968,
-    "below_a_tier": 48
+    "no_handle": 993,
+    "below_a_tier": 51
   },
   "cities": [
     "unknown"
@@ -75,6 +75,15 @@
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Jaipur, Rajasthan miss calls after hours\ni built a voice agent that picks up the phone and books appointments"
     },
     {
+      "slug": "mansarovar-eye-hospital",
+      "company_name": "Mansarovar Eye Hospital",
+      "handle": "mansarovareyehospital",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Lucknow often miss late calls\ni built a thing that picks up the clinic phone when no one can + books the appointment\n can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
       "slug": "maya-eye-hospital",
       "company_name": "MAYA EYE HOSPITAL",
       "handle": "mayaeyedentalhospital",
@@ -82,6 +91,15 @@
       "niche": "medical",
       "score": 8,
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\ni'm looking at service businesses in Jaipur, Rajasthan for it\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "medivision-eye-care-centre",
+      "company_name": "MediVision Eye Care Centre",
+      "handle": "medivisioneyecarecentre",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm shaurya, i'm at dps rkp and doing a school project\nnoticed eye clinics in hyderabad, telangana miss late calls\ni built a thing that picks up the phone when no one can + books the slot\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
       "slug": "naavya-eye-care",
@@ -111,6 +129,15 @@
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Jaipur, Rajasthan miss calls at night\ni built a thing that picks up the phone and books the appointment\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
+      "slug": "swarup-eye-centre",
+      "company_name": "Swarup Eye Centre",
+      "handle": "swarup_eye_centre",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists opening hours of 9am to 7pm.\n\ni built a thing that picks up the phone when no one can and books the appointment.\n\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
       "slug": "the-sight-avenue-dr-suraj-munjal",
       "company_name": "The Sight Avenue - Dr Suraj Munjal",
       "handle": "thesightavenueeyehospital",
@@ -127,6 +154,15 @@
       "niche": "medical",
       "score": 8,
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in bangalore often miss calls\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "win-vision-eye-hospitals",
+      "company_name": "Win Vision Eye Hospitals",
+      "handle": "winvisioneyehospitals",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey i'm shaurya, at dps rkp doing a school project\nservice businesses in hyderabad often miss late calls\ni built a thing that picks up the phone when no one can + books the appointment\ni need a real clinic to test it on for my project. can i set it up for yours this week? free. if not no worries"
     },
     {
       "slug": "24byme-diabetes-treatment-clinic",
@@ -154,42 +190,6 @@
       "niche": "medical",
       "score": 7,
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in delhi miss a lot of after-hours calls\ni built a thing that picks up the phone when no one can + books the slot\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
-    },
-    {
-      "slug": "devi-eye-hospital-hsr",
-      "company_name": "Devi Eye Hospital HSR",
-      "handle": "devieyehospitalbangalore",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 7,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nworking on this for service businesses in Bangalore, Karnataka\ni built a thing that picks up the clinic phone when no one can + books the appointment\nfree, need a real clinic for my project. can i set it up for ur clinic this week? if not no worries"
-    },
-    {
-      "slug": "dr-jains-eye-clinic-eye-specialist-in-arekere-bangalore",
-      "company_name": "Dr. Jain's Eye Clinic - Eye Specialist in Arekere, Bangalore",
-      "handle": "drjainseyeclinic",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 7,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and doing a school project\nworking on this for service businesses in Bangalore\ni built a thing that picks up the clinic phone when no one can + books the appointment\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
-    },
-    {
-      "slug": "dr-tejashree-bakre",
-      "company_name": "Dr. Tejashree Bakre",
-      "handle": "drtejashree_bakre",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 7,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in mumbai miss late calls\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
-    },
-    {
-      "slug": "kapoor-eye-hospital-jaipur",
-      "company_name": "Kapoor Eye Hospital Jaipur",
-      "handle": "kapooreyehospital",
-      "city": "unknown",
-      "niche": "dental",
-      "score": 7,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website asks patients to call to book an appointment.\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     }
   ]
 }

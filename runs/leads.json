@@ -1,144 +1,16 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-28T14:25:08Z",
-  "count": 23,
+  "ts": "2026-12-29T14:09:46Z",
+  "count": 31,
   "leads": [
     {
-      "label": "DR. MAHIMA'S EYE CLINIC",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+919549120753",
-      "whatsapp": "+919549120753",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "3D Vision Eye Hospital jaipur | Cataract, Squint and Paediatric Eye Specialist",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+91-8058034567",
-      "whatsapp": "+91-8058034567",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Raghudeep Eye Hospital",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+911414043901",
-      "whatsapp": "+911414043901",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Abid Eye Care",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+91 96644 94628",
-      "whatsapp": "+91 96644 94628",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Jai Eye Centre",
-      "source": "tapline",
-      "niche": "physio",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "09414036092",
-      "whatsapp": "09414036092",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "ASG Eye Hospital | Shyam Nagar, Jaipur",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+918040419777",
-      "whatsapp": "+918040419777",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "K.C.Memorial Eye Hospital",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+91-141-2378811",
-      "whatsapp": "+91-141-2378811",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "iCare Hospital",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+919982994321",
-      "whatsapp": "+919982994321",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Jaipur Netralaya",
+      "label": "Shree Meenakshi Eye Hospital, Nallakunta, Hyderabad",
       "source": "tapline",
       "niche": "medical",
       "score": 6,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+91 98288 92342",
-      "whatsapp": "+91 98288 92342",
+      "city": "Hyderabad, Telangana",
+      "phone": "9381848072",
+      "whatsapp": "9381848072",
       "website": "",
       "channels": {
         "email": false,
@@ -148,29 +20,29 @@
       }
     },
     {
-      "label": "Riddhi Eye Care",
+      "label": "Win Vision Eye Hospitals",
       "source": "tapline",
-      "niche": "optometry",
+      "niche": "medical",
+      "score": 8,
+      "city": "Hyderabad, Telangana",
+      "phone": "9100004444",
+      "whatsapp": "9100004444",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Challa Eye Care Centre | Best Eye Hospital in Hyderabad | Cataract and Lasik Eye Surgery",
+      "source": "tapline",
+      "niche": "medical",
       "score": 5,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+918561948413",
-      "whatsapp": "+918561948413",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Shubh Eyecare Centre & Opticals (Dr. Shubhnav Jain ) - Cataract Doctor |Motiyabind| Eye Doctor Gopalpura Jaipur",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 6,
-      "city": "Jaipur, Rajasthan",
-      "phone": "08043694062",
-      "whatsapp": "08043694062",
+      "city": "Hyderabad, Telangana",
+      "phone": "040-40137750",
+      "whatsapp": "040-40137750",
       "website": "",
       "channels": {
         "email": true,
@@ -180,29 +52,13 @@
       }
     },
     {
-      "label": "Dr. Nitesh Bansal",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 6,
-      "city": "Jaipur, Rajasthan",
-      "phone": "+91 94142 27970",
-      "whatsapp": "+91 94142 27970",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Anand Hospital & Eye Centre",
+      "label": "Dr P Siva Reddy Eye Hospital",
       "source": "tapline",
       "niche": "medical",
       "score": 7,
-      "city": "Jaipur, Rajasthan",
-      "phone": "1635271499",
-      "whatsapp": "1635271499",
+      "city": "Hyderabad, Telangana",
+      "phone": "9192814521",
+      "whatsapp": "9192814521",
       "website": "",
       "channels": {
         "email": false,
@@ -212,29 +68,13 @@
       }
     },
     {
-      "label": "Synergy Eye Care | Eye Clinic In Delhi | Child Eye | Glaucoma & Retina Surgery In Delhi | Lasik & Cataract Surgery In Delhi",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 6,
-      "city": "Delhi, Delhi",
-      "phone": "+919266662116",
-      "whatsapp": "+919266662116",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Shreya Eye Centre",
+      "label": "Global Eye Hospital",
       "source": "tapline",
       "niche": "medical",
       "score": 7,
-      "city": "Delhi, Delhi",
-      "phone": "+91 9650772233",
-      "whatsapp": "+91 9650772233",
+      "city": "Hyderabad, Telangana",
+      "phone": "+91 8008228811",
+      "whatsapp": "+91 8008228811",
       "website": "",
       "channels": {
         "email": false,
@@ -244,13 +84,13 @@
       }
     },
     {
-      "label": "Khanna Medicare Centre",
+      "label": "Eye Care Hyderabad Super Specialty Eye Hospital",
       "source": "tapline",
       "niche": "medical",
       "score": 6,
-      "city": "Delhi, Delhi",
-      "phone": "9811087156",
-      "whatsapp": "9811087156",
+      "city": "Hyderabad, Telangana",
+      "phone": "+919246585883",
+      "whatsapp": "+919246585883",
       "website": "",
       "channels": {
         "email": true,
@@ -260,29 +100,13 @@
       }
     },
     {
-      "label": "KAILASH EYE CARE (PART OF COMET EYE HOSPITALS)",
-      "source": "tapline",
-      "niche": "dental",
-      "score": 6,
-      "city": "Delhi, Delhi",
-      "phone": "+91 8882679770",
-      "whatsapp": "+91 8882679770",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Sehgal Superspeciality Eye Care",
+      "label": "MediVision Eye Care Centre",
       "source": "tapline",
       "niche": "medical",
-      "score": 6,
-      "city": "Delhi, Delhi",
-      "phone": "+919266545467",
-      "whatsapp": "+919266545467",
+      "score": 8,
+      "city": "Hyderabad, Telangana",
+      "phone": "9190001800",
+      "whatsapp": "9190001800",
       "website": "",
       "channels": {
         "email": false,
@@ -292,29 +116,13 @@
       }
     },
     {
-      "label": "Mahavir nethralaya",
-      "source": "tapline",
-      "niche": "optometry",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "+918700681736",
-      "whatsapp": "+918700681736",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Save Sight Centre Eye Hospital",
+      "label": "Smart Vision Eye Hospitals",
       "source": "tapline",
       "niche": "medical",
-      "score": 9,
-      "city": "Delhi, Delhi",
-      "phone": "+91-9210914391",
-      "whatsapp": "+91-9210914391",
+      "score": 7,
+      "city": "Hyderabad, Telangana",
+      "phone": "+91 9885873344",
+      "whatsapp": "+91 9885873344",
       "website": "",
       "channels": {
         "email": false,
@@ -324,45 +132,365 @@
       }
     },
     {
-      "label": "Synergy Eye Care",
-      "source": "tapline",
-      "niche": "optometry",
-      "score": 5,
-      "city": "Delhi, Delhi",
-      "phone": "+919266662115",
-      "whatsapp": "+919266662115",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Basu Eye Care Centre: Best Eye Hospital In Delhi",
+      "label": "Maxivision Eye Hospital - Somajiguda",
       "source": "tapline",
       "niche": "medical",
-      "score": 6,
-      "city": "Delhi, Delhi",
-      "phone": "+91 8235808080",
-      "whatsapp": "+91 8235808080",
+      "score": 7,
+      "city": "Hyderabad, Telangana",
+      "phone": "172753167663",
+      "whatsapp": "172753167663",
       "website": "",
       "channels": {
-        "email": true,
+        "email": false,
         "linkedin": false,
         "whatsapp": false,
         "instagram": false
       }
     },
     {
-      "label": "Vikas Bharti",
+      "label": "Dr. Akbar Super Speciality Eye Hospital Mehdipatnam Hyderabad",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 7,
+      "city": "Hyderabad, Telangana",
+      "phone": "040-66362660",
+      "whatsapp": "040-66362660",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Pradeep Balli Diabetic Foot Clinic",
       "source": "osm",
-      "niche": "optometry",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "8885633033",
+      "whatsapp": "8885633033",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Raghu Gastero & Liver Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "6305814574",
+      "whatsapp": "6305814574",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Neo Children's Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "6281922145",
+      "whatsapp": "6281922145",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Srinivasa Clinic, Chinthal",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "8008651753",
+      "whatsapp": "8008651753",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Raghupathi Reddy Hospital",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "040 27208015",
+      "whatsapp": "040 27208015",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Nirmalam Lifestyle Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "+919491886881",
+      "whatsapp": "+919491886881",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "نتیا ڈائگنوسٹک سینٹر",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "+91 40 2331 8619",
+      "whatsapp": "+91 40 2331 8619",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Dilip M Babu MD DM - Best Nephrologist and Kidney Transplant Physician in Hyderabad",
+      "source": "osm",
+      "niche": "medical",
       "score": 6,
-      "city": "Delhi, Delhi",
-      "phone": "011-27052641",
-      "whatsapp": "011-27052641",
+      "city": "Hyderabad, Telangana",
+      "phone": "+91-9052112220",
+      "whatsapp": "+91-9052112220",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "DR. RADHAKRISHNA RAO SAGI",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Viha Ortho Care",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Jalapathi Reddy Mandala",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr.MALLENA's DENTAL Hospitals,",
+      "source": "osm",
+      "niche": "dental",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "+91 9849805036",
+      "whatsapp": "+91 9849805036",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Vi Clinic Dental & Women Care",
+      "source": "osm",
+      "niche": "dental",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "+917799094444",
+      "whatsapp": "+917799094444",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Surya's Skin Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Hyderabad, Telangana",
+      "phone": "6309-360333",
+      "whatsapp": "6309-360333",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Kindle Clinics",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Hyderabad, Telangana",
+      "phone": "+91 90000 22004",
+      "whatsapp": "+91 90000 22004",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Neha's Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Hyderabad, Telangana",
+      "phone": "9199590963",
+      "whatsapp": "9199590963",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Srikanth Neuro Centre",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Hyderabad, Telangana",
+      "phone": "+91 9642627779",
+      "whatsapp": "+91 9642627779",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sai Ayush Ayurveda - Panchakarma Clinic",
+      "source": "osm",
+      "niche": "dental",
+      "score": 7,
+      "city": "Hyderabad, Telangana",
+      "phone": "2026-12605090",
+      "whatsapp": "2026-12605090",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Home Sree Towers",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "1370550578",
+      "whatsapp": "1370550578",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Amvi Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "+91-9676-826444",
+      "whatsapp": "+91-9676-826444",
+      "website": "",
+      "channels": {
+        "email": true,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "PHYSIOMEND SPORTS REHAB STUDIO",
+      "source": "osm",
+      "niche": "medical",
+      "score": 7,
+      "city": "Hyderabad, Telangana",
+      "phone": "9186868179",
+      "whatsapp": "9186868179",
       "website": "",
       "channels": {
         "email": false,
