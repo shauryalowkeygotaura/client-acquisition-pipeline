@@ -1,8 +1,8 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-29T14:09:49Z",
+  "ts": "2026-12-29T17:27:36Z",
   "sending": {
-    "paused": false
+    "paused": true
   },
   "funnel": {
     "found": 1083,
@@ -31,9 +31,9 @@
     }
   },
   "sent_14d": 39,
-  "bounced_14d": 0,
+  "bounced_14d": 2,
   "replied_14d": 0,
-  "waiting": 1,
+  "waiting": 2,
   "gate_blocks": 5,
   "encrypted": "desk.enc.json",
   "people_queued": 0,
