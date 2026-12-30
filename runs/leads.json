@@ -1,16 +1,16 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-29T14:09:46Z",
-  "count": 31,
+  "ts": "2026-12-30T13:50:20Z",
+  "count": 36,
   "leads": [
     {
-      "label": "Shree Meenakshi Eye Hospital, Nallakunta, Hyderabad",
-      "source": "tapline",
+      "label": "Dr Bhoomika Jain | Gynecologist in Marine Lines, Mumbai",
+      "source": "osm",
       "niche": "medical",
       "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "9381848072",
-      "whatsapp": "9381848072",
+      "city": "Mumbai, Maharashtra",
+      "phone": "98708 01801",
+      "whatsapp": "98708 01801",
       "website": "",
       "channels": {
         "email": false,
@@ -20,13 +20,157 @@
       }
     },
     {
-      "label": "Win Vision Eye Hospitals",
-      "source": "tapline",
+      "label": "Dr. K Saketh",
+      "source": "osm",
       "niche": "medical",
+      "score": 5,
+      "city": "Hyderabad, Telangana",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Innoveda Dr Mehta",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-7498222152",
+      "whatsapp": "+91-7498222152",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Orthopaedic Fracture Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-8888616508",
+      "whatsapp": "+91-8888616508",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "DR. AMEET DRAVID",
+      "source": "osm",
+      "niche": "medical",
+      "score": 4,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9860144645",
+      "whatsapp": "+91-9860144645",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Jain's Dental Care",
+      "source": "osm",
+      "niche": "dental",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9172037082",
+      "whatsapp": "+91-9172037082",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Prashant Khandelwal’s Brain & Spine Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sinkar Cardiac Care",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-7499886741",
+      "whatsapp": "+91-7499886741",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Ashraf Khan Orthopaedic Joint Care Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "9823504741",
+      "whatsapp": "9823504741",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "DR. UPLENCHWAR'S WOMENS & EYE CARE CLINIC",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-8149828909",
+      "whatsapp": "+91-8149828909",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "INTEGRITY DENTAL CARE",
+      "source": "osm",
+      "niche": "dental",
       "score": 8,
-      "city": "Hyderabad, Telangana",
-      "phone": "9100004444",
-      "whatsapp": "9100004444",
+      "city": "Pune, Maharashtra",
+      "phone": "+91-8308829956",
+      "whatsapp": "+91-8308829956",
       "website": "",
       "channels": {
         "email": false,
@@ -36,29 +180,13 @@
       }
     },
     {
-      "label": "Challa Eye Care Centre | Best Eye Hospital in Hyderabad | Cataract and Lasik Eye Surgery",
-      "source": "tapline",
+      "label": "C/O Life Wellness Clinic",
+      "source": "osm",
       "niche": "medical",
       "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "040-40137750",
-      "whatsapp": "040-40137750",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr P Siva Reddy Eye Hospital",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 7,
-      "city": "Hyderabad, Telangana",
-      "phone": "9192814521",
-      "whatsapp": "9192814521",
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
       "website": "",
       "channels": {
         "email": false,
@@ -68,13 +196,13 @@
       }
     },
     {
-      "label": "Global Eye Hospital",
-      "source": "tapline",
+      "label": "Pendse's PhysiTech Pvt. Ltd.",
+      "source": "osm",
       "niche": "medical",
-      "score": 7,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91 8008228811",
-      "whatsapp": "+91 8008228811",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-7776912067",
+      "whatsapp": "+91-7776912067",
       "website": "",
       "channels": {
         "email": false,
@@ -84,29 +212,301 @@
       }
     },
     {
-      "label": "Eye Care Hyderabad Super Specialty Eye Hospital",
-      "source": "tapline",
+      "label": "Perfection Hair Transplant Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "SNEH CHILD CARE CLINIC",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Bhushan Khedkar, Rubi hall  clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Mother Care Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Orthopedic Speciality Care Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9822374140",
+      "whatsapp": "+91-9822374140",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "OncoWin Cancer Clinic",
+      "source": "osm",
+      "niche": "dental",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91 9726317512",
+      "whatsapp": "+91 9726317512",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "DENTAL FITNESS",
+      "source": "osm",
+      "niche": "dental",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9822910294",
+      "whatsapp": "+91-9822910294",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Leena Hiremath",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. R M Rajpurohit - Metro Advanced Homeopathy Clinic",
+      "source": "osm",
+      "niche": "dental",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9921566655",
+      "whatsapp": "+91-9921566655",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "HEART HEALTH CLINIC",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9130446737",
+      "whatsapp": "+91-9130446737",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Healing Touch Clinic",
+      "source": "osm",
       "niche": "medical",
       "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "+919246585883",
-      "whatsapp": "+919246585883",
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9139509502",
+      "whatsapp": "+91-9139509502",
       "website": "",
       "channels": {
-        "email": true,
+        "email": false,
         "linkedin": false,
         "whatsapp": false,
         "instagram": false
       }
     },
     {
-      "label": "MediVision Eye Care Centre",
-      "source": "tapline",
+      "label": "J M Diagnostic Centre - Madhu - Meet Diabetes",
+      "source": "osm",
       "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Neo Clinic Artery and Vein Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9096616076",
+      "whatsapp": "+91-9096616076",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "BHURAT CLINIC",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9604903673",
+      "whatsapp": "+91-9604903673",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Shweta Mehta's SKIN CARE CLINIC",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Prime Care Clinic & Diagnostics",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Priime Nephrocare, Nutrition and Wellness Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Kiran Kharat",
+      "source": "osm",
+      "niche": "dental",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9850402703",
+      "whatsapp": "+91-9850402703",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "SMILE GALLERY DENTAL CARE CENTRE",
+      "source": "osm",
+      "niche": "dental",
       "score": 8,
-      "city": "Hyderabad, Telangana",
-      "phone": "9190001800",
-      "whatsapp": "9190001800",
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9422356105",
+      "whatsapp": "+91-9422356105",
       "website": "",
       "channels": {
         "email": false,
@@ -116,285 +516,13 @@
       }
     },
     {
-      "label": "Smart Vision Eye Hospitals",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 7,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91 9885873344",
-      "whatsapp": "+91 9885873344",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Maxivision Eye Hospital - Somajiguda",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 7,
-      "city": "Hyderabad, Telangana",
-      "phone": "172753167663",
-      "whatsapp": "172753167663",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Akbar Super Speciality Eye Hospital Mehdipatnam Hyderabad",
-      "source": "tapline",
-      "niche": "medical",
-      "score": 7,
-      "city": "Hyderabad, Telangana",
-      "phone": "040-66362660",
-      "whatsapp": "040-66362660",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Pradeep Balli Diabetic Foot Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "8885633033",
-      "whatsapp": "8885633033",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Raghu Gastero & Liver Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "6305814574",
-      "whatsapp": "6305814574",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Neo Children's Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "6281922145",
-      "whatsapp": "6281922145",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Srinivasa Clinic, Chinthal",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "8008651753",
-      "whatsapp": "8008651753",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Raghupathi Reddy Hospital",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "040 27208015",
-      "whatsapp": "040 27208015",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Nirmalam Lifestyle Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "+919491886881",
-      "whatsapp": "+919491886881",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "نتیا ڈائگنوسٹک سینٹر",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91 40 2331 8619",
-      "whatsapp": "+91 40 2331 8619",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Dilip M Babu MD DM - Best Nephrologist and Kidney Transplant Physician in Hyderabad",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91-9052112220",
-      "whatsapp": "+91-9052112220",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DR. RADHAKRISHNA RAO SAGI",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Viha Ortho Care",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Jalapathi Reddy Mandala",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr.MALLENA's DENTAL Hospitals,",
+      "label": "Dr Sanket Bankar - oncosurgeon",
       "source": "osm",
       "niche": "dental",
       "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91 9849805036",
-      "whatsapp": "+91 9849805036",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Vi Clinic Dental & Women Care",
-      "source": "osm",
-      "niche": "dental",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "+917799094444",
-      "whatsapp": "+917799094444",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Surya's Skin Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "6309-360333",
-      "whatsapp": "6309-360333",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Kindle Clinics",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91 90000 22004",
-      "whatsapp": "+91 90000 22004",
+      "city": "Pune, Maharashtra",
+      "phone": "+91-8956062736",
+      "whatsapp": "+91-8956062736",
       "website": "",
       "channels": {
         "email": false,
@@ -404,45 +532,13 @@
       }
     },
     {
-      "label": "Dr. Neha's Clinic",
+      "label": "Dr. Usha Pratap",
       "source": "osm",
       "niche": "medical",
       "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "9199590963",
-      "whatsapp": "9199590963",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Srikanth Neuro Centre",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91 9642627779",
-      "whatsapp": "+91 9642627779",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Sai Ayush Ayurveda - Panchakarma Clinic",
-      "source": "osm",
-      "niche": "dental",
-      "score": 7,
-      "city": "Hyderabad, Telangana",
-      "phone": "2026-12605090",
-      "whatsapp": "2026-12605090",
+      "city": "Pune, Maharashtra",
+      "phone": "+91 7276377437",
+      "whatsapp": "+91 7276377437",
       "website": "",
       "channels": {
         "email": false,
@@ -452,13 +548,13 @@
       }
     },
     {
-      "label": "Home Sree Towers",
+      "label": "Dhope Diabetes Care and Thyroid Clinic",
       "source": "osm",
       "niche": "medical",
-      "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "1370550578",
-      "whatsapp": "1370550578",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-7888241241",
+      "whatsapp": "+91-7888241241",
       "website": "",
       "channels": {
         "email": false,
@@ -468,29 +564,13 @@
       }
     },
     {
-      "label": "Amvi Clinic",
+      "label": "SUNSHINE ORTHOPEDIC CLINIC",
       "source": "osm",
       "niche": "medical",
       "score": 5,
-      "city": "Hyderabad, Telangana",
-      "phone": "+91-9676-826444",
-      "whatsapp": "+91-9676-826444",
-      "website": "",
-      "channels": {
-        "email": true,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "PHYSIOMEND SPORTS REHAB STUDIO",
-      "source": "osm",
-      "niche": "medical",
-      "score": 7,
-      "city": "Hyderabad, Telangana",
-      "phone": "9186868179",
-      "whatsapp": "9186868179",
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9890496959",
+      "whatsapp": "+91-9890496959",
       "website": "",
       "channels": {
         "email": false,
