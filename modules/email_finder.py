@@ -169,12 +169,12 @@ def _snov_lookup(domain: str, full_name: str | None) -> str | None:
         r = requests.get("https://api.snov.io/v2/domain-emails-with-info", params=params, timeout=10)
         if r.ok:
             emails = (r.json() or {}).get("emails", [])
-            for e in emails:
+            # Snov also lists guesses. Use one only if Snov checked it or the mail server accepts it.
+            personal_first = sorted(emails, key=lambda e: (e.get("emailType") or e.get("type")) != "personal")
+            for e in personal_first:
                 addr = e.get("email")
-                if addr and (e.get("emailType") or e.get("type")) == "personal":
+                if addr and (str(e.get("status")).lower() in ("verified", "valid") or smtp_probe(addr)):
                     return addr
-            if emails:
-                return emails[0].get("email")
     except Exception as e:
         log.warning("Snov.io lookup failed for %s: %s", domain, e)
     return None
