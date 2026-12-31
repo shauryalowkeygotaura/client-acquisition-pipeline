@@ -1,11 +1,11 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-31T10:51:13Z",
+  "ts": "2026-12-31T14:34:17Z",
   "sending": {
     "paused": true
   },
   "funnel": {
-    "found": 1122,
+    "found": 1164,
     "contacted": 88,
     "replied": 1,
     "interested": 1,
@@ -20,12 +20,12 @@
       "replied": 0
     },
     "osm": {
-      "found": 967,
+      "found": 1007,
       "contacted": 72,
       "replied": 1
     },
     "tapline": {
-      "found": 54,
+      "found": 56,
       "contacted": 11,
       "replied": 0
     }

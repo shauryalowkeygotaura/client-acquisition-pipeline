@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T13:50:26.059935+00:00",
+  "generated_at": "2026-12-31T14:34:19.084780+00:00",
   "min_score": 7,
   "target": 20,
   "count": 20,
   "skipped": {
-    "no_handle": 1029,
-    "below_a_tier": 53
+    "no_handle": 1066,
+    "below_a_tier": 58
   },
   "cities": [
     "unknown"

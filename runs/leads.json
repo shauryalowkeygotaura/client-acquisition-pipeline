@@ -1,30 +1,14 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-30T13:50:20Z",
-  "count": 36,
+  "ts": "2026-12-31T14:34:14Z",
+  "count": 37,
   "leads": [
     {
-      "label": "Dr Bhoomika Jain | Gynecologist in Marine Lines, Mumbai",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Mumbai, Maharashtra",
-      "phone": "98708 01801",
-      "whatsapp": "98708 01801",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. K Saketh",
+      "label": "HEALTH POINT CLINIC - DR. NISHA KAPOOR",
       "source": "osm",
       "niche": "medical",
       "score": 5,
-      "city": "Hyderabad, Telangana",
+      "city": "Pune, Maharashtra",
       "phone": "",
       "whatsapp": "",
       "website": "",
@@ -36,29 +20,13 @@
       }
     },
     {
-      "label": "Innoveda Dr Mehta",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-7498222152",
-      "whatsapp": "+91-7498222152",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Orthopaedic Fracture Clinic",
+      "label": "Healing Bones Clinic",
       "source": "osm",
       "niche": "medical",
       "score": 5,
       "city": "Pune, Maharashtra",
-      "phone": "+91-8888616508",
-      "whatsapp": "+91-8888616508",
+      "phone": "",
+      "whatsapp": "",
       "website": "",
       "channels": {
         "email": false,
@@ -68,13 +36,13 @@
       }
     },
     {
-      "label": "DR. AMEET DRAVID",
+      "label": "Dr. Devendra Vartak",
       "source": "osm",
       "niche": "medical",
-      "score": 4,
+      "score": 5,
       "city": "Pune, Maharashtra",
-      "phone": "+91-9860144645",
-      "whatsapp": "+91-9860144645",
+      "phone": "+91-9552566477",
+      "whatsapp": "+91-9552566477",
       "website": "",
       "channels": {
         "email": false,
@@ -84,13 +52,93 @@
       }
     },
     {
-      "label": "Dr Jain's Dental Care",
+      "label": "New Horizons Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Aadhya Orthopaedic and Physiotherapy Care",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr Priyamvada Shah",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-8975065252",
+      "whatsapp": "+91-8975065252",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "The Spine Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9422552350",
+      "whatsapp": "+91-9422552350",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Happy Dent",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Sahu's Dental & Orthodontic Care",
       "source": "osm",
       "niche": "dental",
       "score": 5,
       "city": "Pune, Maharashtra",
-      "phone": "+91-9172037082",
-      "whatsapp": "+91-9172037082",
+      "phone": "+91-8087726279",
+      "whatsapp": "+91-8087726279",
       "website": "",
       "channels": {
         "email": false,
@@ -100,7 +148,7 @@
       }
     },
     {
-      "label": "Dr. Prashant Khandelwal’s Brain & Spine Clinic",
+      "label": "HRIDAYASTH HEART CLINIC",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -116,71 +164,7 @@
       }
     },
     {
-      "label": "Sinkar Cardiac Care",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-7499886741",
-      "whatsapp": "+91-7499886741",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Ashraf Khan Orthopaedic Joint Care Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "9823504741",
-      "whatsapp": "9823504741",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DR. UPLENCHWAR'S WOMENS & EYE CARE CLINIC",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-8149828909",
-      "whatsapp": "+91-8149828909",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "INTEGRITY DENTAL CARE",
-      "source": "osm",
-      "niche": "dental",
-      "score": 8,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-8308829956",
-      "whatsapp": "+91-8308829956",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "C/O Life Wellness Clinic",
+      "label": "Dr. Qaedjohar Dhariwal",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -196,23 +180,7 @@
       }
     },
     {
-      "label": "Pendse's PhysiTech Pvt. Ltd.",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-7776912067",
-      "whatsapp": "+91-7776912067",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Perfection Hair Transplant Clinic",
+      "label": "TEETHZ TANTRAS™",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -228,7 +196,23 @@
       }
     },
     {
-      "label": "SNEH CHILD CARE CLINIC",
+      "label": "Dr. Mandar Dhamangaonkar",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9890939911",
+      "whatsapp": "+91-9890939911",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Vardhaman Eye Care",
       "source": "osm",
       "niche": "medical",
       "score": 5,
@@ -244,91 +228,11 @@
       }
     },
     {
-      "label": "Dr. Bhushan Khedkar, Rubi hall  clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Mother Care Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Orthopedic Speciality Care Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9822374140",
-      "whatsapp": "+91-9822374140",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "OncoWin Cancer Clinic",
-      "source": "osm",
-      "niche": "dental",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91 9726317512",
-      "whatsapp": "+91 9726317512",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "DENTAL FITNESS",
+      "label": "THE DENTAL STUDIO",
       "source": "osm",
       "niche": "dental",
       "score": 5,
       "city": "Pune, Maharashtra",
-      "phone": "+91-9822910294",
-      "whatsapp": "+91-9822910294",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Leena Hiremath",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
       "phone": "",
       "whatsapp": "",
       "website": "",
@@ -340,189 +244,13 @@
       }
     },
     {
-      "label": "Dr. R M Rajpurohit - Metro Advanced Homeopathy Clinic",
-      "source": "osm",
-      "niche": "dental",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9921566655",
-      "whatsapp": "+91-9921566655",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "HEART HEALTH CLINIC",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9130446737",
-      "whatsapp": "+91-9130446737",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Healing Touch Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9139509502",
-      "whatsapp": "+91-9139509502",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "J M Diagnostic Centre - Madhu - Meet Diabetes",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Neo Clinic Artery and Vein Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9096616076",
-      "whatsapp": "+91-9096616076",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "BHURAT CLINIC",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9604903673",
-      "whatsapp": "+91-9604903673",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Shweta Mehta's SKIN CARE CLINIC",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Prime Care Clinic & Diagnostics",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Priime Nephrocare, Nutrition and Wellness Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Kiran Kharat",
-      "source": "osm",
-      "niche": "dental",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9850402703",
-      "whatsapp": "+91-9850402703",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "SMILE GALLERY DENTAL CARE CENTRE",
-      "source": "osm",
-      "niche": "dental",
-      "score": 8,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9422356105",
-      "whatsapp": "+91-9422356105",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Sanket Bankar - oncosurgeon",
+      "label": "THE SPECIALITY DENTAL CLINIC",
       "source": "osm",
       "niche": "dental",
       "score": 5,
       "city": "Pune, Maharashtra",
-      "phone": "+91-8956062736",
-      "whatsapp": "+91-8956062736",
+      "phone": "",
+      "whatsapp": "",
       "website": "",
       "channels": {
         "email": false,
@@ -532,45 +260,333 @@
       }
     },
     {
-      "label": "Dr. Usha Pratap",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91 7276377437",
-      "whatsapp": "+91 7276377437",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dhope Diabetes Care and Thyroid Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-7888241241",
-      "whatsapp": "+91-7888241241",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "SUNSHINE ORTHOPEDIC CLINIC",
+      "label": "Medinova Clinics",
       "source": "osm",
       "niche": "medical",
       "score": 5,
       "city": "Pune, Maharashtra",
-      "phone": "+91-9890496959",
-      "whatsapp": "+91-9890496959",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "PRECISION DENTAL CARE",
+      "source": "osm",
+      "niche": "dental",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Grace Skin & Hair Transplant Center",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Physiotherapy Center Pune",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Morya clinic (Dr. Abhijit Baheti Hemato-Oncologist)",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Partly cloudy Dr. Sanjay Patil | Spine Surgeon",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9172207171",
+      "whatsapp": "+91-9172207171",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "dr kanchankumar Bhagyawant",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr.Pravin Survashe's",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9156738782",
+      "whatsapp": "+91-9156738782",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Pramod Bhilare Orthopaedic Spine Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Shreyas Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9607017177",
+      "whatsapp": "+91-9607017177",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Apollo Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9769617920",
+      "whatsapp": "+91-9769617920",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Hriday Siddhee Heart and Skin Superspeciality clinic",
+      "source": "osm",
+      "niche": "dental",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91 87883 67080",
+      "whatsapp": "+91 87883 67080",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Surya Dignostic and Speciality Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Tapadiya's Dental Casa",
+      "source": "osm",
+      "niche": "dental",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "020-29522222",
+      "whatsapp": "020-29522222",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Rajesh Badani",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Ishaan Orthopedic Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Oasis Orthopaedic & Sonography Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "165272 7416",
+      "whatsapp": "165272 7416",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr.Sampat Dumbre Patil, orthopaedic surgeon",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Hridan Speciality Clinic",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Jagdish Dhake",
+      "source": "osm",
+      "niche": "medical",
+      "score": 6,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-9022109518",
+      "whatsapp": "+91-9022109518",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Dr. Hasmukh Gujar",
+      "source": "osm",
+      "niche": "medical",
+      "score": 5,
+      "city": "Pune, Maharashtra",
+      "phone": "+91-8806421101",
+      "whatsapp": "+91-8806421101",
       "website": "",
       "channels": {
         "email": false,
