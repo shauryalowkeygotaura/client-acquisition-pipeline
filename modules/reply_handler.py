@@ -149,7 +149,7 @@ _OBJECTION_REBUTTALS = {
     ),
     "trust": (
         "Reasonable, I wouldn't take my word for it either. "
-        "Want me to send a short recording of it handling a call for a similar clinic? "
+        "Want me to send a short recording of it handling a test call? "
         "You can hear exactly how it sounds before deciding anything."
     ),
     "existing_solution": (

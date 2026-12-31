@@ -210,7 +210,7 @@ def send_pitch(to_mobile: str, niche: str, data: dict | None = None) -> bool:
 
         proof = persona.proof_line()
         raw = (
-            f"i set up the phone line for {niche_str} places so it picks up when "
+            f"i built a thing that picks up the phone for {niche_str} places when "
             f"nobody can get to it and books the slot. "
             + (f"{proof}. " if proof else "")
             + "can set one up on ur details for free too. "

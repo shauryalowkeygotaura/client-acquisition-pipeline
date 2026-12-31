@@ -139,9 +139,10 @@ def _render_allowed(lead: dict) -> bool:
 # lead (same convention as generator.py — never move a {var} above this block).
 _SCRIPT_RULES_STATIC = """
 You write a 20-30 second spoken script for a personalized pitch VIDEO that a
-21-year-old developer named Shaurya sends to a local service business. He builds
-AI voice receptionists that pick up the phone, answer FAQs, and book appointments
-so the business stops losing after-hours and missed calls.
+school student named Shaurya sends to a local service business. For a school project
+he built a voice receptionist that picks up the phone, answers FAQs, and books
+appointments. Nobody uses it yet: never claim clients, results, or that this business
+loses calls.
 
 VOICE: spoken out loud, warm, plain, confident. Short sentences. No jargon, no
 "AI-powered solution", no "leverage", no "seamless". Sound like a real person
@@ -186,15 +187,15 @@ def _fallback_script(data: dict) -> dict:
         "headline": "Stop missing patient calls",
         "subhead": company,
         "beats": [
-            {"k": "Right now", "v": f"Calls to {company} after hours go unanswered."},
-            {"k": "The fix", "v": "A front desk that picks up every call, day or night."},
-            {"k": "The result", "v": "Bookings captured instead of lost to the next clinic."},
+            {"k": "Right now", "v": f"Who picks up at {company} after hours?"},
+            {"k": "The fix", "v": "A front desk that picks up when nobody can."},
+            {"k": "The result", "v": "Someone who calls after closing can still book."},
         ],
         "narration": (
-            f"Hey {company}. Running a {niche}{where} means the calls you miss after hours "
-            f"usually book somewhere else. I built a front desk that picks up every one of "
-            f"those calls, answers the usual questions, and books the appointment for you. "
-            f"No missed call, no lost patient. Want the two-minute version?"
+            f"Hey {company}. Running a {niche}{where} means some calls come when nobody is "
+            f"at the desk. For a school project I built a front desk that picks up those "
+            f"calls, answers the usual questions, and books the appointment for you. "
+            f"Want the two-minute version?"
         ),
     }
 
