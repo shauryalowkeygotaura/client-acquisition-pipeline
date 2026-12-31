@@ -287,6 +287,13 @@ def _fetch_inbox_replies(since_date: str) -> list[dict]:
     return replies
 
 
+def _is_auto_reply(msg) -> bool:
+    """Out-of-office and "we got your email" machines say so in their headers (RFC 3834)."""
+    auto = str(msg.get("Auto-Submitted", "no")).split(";")[0].strip().lower()
+    return (auto not in ("", "no") or bool(msg.get("X-Autoreply") or msg.get("X-Autorespond"))
+            or str(msg.get("Precedence", "")).strip().lower() == "auto_reply")
+
+
 def _read_inbox(address: str, password: str, since_date: str, replies: list[dict]) -> None:
     """Append one account's messages to `replies`."""
     mail = imaplib.IMAP4_SSL(IMAP_HOST)
@@ -333,6 +340,8 @@ def _read_inbox(address: str, password: str, since_date: str, replies: list[dict
             "body": body[:3000],
             "message_id": msg.get("Message-ID", ""),
             "received_at": received,
+            "thread_ids": re.findall(r"<[^<>\s]+>", f"{msg.get('In-Reply-To', '')} {msg.get('References', '')}"),
+            "auto": _is_auto_reply(msg),
         })
 
     mail.logout()
@@ -468,6 +477,21 @@ def run(since_days: int = 7):
     # dead address would keep getting follow-ups.
     bounced_now, inbox = _handle_bounces(inbox, email_to_lead)
     _bounce_rate_guard(leads)
+
+    # People answer from another address than the one we wrote to. The thread still
+    # says which lead it is. Machines are dropped: an out-of-office used to close the
+    # lead, and the owner's real answer after it was then ignored.
+    by_message_id = {(lead.get("message_id") or "").strip(): lead for lead in leads if lead.get("message_id")}
+    people = []
+    for msg in inbox:
+        if msg.get("auto"):
+            continue
+        if msg["from_addr"] not in email_to_lead:
+            lead = next((by_message_id[i] for i in msg.get("thread_ids", ()) if i in by_message_id), None)
+            if lead:
+                email_to_lead[msg["from_addr"]] = lead
+        people.append(msg)
+    inbox = people
 
     replies_handled = 0  # bot-sent replies: always 0 since 2026-11-20 (drafts only)
     replies_new = 0      # unique leads whose NEW reply arrived this run

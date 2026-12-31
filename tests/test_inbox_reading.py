@@ -81,3 +81,28 @@ def test_replies_to_every_sending_account_are_read(boxes, desk, monkeypatch):
         {"address": "me@own-domain.example", "password": "c", "smtp_host": "smtp-relay.brevo.com"}]))
     desk["leads"] = [lead()]
     assert rh.run()["handoffs"] == 1
+
+
+# ── who wrote it: a machine, or a person on another address ──────────────────
+@pytest.mark.parametrize("headers", [
+    {"Auto_Submitted": "auto-replied"}, {"X_Autoreply": "yes"}, {"Precedence": "auto_reply"}])
+def test_an_auto_reply_is_not_a_reply_and_the_later_human_one_counts(boxes, desk, headers):
+    boxes["me@gmail.example"] = [mail(body="We are closed today.", **headers)]
+    desk["leads"] = [lead()]
+    assert rh.run()["handoffs"] == 0 and desk["updates"] == {}
+    boxes["me@gmail.example"].append(mail(body="Yes, call me", Auto_Submitted="no"))
+    assert rh.run()["handoffs"] == 1
+
+
+def test_a_reply_from_the_owners_other_address_reaches_the_lead(boxes, desk):
+    boxes["me@gmail.example"] = [mail(sender="Dr Asha <asha.home@mail.example>",
+                                      References="<other@x> <first@mail.example>")]
+    desk["leads"] = [lead()]
+    assert rh.run()["handoffs"] == 1
+    assert desk["updates"]["asha"]["conversation_stage"] == "handoff"
+
+
+def test_an_unrelated_sender_is_still_ignored(boxes, desk):
+    boxes["me@gmail.example"] = [mail(sender="shop@news.example", In_Reply_To="<other@x>")]
+    desk["leads"] = [lead(), lead(slug="blank", email="b@clinic.example", message_id="")]
+    assert rh.run()["handoffs"] == 0
