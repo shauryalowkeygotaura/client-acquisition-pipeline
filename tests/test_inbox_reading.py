@@ -106,3 +106,45 @@ def test_an_unrelated_sender_is_still_ignored(boxes, desk):
     boxes["me@gmail.example"] = [mail(sender="shop@news.example", In_Reply_To="<other@x>")]
     desk["leads"] = [lead(), lead(slug="blank", email="b@clinic.example", message_id="")]
     assert rh.run()["handoffs"] == 0
+
+
+# ── bounces: only a final failure is one ─────────────────────────────────────
+def test_a_delay_notice_is_not_a_bounce(boxes, desk):
+    boxes["me@gmail.example"] = [mail(
+        sender="mailer-daemon@googlemail.example", subject="Delivery Status Notification (Delay)",
+        body="Delivery incomplete\n\nThere was a temporary problem delivering your message to "
+             "asha@clinic.example. Gmail will retry for 46 more hours.", Auto_Submitted="auto-replied")]
+    desk["leads"] = [lead()]
+    stats = rh.run()
+    assert stats["bounces"] == 0 and stats["handoffs"] == 0 and desk["updates"] == {}
+
+
+# ── opt-outs ─────────────────────────────────────────────────────────────────
+@pytest.mark.parametrize("body", [
+    "STOP", "stop.", "Please stop", "Not interested, please stop.", "Unsubscribe",
+    "Kindly remove me from your list", "Do not email us again", "stop sending me these"])
+def test_plain_opt_outs_are_recorded(boxes, desk, body):
+    boxes["me@gmail.example"], desk["leads"] = [mail(body=body)], [lead()]
+    assert rh.run()["optouts"] == 1 and desk["updates"]["asha"]["opted_out"] == "yes"
+
+
+@pytest.mark.parametrize("body", [
+    "Can you stop by the clinic on Saturday at 11?", "The phone does not stop ringing here, tell me more"])
+def test_the_word_stop_in_a_warm_reply_is_not_an_opt_out(boxes, desk, body):
+    boxes["me@gmail.example"], desk["leads"] = [mail(body=body)], [lead()]
+    stats = rh.run()
+    assert stats["optouts"] == 0 and stats["handoffs"] == 1
+
+
+def test_an_html_only_reply_is_read(boxes, desk):
+    m = mail()
+    m.set_content("<html><style>p{color:red}</style><body><p>Please&nbsp;stop</p></body></html>", subtype="html")
+    boxes["me@gmail.example"], desk["leads"] = [m], [lead()]
+    assert rh.run()["optouts"] == 1
+
+
+def test_an_opt_out_covers_every_lead_with_that_address(boxes, desk):
+    boxes["me@gmail.example"] = [mail(body="STOP")]
+    desk["leads"] = [lead(), lead(slug="asha-south")]
+    rh.run()
+    assert {s: u["opted_out"] for s, u in desk["updates"].items()} == {"asha": "yes", "asha-south": "yes"}

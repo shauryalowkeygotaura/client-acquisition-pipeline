@@ -28,6 +28,7 @@ import re
 import smtplib
 from datetime import datetime, timezone
 from email.mime.text import MIMEText
+from html import unescape
 
 from openai import OpenAI
 
@@ -287,6 +288,12 @@ def _fetch_inbox_replies(since_date: str) -> list[dict]:
     return replies
 
 
+def _html_to_text(html: str) -> str:
+    text = re.sub(r"(?is)<(style|script|head)\b.*?</\1>", "", html)
+    text = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|li|h\d)>", "\n", text)
+    return unescape(re.sub(r"<[^>]+>", "", text)).replace("\xa0", " ").strip()
+
+
 def _is_auto_reply(msg) -> bool:
     """Out-of-office and "we got your email" machines say so in their headers (RFC 3834)."""
     auto = str(msg.get("Auto-Submitted", "no")).split(";")[0].strip().lower()
@@ -312,17 +319,18 @@ def _read_inbox(address: str, password: str, since_date: str, replies: list[dict
         subject = msg.get("Subject", "")
         body = ""
 
-        if msg.is_multipart():
+        # Plain text if there is any, else the HTML with its tags removed.
+        for kind in ("text/plain", "text/html"):
             for part in msg.walk():
-                if part.get_content_type() == "text/plain":
+                if part.get_content_type() == kind:
                     payload = part.get_payload(decode=True)
                     if payload:
                         body = payload.decode(errors="replace")
                         break
-        else:
-            payload = msg.get_payload(decode=True)
-            if payload:
-                body = payload.decode(errors="replace")
+            if body.strip():
+                if kind == "text/html":
+                    body = _html_to_text(body)
+                break
 
         # Strip quoted reply history (keep only the new content)
         body = re.split(r'\n[>\-]{3,}|\nOn .+ wrote:', body)[0].strip()
@@ -532,11 +540,12 @@ def run(since_days: int = 7):
 
         log.info("Processing reply from %s (%s)", sender, lead.get("company_name"))
 
-        # Detect unsubscribe requests (reply body contains STOP)
-        if re.search(r'\bSTOP\b', msg["body"], re.IGNORECASE):
+        if _is_opt_out(msg["body"]):
             log.info("Opt-out received from %s — marking opted_out=yes", sender)
-            sheets_writer.update_field(slug, "opted_out", "yes")
-            sheets_writer.update_reply(slug, "not_relevant", "dead")
+            for row in [lead, *sheets_writer.rows_sharing_inbox(lead, leads)]:
+                if row.get("slug"):
+                    sheets_writer.update_field(row["slug"], "opted_out", "yes")
+                    sheets_writer.update_reply(row["slug"], "not_relevant", "dead")
             optouts += 1
             continue
 
@@ -572,6 +581,21 @@ def run(since_days: int = 7):
     }
 
 
+# "stop" alone or as a request. Not "can you stop by on Saturday?", which used to
+# close a warm lead without telling anyone. Anything unclear goes to Shaurya anyway.
+_OPT_OUT = re.compile(
+    r"(?:^|[.,!;:]|\bplease\b|\bkindly\b)\s*stop(?:\s+(?:please|now|it|all|this|thanks|thank you))?\s*(?:[.,!;(]|$)"
+    r"|\bstop\s+(?:e-?mailing|mailing|contacting|messaging|writing|sending|spamming)\b"
+    r"|\bunsubscribe\b|\bopt(?:ing)?[ -]?out\b"
+    r"|\bremove\s+(?:me|us|my|our|this)\b"
+    r"|\b(?:do not|don['\u2019]?t|never)\s+(?:e-?mail|contact|message|write to)\s+(?:me|us)\b",
+    re.I | re.M)
+
+
+def _is_opt_out(body: str) -> bool:
+    return bool(re.search(r"\bSTOP\b", body) or _OPT_OUT.search(body))
+
+
 _EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
@@ -581,6 +605,8 @@ _DSN_SENDER = re.compile(r"^(mailer-daemon|postmaster)@", re.I)
 _DSN_SUBJECT = re.compile(r"delivery status notification|undeliverable|"
                           r"mail delivery (failed|subsystem)|returned mail|"
                           r"address not found|failure notice", re.I)
+# "Still trying" notices come from the same sender. The address may be fine.
+_DSN_DELAY = re.compile(r"\A.*\bdelay(?:ed)?\b|delivery incomplete|will (?:retry|be retried)", re.I)
 _EMAIL_IN_TEXT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -590,6 +616,8 @@ def _handle_bounces(inbox: list[dict], email_to_lead: dict) -> tuple[int, list[d
     for msg in inbox:
         if not (_DSN_SENDER.match(msg["from_addr"]) or _DSN_SUBJECT.search(msg["subject"] or "")):
             keep.append(msg)
+            continue
+        if _DSN_DELAY.search(f"{msg['subject']}\n{msg['body']}"):
             continue
         for addr in _EMAIL_IN_TEXT.findall(msg["body"] or ""):
             lead = email_to_lead.get(addr.lower())
@@ -754,6 +782,8 @@ def send_follow_ups(max_per_run: int = 10):
             continue
         if stage in ("dead", "booked", "closed") or opted_out == "yes":
             continue
+        if lead.get("email_sent") != "TRUE":
+            continue  # sent_at is also stamped by a LinkedIn message
 
         try:
             sent_at = datetime.fromisoformat(sent_at_str.replace("Z", "+00:00"))
@@ -762,8 +792,9 @@ def send_follow_ups(max_per_run: int = 10):
 
         days_since = (datetime.now(timezone.utc) - sent_at).days
 
-        # 3 touches: day 0, day 4-5, day 10-12.
-        windows = {0: (4, 5), 1: (10, 12)}
+        # 3 touches: day 0, day 4-6, day 10-12. Three days wide each, because this
+        # job is off at weekends: day 4-5 after a Tuesday is Saturday and Sunday.
+        windows = {0: (4, 6), 1: (10, 12)}
         win = windows.get(follow_up_count)
         if not win or not (win[0] <= days_since <= win[1]):
             continue
