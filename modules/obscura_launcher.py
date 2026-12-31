@@ -11,7 +11,7 @@ Why Obscura instead of bundled Chromium:
   - Single 35 MB binary, no Chromium download
   - Drop-in CDP, so existing Playwright code works unchanged
 
-Install (Windows): the binary is unzipped to %USERPROFILE%\.local\bin\obscura.exe.
+Install (Windows): the binary is unzipped to %USERPROFILE%\\.local\\bin\\obscura.exe.
 The launcher resolves it via OBSCURA_BIN env, then PATH, then that fallback.
 """
 from __future__ import annotations

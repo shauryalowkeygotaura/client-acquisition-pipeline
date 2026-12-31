@@ -520,7 +520,7 @@ def run():
                                                  "to": data["email"], "message_id": msg_id,
                                                  "sender": sender, "tier": "high"})
                         else:
-                            print(f"      [EMAIL FAILED] check Gmail credentials / daily limit")
+                            print("      [EMAIL NOT SENT] reason above; if none, check Gmail credentials / daily limit")
                             audit.append("email_sender", "send", slug, ok=False,
                                          detail={"channel": "email", "tier": "high"})
 
@@ -585,7 +585,7 @@ def run():
                                                  "to": data["email"], "message_id": msg_id,
                                                  "sender": sender, "tier": "medium"})
                         else:
-                            print(f"      [EMAIL FAILED] check Gmail credentials / daily limit")
+                            print("      [EMAIL NOT SENT] reason above; if none, check Gmail credentials / daily limit")
                             audit.append("email_sender", "send", slug, ok=False,
                                          detail={"channel": "email", "tier": "medium"})
                     else:
