@@ -114,7 +114,7 @@ def is_generic_mailbox(email: str) -> bool:
 _FILLER_LOCALS = {"yourname", "your.name", "youremail", "your.email", "your", "name", "firstname.lastname",
                   "user", "username", "example", "test", "someone", "abc", "xyz", "johndoe", "john.doe"}
 _FILLER_DOMAINS = {"domain.com", "yourdomain.com", "example.com", "example.org", "email.com",
-                   "yoursite.com", "website.com", "company.com", "mysite.com"}
+                   "yoursite.com", "website.com", "mysite.com"}
 
 
 def _is_filler(email: str) -> bool:
