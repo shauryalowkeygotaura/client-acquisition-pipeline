@@ -638,6 +638,8 @@ def _bounce_rate_guard(leads: list[dict]) -> None:
     cutoff = datetime.now(timezone.utc) - timedelta(days=14)
     sent = bounced = 0
     for lead in leads:
+        if lead.get("email_sent") != "TRUE":
+            continue  # LinkedIn messages and inbound leads also stamp sent_at
         try:
             at = datetime.fromisoformat((lead.get("sent_at") or "").replace("Z", "+00:00"))
         except ValueError:
