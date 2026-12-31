@@ -49,7 +49,7 @@ from modules import (
     scraper, researcher, enricher, scorer, personalizer,
     generator, sheets_writer, email_sender, linkedin, whatsapp, instagram,
     reply_handler, analytics, optimizer, apollo_scraper, osm_scraper,
-    maps_scraper, tapline_scraper, run_metrics, learning, lead_gate,
+    maps_scraper, tapline_scraper, run_metrics, learning, lead_gate, sending_control,
 )
 from modules.security_utils import get_audit_log
 
@@ -138,6 +138,9 @@ AWAITING_CHECK = "awaiting_call_check"
 # runs finish outside the window. Those leads were saved, skipped, and then
 # deduped as "already in Sheets" by every later run: never emailed.
 AWAITING_WINDOW = "awaiting_send_window"
+# Written just before an email leaves. If the sheet then refuses the "sent" mark,
+# the lead is stuck here, out of every queue, instead of being emailed again.
+SENDING = "sending"
 # First-touch emails per IST day. Both senders count against it; if the scrape
 # and the hourly sender overlap the day can end a few over, never double-sent.
 SEND_DAILY_MAX = int(os.getenv("SEND_DAILY_MAX", "10"))
@@ -150,6 +153,9 @@ def send_checked() -> int:
     concurrency group), so two jobs can never email the same clinic. Counts
     against SEND_DAILY_MAX like every other first touch.
     """
+    if sending_control.is_paused():
+        print("  [CALL CHECK] sending is paused, nothing sent")
+        return 0
     try:
         leads = sheets_writer.get_all_leads()
     except Exception as e:
@@ -187,8 +193,10 @@ def send_checked() -> int:
             continue
         sheets_writer.update_fields(slug, {
             f: data.get(f, "") for f in ("email_subject", "email_body", "message_variant_id")})
+        sheets_writer.update_field(slug, "status", SENDING)
         ok, msg_id, sender = email_sender.send(data)
         if not ok:
+            sheets_writer.update_field(slug, "status", lead["status"])
             print(f"    [CALL CHECK] {company}: send failed, will retry next run")
             continue
         _mark_emailed(slug, msg_id, sender, "call_checked")
@@ -207,7 +215,7 @@ def _mark_emailed(slug: str, msg_id: str, sender: str, tier: str) -> None:
 def _inbox_used(lead: dict, leads: list[dict]) -> bool:
     """True when this address was already emailed, replied, bounced or opted out under another name."""
     return any(row.get("email_sent") == "TRUE" or row.get("opted_out") == "yes"
-               or row.get("status") == "bounced" or row.get("reply_status")
+               or row.get("status") in ("bounced", SENDING) or row.get("reply_status")
                or row.get("conversation_stage") in ("dead", "booked", "closed", "handoff")
                for row in sheets_writer.rows_sharing_inbox(lead, leads))
 
@@ -234,6 +242,9 @@ def send_deferred() -> int:
     Only .github/workflows/send.yml calls this. One caller, one concurrency
     group: two jobs reading the sheet at once would email a clinic twice.
     """
+    if sending_control.is_paused():
+        print("  [DEFERRED] sending is paused, the queue waits")
+        return 0
     leads = sheets_writer.get_all_leads()
     room = SEND_DAILY_MAX - _emailed_today(leads)
     # With the call check switched off, leads it was holding join the normal
@@ -266,8 +277,10 @@ def send_deferred() -> int:
             sheets_writer.update_field(lead["slug"], "status", "duplicate_email")
             print(f"    [DEFERRED] {company}: that inbox was already used for another lead, not sending")
             continue
+        sheets_writer.update_field(lead["slug"], "status", SENDING)
         ok, msg_id, sender = email_sender.send(dict(lead))
         if not ok:
+            sheets_writer.update_field(lead["slug"], "status", lead["status"])
             print(f"    [DEFERRED] {company}: not sent, stays in the queue")
             continue
         _mark_emailed(lead["slug"], msg_id, sender, "deferred")

@@ -20,6 +20,7 @@ def world(monkeypatch):
     monkeypatch.setattr(pipeline.audit, "append", lambda *a, **k: None)
     monkeypatch.setattr(pipeline, "_in_send_window", lambda loc: state["open"])
     monkeypatch.setattr(pipeline, "SEND_DAILY_MAX", 3)
+    monkeypatch.setattr("modules.sending_control.is_paused", lambda: False)  # the repo's own flag is set
 
     def send(data):
         state["sent"].append(data["slug"])
@@ -64,7 +65,29 @@ def test_off_target_is_retired_not_sent(world):
 
 def test_a_failed_send_stays_queued(world):
     world["leads"], world["ok"] = [lead("a")], False
-    assert pipeline.send_deferred() == 0 and world["fields"] == {}
+    assert pipeline.send_deferred() == 0
+    assert world["fields"].get("a", {}).get("status", pipeline.AWAITING_WINDOW) == pipeline.AWAITING_WINDOW
+
+
+@pytest.mark.parametrize("sender", ["send_deferred", "send_checked"])
+def test_a_lost_sent_mark_does_not_email_the_clinic_again(world, monkeypatch, sender):
+    """The sheet refuses the write after the email has left; the next hourly run must not repeat it."""
+    monkeypatch.setattr(pipeline.generator, "run", lambda d: d)
+    row = lead("a") if sender == "send_deferred" else lead(
+        "a", status=pipeline.AWAITING_CHECK, call_check_at="2026-12-19T15:10:00+00:00")
+    world["leads"] = [row]
+
+    def write(slug, fields):
+        if "email_sent" in fields:
+            raise RuntimeError("Sheets API 503")
+        row.update(fields)
+    monkeypatch.setattr(pipeline.sheets_writer, "update_fields", write)
+    for _ in range(2):
+        try:
+            getattr(pipeline, sender)()
+        except RuntimeError:
+            pass
+    assert world["sent"] == ["a"]
 
 
 # ── after-hours call check (send_checked + the hold release) ────────────────
