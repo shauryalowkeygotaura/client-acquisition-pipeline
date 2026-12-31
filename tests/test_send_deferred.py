@@ -123,3 +123,39 @@ def test_holds_drain_into_the_queue_when_call_check_is_off(world, monkeypatch):
     monkeypatch.setattr(pipeline, "CALL_CHECK_FIRST", False)
     world["leads"] = [lead("a", status=pipeline.AWAITING_CHECK)]
     assert pipeline.send_deferred() == 1 and world["sent"] == ["a"]
+
+
+# ── the scrape run itself ───────────────────────────────────────────────────
+def scrape(world, monkeypatch, body="I built a voice agent that picks up the phone when nobody can."):
+    """One pipeline.run() over a single new clinic, with every outside call stubbed."""
+    from modules import linkedin_daily, people_daily
+    job = lead("new", status="", email_subject="hi", email_body=body, lead_priority="medium")
+    monkeypatch.setattr(pipeline, "LEAD_SOURCE", "osm")
+    monkeypatch.setattr(pipeline, "_select_cities", lambda: ["Pune"])
+    monkeypatch.setattr(pipeline, "CALL_CHECK_FIRST", False)
+    monkeypatch.setattr(pipeline.osm_scraper, "run", lambda c: [job])
+    monkeypatch.setattr(pipeline.tapline_scraper, "run", lambda c: [])
+    monkeypatch.setattr(pipeline.tapline_scraper, "enabled", lambda: False)
+    for mod in (pipeline.researcher, pipeline.enricher, pipeline.personalizer, pipeline.generator):
+        monkeypatch.setattr(mod, "run", lambda d: d)
+    monkeypatch.setattr(pipeline.scorer, "run", lambda d: {**d, "lead_score": 5})
+    monkeypatch.setattr(pipeline.sheets_writer, "save", lambda d, e: True)
+    monkeypatch.setattr(pipeline.sheets_writer, "log_error", lambda c, e: pytest.fail(e))
+    for name in ("write", "write_leads", "write_desk"):
+        monkeypatch.setattr(pipeline.run_metrics, name, lambda *a, **k: None)
+    monkeypatch.setattr(pipeline.learning, "load", lambda: {})
+    monkeypatch.setattr(pipeline.learning, "run", lambda: None)
+    monkeypatch.setattr(linkedin_daily, "queue", lambda: 0)
+    monkeypatch.setattr(people_daily, "queue", lambda: 0)
+    pipeline.run()
+    return world["fields"].get("new", {}).get("status")
+
+
+def test_a_lead_found_while_sending_is_paused_waits_in_the_queue(world, monkeypatch):
+    world["ok"] = False
+    assert scrape(world, monkeypatch) == pipeline.AWAITING_WINDOW
+
+
+def test_an_email_the_gate_refuses_is_not_queued(world, monkeypatch):
+    world["ok"] = False
+    assert scrape(world, monkeypatch, body="Hi {{name}}, this one can never pass the gate.") is None

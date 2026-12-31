@@ -50,6 +50,7 @@ from modules import (
     generator, sheets_writer, email_sender, linkedin, whatsapp, instagram,
     reply_handler, analytics, optimizer, apollo_scraper, osm_scraper,
     maps_scraper, tapline_scraper, run_metrics, learning, lead_gate, sending_control,
+    send_gate,
 )
 from modules.security_utils import get_audit_log
 
@@ -210,6 +211,16 @@ def _mark_emailed(slug: str, msg_id: str, sender: str, tier: str) -> None:
     sheets_writer.mark_sent(slug, msg_id, sender, status="sent")
     audit.append("email_sender", "send", slug, ok=True,
                  detail={"channel": "email", "tier": tier, "message_id": msg_id, "sender": sender})
+
+
+def _queue_unsent(data: dict, saved: bool) -> None:
+    """Keep a new lead whose email did not go out (sending paused, inbox limit, mail server down).
+
+    It is in the sheet now, so every later run skips it as already saved: without
+    this it is never emailed. One the send gate refuses would be refused every hour.
+    """
+    if saved and not send_gate.check(data.get("email_subject", ""), data.get("email_body", "")):
+        sheets_writer.update_field(data["slug"], "status", AWAITING_WINDOW)
 
 
 def _inbox_used(lead: dict, leads: list[dict]) -> bool:
@@ -559,6 +570,7 @@ def run():
                                                  "sender": sender, "tier": "high"})
                         else:
                             print("      [EMAIL NOT SENT] reason above; if none, check Gmail credentials / daily limit")
+                            _queue_unsent(data, saved)
                             audit.append("email_sender", "send", slug, ok=False,
                                          detail={"channel": "email", "tier": "high"})
 
@@ -624,6 +636,7 @@ def run():
                                                  "sender": sender, "tier": "medium"})
                         else:
                             print("      [EMAIL NOT SENT] reason above; if none, check Gmail credentials / daily limit")
+                            _queue_unsent(data, saved)
                             audit.append("email_sender", "send", slug, ok=False,
                                          detail={"channel": "email", "tier": "medium"})
                     else:
