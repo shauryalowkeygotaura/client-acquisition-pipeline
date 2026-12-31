@@ -255,7 +255,7 @@ Generate a JSON object with exactly these fields:
    Based on what you observed about this type of business (use {industry} and {location} as context — do NOT name {company} specifically).
 
    Structure:
-   - Hook line (1 sentence, no label): A sharp observation about something you noticed while doing research. Make it specific — a number, a pattern, a tension. Must make someone stop scrolling.
+   - Hook line (1 sentence, no label): A sharp observation about something you noticed while doing research. Make it specific, but use only the lead data above: never invent a number, a visit or a finding. Must make someone stop scrolling.
    - Story (3–4 sentences): What you found, what it means, what's actually happening in this niche right now.
    - Insight (2 sentences): The non-obvious thing most people miss about this problem or this type of business.
    - Soft close (1 sentence): A question to the reader or a quiet CTA. Not "DM me." Not "link in bio."
@@ -316,7 +316,7 @@ Generate a JSON object with exactly these fields:
 
    Structure (2 to 3 short sentences, under 45 words TOTAL):
    - what he actually does, in their vocabulary, tied to {industry} and {company}
-     if it fits naturally ("i set up the phone line so it picks up when nobody
+     if it fits naturally ("i built a thing that picks up the phone when nobody
      can get to it and books the slot")
    - the PROOF clause (per spec), said flatly, then that he can set a free demo up
      on their details too ("can set one up on ur clinic's details for free")

@@ -20,6 +20,7 @@ def world(monkeypatch):
     monkeypatch.setattr(pipeline.audit, "append", lambda *a, **k: None)
     monkeypatch.setattr(pipeline, "_in_send_window", lambda loc: state["open"])
     monkeypatch.setattr(pipeline, "SEND_DAILY_MAX", 3)
+    monkeypatch.setattr("modules.sending_control.is_paused", lambda: False)  # the repo's own flag is set
 
     def send(data):
         state["sent"].append(data["slug"])
@@ -64,7 +65,29 @@ def test_off_target_is_retired_not_sent(world):
 
 def test_a_failed_send_stays_queued(world):
     world["leads"], world["ok"] = [lead("a")], False
-    assert pipeline.send_deferred() == 0 and world["fields"] == {}
+    assert pipeline.send_deferred() == 0
+    assert world["fields"].get("a", {}).get("status", pipeline.AWAITING_WINDOW) == pipeline.AWAITING_WINDOW
+
+
+@pytest.mark.parametrize("sender", ["send_deferred", "send_checked"])
+def test_a_lost_sent_mark_does_not_email_the_clinic_again(world, monkeypatch, sender):
+    """The sheet refuses the write after the email has left; the next hourly run must not repeat it."""
+    monkeypatch.setattr(pipeline.generator, "run", lambda d: d)
+    row = lead("a") if sender == "send_deferred" else lead(
+        "a", status=pipeline.AWAITING_CHECK, call_check_at="2026-12-19T15:10:00+00:00")
+    world["leads"] = [row]
+
+    def write(slug, fields):
+        if "email_sent" in fields:
+            raise RuntimeError("Sheets API 503")
+        row.update(fields)
+    monkeypatch.setattr(pipeline.sheets_writer, "update_fields", write)
+    for _ in range(2):
+        try:
+            getattr(pipeline, sender)()
+        except RuntimeError:
+            pass
+    assert world["sent"] == ["a"]
 
 
 # ── after-hours call check (send_checked + the hold release) ────────────────
@@ -100,3 +123,39 @@ def test_holds_drain_into_the_queue_when_call_check_is_off(world, monkeypatch):
     monkeypatch.setattr(pipeline, "CALL_CHECK_FIRST", False)
     world["leads"] = [lead("a", status=pipeline.AWAITING_CHECK)]
     assert pipeline.send_deferred() == 1 and world["sent"] == ["a"]
+
+
+# ── the scrape run itself ───────────────────────────────────────────────────
+def scrape(world, monkeypatch, body="I built a voice agent that picks up the phone when nobody can."):
+    """One pipeline.run() over a single new clinic, with every outside call stubbed."""
+    from modules import linkedin_daily, people_daily
+    job = lead("new", status="", email_subject="hi", email_body=body, lead_priority="medium")
+    monkeypatch.setattr(pipeline, "LEAD_SOURCE", "osm")
+    monkeypatch.setattr(pipeline, "_select_cities", lambda: ["Pune"])
+    monkeypatch.setattr(pipeline, "CALL_CHECK_FIRST", False)
+    monkeypatch.setattr(pipeline.osm_scraper, "run", lambda c: [job])
+    monkeypatch.setattr(pipeline.tapline_scraper, "run", lambda c: [])
+    monkeypatch.setattr(pipeline.tapline_scraper, "enabled", lambda: False)
+    for mod in (pipeline.researcher, pipeline.enricher, pipeline.personalizer, pipeline.generator):
+        monkeypatch.setattr(mod, "run", lambda d: d)
+    monkeypatch.setattr(pipeline.scorer, "run", lambda d: {**d, "lead_score": 5})
+    monkeypatch.setattr(pipeline.sheets_writer, "save", lambda d, e: True)
+    monkeypatch.setattr(pipeline.sheets_writer, "log_error", lambda c, e: pytest.fail(e))
+    for name in ("write", "write_leads", "write_desk"):
+        monkeypatch.setattr(pipeline.run_metrics, name, lambda *a, **k: None)
+    monkeypatch.setattr(pipeline.learning, "load", lambda: {})
+    monkeypatch.setattr(pipeline.learning, "run", lambda: None)
+    monkeypatch.setattr(linkedin_daily, "queue", lambda: 0)
+    monkeypatch.setattr(people_daily, "queue", lambda: 0)
+    pipeline.run()
+    return world["fields"].get("new", {}).get("status")
+
+
+def test_a_lead_found_while_sending_is_paused_waits_in_the_queue(world, monkeypatch):
+    world["ok"] = False
+    assert scrape(world, monkeypatch) == pipeline.AWAITING_WINDOW
+
+
+def test_an_email_the_gate_refuses_is_not_queued(world, monkeypatch):
+    world["ok"] = False
+    assert scrape(world, monkeypatch, body="Hi {{name}}, this one can never pass the gate.") is None

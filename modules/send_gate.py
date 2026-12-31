@@ -62,8 +62,9 @@ _INVENTED_EXCUSES = [
 
 _PLACEHOLDERS = [
     r"\{\{[^}]*\}\}",            # {{company}}
-    r"\{[a-z_]+\}",               # {company_name}
+    r"\{[^{}\n]{1,40}\}",         # {company_name}, {First Name}
     r"\[(?:[A-Z][A-Za-z]*[ _]?){1,4}\]",  # [Company], [First Name]
+    r"(?i)\[[^\[\]\n]{0,30}\b(?:name|company|clinic|business|city|location|date|time|link)\b[^\[\]\n]{0,30}\]",
     r"(?<![\w-])(None|nan|null|undefined)(?![\w-])",
 ]
 

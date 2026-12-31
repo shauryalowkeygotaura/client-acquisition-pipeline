@@ -39,7 +39,7 @@ GENERAL: list[tuple[str, str]] = [
     ("the 9pm patient nobody talks about",
      "Sorry for the subject line. It was the only way to get past the other hundred emails."),
     ("i lost a bet to an answering machine",
-     "Sorry for that subject. There was no bet, but there is an answering machine problem."),
+     "Sorry for that subject. There was no bet, just a school project about phones."),
     ("{short} but make it answer at midnight",
      "Sorry for the subject. I couldn't think of a normal way to say this."),
 ]

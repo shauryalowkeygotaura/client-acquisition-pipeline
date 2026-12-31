@@ -31,3 +31,26 @@ def test_osm_mobile_tag_counts_as_phone():
     lead = o._to_lead({"tags": {"name": "Smile Dental", "amenity": "dentist", "mobile": "+91 98"}},
                       "Jaipur, Rajasthan", "dental")
     assert lead and lead["phone"] == "+91 98"
+
+
+def test_follow_up_from_a_relay_account_goes_through_that_relay(monkeypatch):
+    """The first email left through Brevo; the follow-up used to log in to Gmail with Brevo's key."""
+    import json
+    from modules import reply_handler as rh, sending_control
+    seen = {}
+
+    class FakeSMTP:
+        def __init__(self, host, port, **k): seen["to"] = (host, port)
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def starttls(self): pass
+        def login(self, *a): seen["login"] = a
+        def send_message(self, m): seen["from"] = m["From"]
+    monkeypatch.setenv("GMAIL_ACCOUNTS", json.dumps([
+        {"address": "s@x.in", "password": "key", "smtp_host": "smtp-relay.brevo.com", "login": "u@brevo"}]))
+    monkeypatch.setattr(rh.smtplib, "SMTP", FakeSMTP)
+    monkeypatch.setattr(sending_control, "is_paused", lambda: False)
+    monkeypatch.setattr("modules.security_utils.AuditLog.append", lambda *a, **k: None, raising=False)
+    assert rh._send_reply("dr@clinic.example", "hi", "Just checking this reached you, no worries.",
+                          sender_account="s@x.in", kind="followup")
+    assert seen == {"to": ("smtp-relay.brevo.com", 587), "login": ("u@brevo", "key"), "from": "s@x.in"}

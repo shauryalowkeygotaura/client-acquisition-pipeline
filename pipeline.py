@@ -49,7 +49,8 @@ from modules import (
     scraper, researcher, enricher, scorer, personalizer,
     generator, sheets_writer, email_sender, linkedin, whatsapp, instagram,
     reply_handler, analytics, optimizer, apollo_scraper, osm_scraper,
-    maps_scraper, tapline_scraper, run_metrics, learning, lead_gate,
+    maps_scraper, tapline_scraper, run_metrics, learning, lead_gate, sending_control,
+    send_gate,
 )
 from modules.security_utils import get_audit_log
 
@@ -138,6 +139,9 @@ AWAITING_CHECK = "awaiting_call_check"
 # runs finish outside the window. Those leads were saved, skipped, and then
 # deduped as "already in Sheets" by every later run: never emailed.
 AWAITING_WINDOW = "awaiting_send_window"
+# Written just before an email leaves. If the sheet then refuses the "sent" mark,
+# the lead is stuck here, out of every queue, instead of being emailed again.
+SENDING = "sending"
 # First-touch emails per IST day. Both senders count against it; if the scrape
 # and the hourly sender overlap the day can end a few over, never double-sent.
 SEND_DAILY_MAX = int(os.getenv("SEND_DAILY_MAX", "10"))
@@ -150,6 +154,9 @@ def send_checked() -> int:
     concurrency group), so two jobs can never email the same clinic. Counts
     against SEND_DAILY_MAX like every other first touch.
     """
+    if sending_control.is_paused():
+        print("  [CALL CHECK] sending is paused, nothing sent")
+        return 0
     try:
         leads = sheets_writer.get_all_leads()
     except Exception as e:
@@ -173,6 +180,10 @@ def send_checked() -> int:
             sheets_writer.update_field(slug, "status", "off_target")
             print(f"    [CALL CHECK] {company}: off-target ({why}), not sending")
             continue
+        if _inbox_used(lead, leads):
+            sheets_writer.update_field(slug, "status", "duplicate_email")
+            print(f"    [CALL CHECK] {company}: that inbox was already used for another lead, not sending")
+            continue
         data = dict(lead)
         if (data.get("call_check") or "").strip().upper() == "ANSWERED":
             data["call_check"] = ""  # they picked up: no "rang out" line to use
@@ -183,11 +194,14 @@ def send_checked() -> int:
             continue
         sheets_writer.update_fields(slug, {
             f: data.get(f, "") for f in ("email_subject", "email_body", "message_variant_id")})
+        sheets_writer.update_field(slug, "status", SENDING)
         ok, msg_id, sender = email_sender.send(data)
         if not ok:
+            sheets_writer.update_field(slug, "status", lead["status"])
             print(f"    [CALL CHECK] {company}: send failed, will retry next run")
             continue
         _mark_emailed(slug, msg_id, sender, "call_checked")
+        lead["email_sent"] = "TRUE"  # so a branch sharing this inbox is skipped later in the loop
         print(f"    [CALL CHECK] emailed {company} with its call-check opener")
         sent_n += 1
     return sent_n
@@ -197,6 +211,24 @@ def _mark_emailed(slug: str, msg_id: str, sender: str, tier: str) -> None:
     sheets_writer.mark_sent(slug, msg_id, sender, status="sent")
     audit.append("email_sender", "send", slug, ok=True,
                  detail={"channel": "email", "tier": tier, "message_id": msg_id, "sender": sender})
+
+
+def _queue_unsent(data: dict, saved: bool) -> None:
+    """Keep a new lead whose email did not go out (sending paused, inbox limit, mail server down).
+
+    It is in the sheet now, so every later run skips it as already saved: without
+    this it is never emailed. One the send gate refuses would be refused every hour.
+    """
+    if saved and not send_gate.check(data.get("email_subject", ""), data.get("email_body", "")):
+        sheets_writer.update_field(data["slug"], "status", AWAITING_WINDOW)
+
+
+def _inbox_used(lead: dict, leads: list[dict]) -> bool:
+    """True when this address was already emailed, replied, bounced or opted out under another name."""
+    return any(row.get("email_sent") == "TRUE" or row.get("opted_out") == "yes"
+               or row.get("status") in ("bounced", SENDING) or row.get("reply_status")
+               or row.get("conversation_stage") in ("dead", "booked", "closed", "handoff")
+               for row in sheets_writer.rows_sharing_inbox(lead, leads))
 
 
 def _emailed_today(leads: list[dict]) -> int:
@@ -221,6 +253,9 @@ def send_deferred() -> int:
     Only .github/workflows/send.yml calls this. One caller, one concurrency
     group: two jobs reading the sheet at once would email a clinic twice.
     """
+    if sending_control.is_paused():
+        print("  [DEFERRED] sending is paused, the queue waits")
+        return 0
     leads = sheets_writer.get_all_leads()
     room = SEND_DAILY_MAX - _emailed_today(leads)
     # With the call check switched off, leads it was holding join the normal
@@ -249,11 +284,18 @@ def send_deferred() -> int:
             sheets_writer.update_field(lead["slug"], "status", "off_target")
             print(f"    [DEFERRED] {company}: off-target ({why}), not sending")
             continue
+        if _inbox_used(lead, leads):
+            sheets_writer.update_field(lead["slug"], "status", "duplicate_email")
+            print(f"    [DEFERRED] {company}: that inbox was already used for another lead, not sending")
+            continue
+        sheets_writer.update_field(lead["slug"], "status", SENDING)
         ok, msg_id, sender = email_sender.send(dict(lead))
         if not ok:
+            sheets_writer.update_field(lead["slug"], "status", lead["status"])
             print(f"    [DEFERRED] {company}: not sent, stays in the queue")
             continue
         _mark_emailed(lead["slug"], msg_id, sender, "deferred")
+        lead["email_sent"] = "TRUE"  # so a branch sharing this inbox is skipped later in the loop
         print(f"    [DEFERRED] emailed {company}")
         sent_n += 1
     return sent_n
@@ -407,6 +449,12 @@ def run():
 
                 # ── Enrichment + Scoring ─────────────────────────────────
                 data = researcher.run(job)
+                # The address is only known now, so the check above could not see it.
+                if sheets_writer.rows_sharing_inbox(data, existing):
+                    print(f"    [SKIP] {company} (its email address is already in Sheets)")
+                    audit.append("pipeline", "skip", company, ok=True,
+                                 detail={"reason": "duplicate_email", "slug": job.get("slug") or ""})
+                    continue
                 data = enricher.run(data)
                 data = scorer.run(data)
 
@@ -454,7 +502,8 @@ def run():
                     # clinic appearing in two cities' results inside ONE run
                     # passes the in-memory check twice.
                     existing.append({"domain": data.get("domain") or "",
-                                     "slug": data.get("slug") or ""})
+                                     "slug": data.get("slug") or "",
+                                     "email": data.get("email") or ""})
 
                     # Trigger optimizer every N leads
                     if total_saved % OPTIMIZER_INTERVAL == 0:
@@ -521,6 +570,7 @@ def run():
                                                  "sender": sender, "tier": "high"})
                         else:
                             print("      [EMAIL NOT SENT] reason above; if none, check Gmail credentials / daily limit")
+                            _queue_unsent(data, saved)
                             audit.append("email_sender", "send", slug, ok=False,
                                          detail={"channel": "email", "tier": "high"})
 
@@ -586,6 +636,7 @@ def run():
                                                  "sender": sender, "tier": "medium"})
                         else:
                             print("      [EMAIL NOT SENT] reason above; if none, check Gmail credentials / daily limit")
+                            _queue_unsent(data, saved)
                             audit.append("email_sender", "send", slug, ok=False,
                                          detail={"channel": "email", "tier": "medium"})
                     else:
@@ -720,9 +771,15 @@ def run_reply_handler():
     except Exception as e:
         errors.append(f"replies:{type(e).__name__}")
         print(f"    [replies] inbox check failed: {e}")
+    if reply_stats.get("inbox_error"):
+        errors.append(f"inbox:{reply_stats['inbox_error']}")
 
     try:
-        followups_sent = reply_handler.send_follow_ups(max_per_run=20) or 0
+        # Without the inbox we don't know who said STOP or answered already.
+        if errors:
+            print("    [followups] skipped: the replies could not be checked first")
+        else:
+            followups_sent = reply_handler.send_follow_ups(max_per_run=20) or 0
     except Exception as e:
         errors.append(f"followups:{type(e).__name__}")
         print(f"    [followups] send failed: {e}")

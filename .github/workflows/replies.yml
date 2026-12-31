@@ -5,6 +5,13 @@ on:
     - cron: '30 9 * * 1-5'   # 3:00pm IST Mon–Fri
   workflow_dispatch:
 
+# A late scheduled run and a manual one would each email the same clinics.
+# Not shared with send.yml: GitHub keeps one waiting run per group, so the
+# hourly sender would cancel this job while it waits.
+concurrency:
+  group: outreach-replies
+  cancel-in-progress: false
+
 env:
   SENDING_PAUSED: ${{ vars.SENDING_PAUSED }}   # kill switch: gh variable set SENDING_PAUSED --body 1
   DESK_PASSPHRASE: ${{ secrets.DESK_PASSPHRASE }}   # encrypts runs/desk.enc.json

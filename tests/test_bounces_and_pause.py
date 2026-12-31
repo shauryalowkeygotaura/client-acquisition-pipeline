@@ -43,9 +43,19 @@ def test_small_samples_never_pause():
 
 def test_guard_counts_only_last_14_days():
     now = datetime.now(timezone.utc)
-    recent = [{"sent_at": now.isoformat(), "status": "bounced" if i < 2 else ""} for i in range(30)]
-    old = [{"sent_at": (now - timedelta(days=40)).isoformat(), "status": "bounced"} for _ in range(30)]
+    recent = [{"sent_at": now.isoformat(), "email_sent": "TRUE", "status": "bounced" if i < 2 else ""}
+              for i in range(30)]
+    old = [{"sent_at": (now - timedelta(days=40)).isoformat(), "email_sent": "TRUE", "status": "bounced"} for _ in range(30)]
     rh._bounce_rate_guard(recent + old)          # 2/30 = 6.7% in window -> pause
+    assert sending_control.is_paused()
+
+
+def test_guard_ignores_leads_that_were_never_emailed():
+    """LinkedIn messages and inbound leads stamp sent_at too; counting them hides a bad bounce rate."""
+    now = datetime.now(timezone.utc).isoformat()
+    emailed = [{"sent_at": now, "email_sent": "TRUE", "status": "bounced" if i < 2 else ""} for i in range(30)]
+    others = [{"sent_at": now, "email_sent": "FALSE", "status": "inbound_warm"} for _ in range(30)]
+    rh._bounce_rate_guard(emailed + others)      # 2/30 emails, not 2/60 rows
     assert sending_control.is_paused()
 
 

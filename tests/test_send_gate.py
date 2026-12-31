@@ -54,3 +54,14 @@ def test_unrendered_placeholder_blocked():
 def test_two_links_blocked_in_reply():
     body = "Here is the demo https://a.example and the link https://b.example, see you then. — Shaurya"
     assert any("links" in r for r in send_gate.check("x", body, "reply"))
+
+
+@pytest.mark.parametrize("hole", ["{Name}", "{First Name}", "[company name]", "[your clinic]", "[name]"])
+def test_unfilled_blanks_in_any_case_are_blocked(hole):
+    body = f"Hi {hole}, I built a voice agent that picks up the phone when nobody can."
+    assert any("placeholder" in r for r in send_gate.check("x", body, "cold"))
+
+
+def test_ordinary_brackets_are_not_blanks():
+    body = "I called at 8:40pm (after closing) and it rang out [twice]. Want me to set it up?"
+    assert send_gate.check("x", body, "cold") == []

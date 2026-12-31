@@ -28,6 +28,7 @@ import re
 import smtplib
 from datetime import datetime, timezone
 from email.mime.text import MIMEText
+from html import unescape
 
 from openai import OpenAI
 
@@ -148,7 +149,7 @@ _OBJECTION_REBUTTALS = {
     ),
     "trust": (
         "Reasonable, I wouldn't take my word for it either. "
-        "Want me to send a short recording of it handling a call for a similar clinic? "
+        "Want me to send a short recording of it handling a test call? "
         "You can hear exactly how it sounds before deciding anything."
     ),
     "existing_solution": (
@@ -244,68 +245,114 @@ def _generate_response(lead: dict, classification: dict, reply_text: str = "") -
 
 # ── Gmail IMAP + SMTP ────────────────────────────────────────────────────────
 
+class InboxUnread(RuntimeError):
+    """An inbox could not be read. `messages` holds what did arrive from it and the others."""
+
+    def __init__(self, reason: str, messages: list[dict]):
+        super().__init__(reason)
+        self.messages = messages
+
+
+def _inboxes() -> list[tuple[str, str]]:
+    """Every Gmail account we send from. Relay accounts (smtp_host) forward their replies to Gmail."""
+    from .email_sender import _load_accounts
+    boxes = {}
+    if GMAIL_ADDRESS and GMAIL_APP_PASSWORD:
+        boxes[GMAIL_ADDRESS.lower()] = (GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
+    for acct in _load_accounts():
+        if (acct.get("smtp_host") or SMTP_HOST).strip().lower() == SMTP_HOST:
+            boxes.setdefault(acct["address"].lower(), (acct["address"], acct["password"]))
+    return list(boxes.values())
+
+
 def _fetch_inbox_replies(since_date: str) -> list[dict]:
     """
-    Fetch emails received since since_date (DD-Mon-YYYY format, e.g. '01-Apr-2026').
-    Returns list of {from_addr, subject, body, message_id}.
+    Fetch emails received since since_date (DD-Mon-YYYY format, e.g. '01-Apr-2026')
+    in every account we send from. Returns list of {from_addr, subject, body, message_id}.
+    Raises InboxUnread if any account failed: an unread inbox must not pass for an empty one,
+    or people who said STOP get a follow-up.
     """
-    if not GMAIL_ADDRESS or not GMAIL_APP_PASSWORD:
+    boxes = _inboxes()
+    if not boxes:
         log.error("Gmail credentials not set — cannot check inbox")
-        return []
-
-    replies = []
-    try:
-        mail = imaplib.IMAP4_SSL(IMAP_HOST)
-        mail.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
-        mail.select("INBOX")
-
-        _, data = mail.search(None, f'(SINCE "{since_date}" NOT FROM "{GMAIL_ADDRESS}")')
-        msg_ids = data[0].split()
-
-        for mid in msg_ids:
-            _, msg_data = mail.fetch(mid, "(RFC822)")
-            raw = msg_data[0][1]
-            msg = email_lib.message_from_bytes(raw)
-
-            from_addr = email_lib.utils.parseaddr(msg.get("From", ""))[1].lower()
-            subject = msg.get("Subject", "")
-            body = ""
-
-            if msg.is_multipart():
-                for part in msg.walk():
-                    if part.get_content_type() == "text/plain":
-                        payload = part.get_payload(decode=True)
-                        if payload:
-                            body = payload.decode(errors="replace")
-                            break
-            else:
-                payload = msg.get_payload(decode=True)
-                if payload:
-                    body = payload.decode(errors="replace")
-
-            # Strip quoted reply history (keep only the new content)
-            body = re.split(r'\n[>\-]{3,}|\nOn .+ wrote:', body)[0].strip()
-
-            try:
-                received = email_lib.utils.parsedate_to_datetime(msg.get("Date", ""))
-                if received.tzinfo is None:
-                    received = received.replace(tzinfo=timezone.utc)
-            except (TypeError, ValueError):
-                received = None
-
-            replies.append({
-                "from_addr": from_addr,
-                "subject": subject,
-                "body": body[:3000],
-                "message_id": msg.get("Message-ID", ""),
-                "received_at": received,
-            })
-
-        mail.logout()
-    except Exception as e:
-        log.error("IMAP fetch failed: %s", e)
-
+        raise InboxUnread("no Gmail credentials", [])
+    replies, failed = [], []
+    for address, password in boxes:
+        try:
+            _read_inbox(address, password, since_date, replies)
+        except Exception as e:
+            log.error("IMAP fetch failed: %s", e)
+            failed.append(type(e).__name__)
+    if failed:
+        raise InboxUnread(f"{len(failed)} of {len(boxes)} inboxes failed ({', '.join(failed)})", replies)
     return replies
+
+
+def _html_to_text(html: str) -> str:
+    text = re.sub(r"(?is)<(style|script|head)\b.*?</\1>", "", html)
+    text = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|li|h\d)>", "\n", text)
+    return unescape(re.sub(r"<[^>]+>", "", text)).replace("\xa0", " ").strip()
+
+
+def _is_auto_reply(msg) -> bool:
+    """Out-of-office and "we got your email" machines say so in their headers (RFC 3834)."""
+    auto = str(msg.get("Auto-Submitted", "no")).split(";")[0].strip().lower()
+    return (auto not in ("", "no") or bool(msg.get("X-Autoreply") or msg.get("X-Autorespond"))
+            or str(msg.get("Precedence", "")).strip().lower() == "auto_reply")
+
+
+def _read_inbox(address: str, password: str, since_date: str, replies: list[dict]) -> None:
+    """Append one account's messages to `replies`."""
+    mail = imaplib.IMAP4_SSL(IMAP_HOST)
+    mail.login(address, password)
+    mail.select("INBOX")
+
+    _, data = mail.search(None, f'(SINCE "{since_date}" NOT FROM "{address}")')
+    msg_ids = data[0].split()
+
+    for mid in msg_ids:
+        _, msg_data = mail.fetch(mid, "(RFC822)")
+        raw = msg_data[0][1]
+        msg = email_lib.message_from_bytes(raw)
+
+        from_addr = email_lib.utils.parseaddr(msg.get("From", ""))[1].lower()
+        subject = msg.get("Subject", "")
+        body = ""
+
+        # Plain text if there is any, else the HTML with its tags removed.
+        for kind in ("text/plain", "text/html"):
+            for part in msg.walk():
+                if part.get_content_type() == kind:
+                    payload = part.get_payload(decode=True)
+                    if payload:
+                        body = payload.decode(errors="replace")
+                        break
+            if body.strip():
+                if kind == "text/html":
+                    body = _html_to_text(body)
+                break
+
+        # Strip quoted reply history (keep only the new content)
+        body = re.split(r'\n[>\-]{3,}|\nOn .+ wrote:', body)[0].strip()
+
+        try:
+            received = email_lib.utils.parsedate_to_datetime(msg.get("Date", ""))
+            if received.tzinfo is None:
+                received = received.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            received = None
+
+        replies.append({
+            "from_addr": from_addr,
+            "subject": subject,
+            "body": body[:3000],
+            "message_id": msg.get("Message-ID", ""),
+            "received_at": received,
+            "thread_ids": re.findall(r"<[^<>\s]+>", f"{msg.get('In-Reply-To', '')} {msg.get('References', '')}"),
+            "auto": _is_auto_reply(msg),
+        })
+
+    mail.logout()
 
 
 def _send_reply(
@@ -328,23 +375,12 @@ def _send_reply(
     """
     from email.utils import formatdate, make_msgid
 
-    # Resolve credentials: prefer the stored sender_account, fall back to env default
+    from .email_sender import _load_accounts, _smtp_target
+
+    # The account that sent email 1, with its own relay and login. Else the env default.
     from_addr = sender_account or GMAIL_ADDRESS
-    password = None
-    if sender_account:
-        # Look up password from GMAIL_ACCOUNTS JSON
-        import json as _json
-        raw = os.getenv("GMAIL_ACCOUNTS")
-        if raw:
-            try:
-                accounts = _json.loads(raw)
-                match = next((a for a in accounts if a.get("address") == sender_account), None)
-                if match:
-                    password = match.get("password")
-            except Exception:
-                pass
-    if not password:
-        password = GMAIL_APP_PASSWORD
+    acct = next((a for a in _load_accounts() if a["address"] == sender_account), None) if sender_account else None
+    password = acct["password"] if acct else GMAIL_APP_PASSWORD
 
     if not from_addr or not password:
         log.error("No Gmail credentials available for reply send.")
@@ -374,9 +410,10 @@ def _send_reply(
         if in_reply_to:
             msg["In-Reply-To"] = in_reply_to
             msg["References"] = references or in_reply_to
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+        host, port, login = _smtp_target(acct or {"address": from_addr})
+        with smtplib.SMTP(host, port) as server:
             server.starttls()
-            server.login(from_addr, password)
+            server.login(login, password)
             server.send_message(msg)
         audit.append("reply_handler", "send", to_addr, ok=True,
                      detail={"channel": "email", "kind": "reply_or_followup",
@@ -416,10 +453,14 @@ def run(since_days: int = 7):
     since_dt = datetime.now(timezone.utc) - timedelta(days=since_days)
     since_date = since_dt.strftime("%d-%b-%Y")
 
-    inbox = _fetch_inbox_replies(since_date)
+    unread = ""
+    try:
+        inbox = _fetch_inbox_replies(since_date)
+    except InboxUnread as e:  # handle what did arrive, and tell the caller
+        inbox, unread = e.messages, str(e)
     if not inbox:
         log.info("reply_handler: no new inbox messages since %s", since_date)
-        return {"inbox_msgs": 0, "replies_handled": 0, "optouts": 0}
+        return {"inbox_msgs": 0, "replies_handled": 0, "optouts": 0, "inbox_error": unread}
 
     # Build email→lead index from sheet
     leads = sheets_writer.get_all_leads()
@@ -434,6 +475,21 @@ def run(since_days: int = 7):
     # dead address would keep getting follow-ups.
     bounced_now, inbox = _handle_bounces(inbox, email_to_lead)
     _bounce_rate_guard(leads)
+
+    # People answer from another address than the one we wrote to. The thread still
+    # says which lead it is. Machines are dropped: an out-of-office used to close the
+    # lead, and the owner's real answer after it was then ignored.
+    by_message_id = {(lead.get("message_id") or "").strip(): lead for lead in leads if lead.get("message_id")}
+    people = []
+    for msg in inbox:
+        if msg.get("auto"):
+            continue
+        if msg["from_addr"] not in email_to_lead:
+            lead = next((by_message_id[i] for i in msg.get("thread_ids", ()) if i in by_message_id), None)
+            if lead:
+                email_to_lead[msg["from_addr"]] = lead
+        people.append(msg)
+    inbox = people
 
     replies_handled = 0  # bot-sent replies: always 0 since 2026-11-20 (drafts only)
     replies_new = 0      # unique leads whose NEW reply arrived this run
@@ -474,11 +530,12 @@ def run(since_days: int = 7):
 
         log.info("Processing reply from %s (%s)", sender, lead.get("company_name"))
 
-        # Detect unsubscribe requests (reply body contains STOP)
-        if re.search(r'\bSTOP\b', msg["body"], re.IGNORECASE):
+        if _is_opt_out(msg["body"]):
             log.info("Opt-out received from %s — marking opted_out=yes", sender)
-            sheets_writer.update_field(slug, "opted_out", "yes")
-            sheets_writer.update_reply(slug, "not_relevant", "dead")
+            for row in [lead, *sheets_writer.rows_sharing_inbox(lead, leads)]:
+                if row.get("slug"):
+                    sheets_writer.update_field(row["slug"], "opted_out", "yes")
+                    sheets_writer.update_reply(row["slug"], "not_relevant", "dead")
             optouts += 1
             continue
 
@@ -510,7 +567,23 @@ def run(since_days: int = 7):
         "optouts": optouts,
         "handoffs": handoffs,
         "bounces": bounced_now,
+        "inbox_error": unread,
     }
+
+
+# "stop" alone or as a request. Not "can you stop by on Saturday?", which used to
+# close a warm lead without telling anyone. Anything unclear goes to Shaurya anyway.
+_OPT_OUT = re.compile(
+    r"(?:^|[.,!;:]|\bplease\b|\bkindly\b)\s*stop(?:\s+(?:please|now|it|all|this|thanks|thank you))?\s*(?:[.,!;(]|$)"
+    r"|\bstop\s+(?:e-?mailing|mailing|contacting|messaging|writing|sending|spamming)\b"
+    r"|\bunsubscribe\b|\bopt(?:ing)?[ -]?out\b"
+    r"|\bremove\s+(?:me|us|my|our|this)\b"
+    r"|\b(?:do not|don['\u2019]?t|never)\s+(?:e-?mail|contact|message|write to)\s+(?:me|us)\b",
+    re.I | re.M)
+
+
+def _is_opt_out(body: str) -> bool:
+    return bool(re.search(r"\bSTOP\b", body) or _OPT_OUT.search(body))
 
 
 _EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
@@ -522,6 +595,8 @@ _DSN_SENDER = re.compile(r"^(mailer-daemon|postmaster)@", re.I)
 _DSN_SUBJECT = re.compile(r"delivery status notification|undeliverable|"
                           r"mail delivery (failed|subsystem)|returned mail|"
                           r"address not found|failure notice", re.I)
+# "Still trying" notices come from the same sender. The address may be fine.
+_DSN_DELAY = re.compile(r"\A.*\bdelay(?:ed)?\b|delivery incomplete|will (?:retry|be retried)", re.I)
 _EMAIL_IN_TEXT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -531,6 +606,8 @@ def _handle_bounces(inbox: list[dict], email_to_lead: dict) -> tuple[int, list[d
     for msg in inbox:
         if not (_DSN_SENDER.match(msg["from_addr"]) or _DSN_SUBJECT.search(msg["subject"] or "")):
             keep.append(msg)
+            continue
+        if _DSN_DELAY.search(f"{msg['subject']}\n{msg['body']}"):
             continue
         for addr in _EMAIL_IN_TEXT.findall(msg["body"] or ""):
             lead = email_to_lead.get(addr.lower())
@@ -551,6 +628,8 @@ def _bounce_rate_guard(leads: list[dict]) -> None:
     cutoff = datetime.now(timezone.utc) - timedelta(days=14)
     sent = bounced = 0
     for lead in leads:
+        if lead.get("email_sent") != "TRUE":
+            continue  # LinkedIn messages and inbound leads also stamp sent_at
         try:
             at = datetime.fromisoformat((lead.get("sent_at") or "").replace("Z", "+00:00"))
         except ValueError:
@@ -675,7 +754,10 @@ def send_follow_ups(max_per_run: int = 10):
     extended accordingly. Legacy follow_up_count is still incremented so
     existing analytics/optimizer reads keep working.
     """
-    from datetime import timedelta
+    from . import sending_control
+    if sending_control.is_paused():
+        log.warning("Sending paused (%s); no follow-ups", sending_control.status().get("reason"))
+        return 0
     leads = sheets_writer.get_all_leads()
     sent_count = 0
 
@@ -695,6 +777,8 @@ def send_follow_ups(max_per_run: int = 10):
             continue
         if stage in ("dead", "booked", "closed") or opted_out == "yes":
             continue
+        if lead.get("email_sent") != "TRUE":
+            continue  # sent_at is also stamped by a LinkedIn message
 
         try:
             sent_at = datetime.fromisoformat(sent_at_str.replace("Z", "+00:00"))
@@ -703,8 +787,9 @@ def send_follow_ups(max_per_run: int = 10):
 
         days_since = (datetime.now(timezone.utc) - sent_at).days
 
-        # 3 touches: day 0, day 4-5, day 10-12.
-        windows = {0: (4, 5), 1: (10, 12)}
+        # 3 touches: day 0, day 4-6, day 10-12. Three days wide each, because this
+        # job is off at weekends: day 4-5 after a Tuesday is Saturday and Sunday.
+        windows = {0: (4, 6), 1: (10, 12)}
         win = windows.get(follow_up_count)
         if not win or not (win[0] <= days_since <= win[1]):
             continue
@@ -718,6 +803,10 @@ def send_follow_ups(max_per_run: int = 10):
         msg_id = lead.get("message_id") or None
         sender_acct = lead.get("sender_account") or None
 
+        # Counted before it leaves: if the sheet refuses the write, nothing is sent,
+        # instead of the same follow-up going out again on each day of the window.
+        counts = ("email_follow_up_count", "follow_up_count")
+        sheets_writer.update_fields(slug, {f: str(follow_up_count + 1) for f in counts})
         sent = _send_reply(
             email, subject, body,
             in_reply_to=msg_id,
@@ -726,14 +815,9 @@ def send_follow_ups(max_per_run: int = 10):
             kind="followup",
             company=company,
         )
-        if sent:
-            # v3: increment per-channel counter (also syncs legacy follow_up_count)
-            try:
-                sheets_writer.increment_channel_followup(slug, "email")
-            except Exception as e:
-                # Fall back to legacy increment if per-channel helper is missing
-                log.warning("increment_channel_followup failed (%s) — using legacy", e)
-                sheets_writer.increment_follow_up(slug)
+        if not sent:
+            sheets_writer.update_fields(slug, {f: str(follow_up_count) for f in counts})
+        else:
             sent_count += 1
             log.info("Email follow-up %d/%d sent to %s (threaded=%s)",
                      follow_up_count + 1, EMAIL_FOLLOWUP_MAX, company, bool(msg_id))
