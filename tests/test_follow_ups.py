@@ -16,7 +16,8 @@ def due(monkeypatch, sent_at, now, **kw):
            "opted_out": "no", "email_subject": "school project", **kw}
     monkeypatch.setattr(rh, "datetime", Clock)
     monkeypatch.setattr(rh.sheets_writer, "get_all_leads", lambda: [row])
-    monkeypatch.setattr(rh.sheets_writer, "increment_channel_followup", lambda *a: None)
+    monkeypatch.setattr(rh.sheets_writer, "update_fields", lambda *a: None)
+    monkeypatch.setattr("modules.sending_control.is_paused", lambda: False)
     monkeypatch.setattr(rh, "_send_reply", lambda to, *a, **k: out.append(to) or True)
     rh.send_follow_ups()
     return out
@@ -34,3 +35,26 @@ def test_no_follow_up_to_someone_who_never_got_the_first_email(monkeypatch):
     """A LinkedIn message also stamps sent_at."""
     sent = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)
     assert due(monkeypatch, sent, sent + timedelta(days=4, hours=3), email_sent="FALSE") == []
+
+
+def test_a_follow_up_is_not_repeated_when_the_sheet_refuses_the_count(monkeypatch):
+    sent = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)
+
+    def refuse(*a, **k):
+        raise RuntimeError("Sheets API 503")
+    out = []
+    for day in (4, 5):
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None): return sent + timedelta(days=day, hours=3)
+        monkeypatch.setattr(rh, "datetime", Clock)
+        monkeypatch.setattr(rh.sheets_writer, "get_all_leads", lambda: [{
+            "slug": "asha", "company_name": "Asha Dental", "email": "asha@clinic.example",
+            "sent_at": sent.isoformat(), "email_sent": "TRUE", "email_subject": "hi"}])
+        for name in ("update_fields", "increment_channel_followup", "increment_follow_up"):
+            monkeypatch.setattr(rh.sheets_writer, name, refuse)
+        monkeypatch.setattr("modules.sending_control.is_paused", lambda: False)
+        monkeypatch.setattr(rh, "_send_reply", lambda to, *a, **k: out.append(to) or True)
+        with pytest.raises(RuntimeError):
+            rh.send_follow_ups()
+    assert len(out) <= 1

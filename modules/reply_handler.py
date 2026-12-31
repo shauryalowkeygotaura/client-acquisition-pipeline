@@ -754,7 +754,10 @@ def send_follow_ups(max_per_run: int = 10):
     extended accordingly. Legacy follow_up_count is still incremented so
     existing analytics/optimizer reads keep working.
     """
-    from datetime import timedelta
+    from . import sending_control
+    if sending_control.is_paused():
+        log.warning("Sending paused (%s); no follow-ups", sending_control.status().get("reason"))
+        return 0
     leads = sheets_writer.get_all_leads()
     sent_count = 0
 
@@ -800,6 +803,10 @@ def send_follow_ups(max_per_run: int = 10):
         msg_id = lead.get("message_id") or None
         sender_acct = lead.get("sender_account") or None
 
+        # Counted before it leaves: if the sheet refuses the write, nothing is sent,
+        # instead of the same follow-up going out again on each day of the window.
+        counts = ("email_follow_up_count", "follow_up_count")
+        sheets_writer.update_fields(slug, {f: str(follow_up_count + 1) for f in counts})
         sent = _send_reply(
             email, subject, body,
             in_reply_to=msg_id,
@@ -808,14 +815,9 @@ def send_follow_ups(max_per_run: int = 10):
             kind="followup",
             company=company,
         )
-        if sent:
-            # v3: increment per-channel counter (also syncs legacy follow_up_count)
-            try:
-                sheets_writer.increment_channel_followup(slug, "email")
-            except Exception as e:
-                # Fall back to legacy increment if per-channel helper is missing
-                log.warning("increment_channel_followup failed (%s) — using legacy", e)
-                sheets_writer.increment_follow_up(slug)
+        if not sent:
+            sheets_writer.update_fields(slug, {f: str(follow_up_count) for f in counts})
+        else:
             sent_count += 1
             log.info("Email follow-up %d/%d sent to %s (threaded=%s)",
                      follow_up_count + 1, EMAIL_FOLLOWUP_MAX, company, bool(msg_id))
