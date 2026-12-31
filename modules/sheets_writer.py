@@ -152,6 +152,15 @@ def slug_exists(slug: str, existing: list[dict]) -> bool:
     return any((row.get("slug") or "").lower() == target for row in existing)
 
 
+def rows_sharing_inbox(lead: dict, leads: list[dict]) -> list[dict]:
+    """Other leads (branches, a renamed listing) that carry this lead's email address."""
+    email = (lead.get("email") or "").strip().lower()
+    if not email:
+        return []
+    return [row for row in leads if row.get("slug") != lead.get("slug")
+            and (row.get("email") or "").strip().lower() == email]
+
+
 def already_saved(data: dict, existing: list[dict]) -> bool:
     """Dedupe on domain when we have one, slug otherwise."""
     return (domain_exists(data.get("domain"), existing)

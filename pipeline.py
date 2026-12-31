@@ -173,6 +173,10 @@ def send_checked() -> int:
             sheets_writer.update_field(slug, "status", "off_target")
             print(f"    [CALL CHECK] {company}: off-target ({why}), not sending")
             continue
+        if _inbox_used(lead, leads):
+            sheets_writer.update_field(slug, "status", "duplicate_email")
+            print(f"    [CALL CHECK] {company}: that inbox was already used for another lead, not sending")
+            continue
         data = dict(lead)
         if (data.get("call_check") or "").strip().upper() == "ANSWERED":
             data["call_check"] = ""  # they picked up: no "rang out" line to use
@@ -188,6 +192,7 @@ def send_checked() -> int:
             print(f"    [CALL CHECK] {company}: send failed, will retry next run")
             continue
         _mark_emailed(slug, msg_id, sender, "call_checked")
+        lead["email_sent"] = "TRUE"  # so a branch sharing this inbox is skipped later in the loop
         print(f"    [CALL CHECK] emailed {company} with its call-check opener")
         sent_n += 1
     return sent_n
@@ -197,6 +202,14 @@ def _mark_emailed(slug: str, msg_id: str, sender: str, tier: str) -> None:
     sheets_writer.mark_sent(slug, msg_id, sender, status="sent")
     audit.append("email_sender", "send", slug, ok=True,
                  detail={"channel": "email", "tier": tier, "message_id": msg_id, "sender": sender})
+
+
+def _inbox_used(lead: dict, leads: list[dict]) -> bool:
+    """True when this address was already emailed, replied, bounced or opted out under another name."""
+    return any(row.get("email_sent") == "TRUE" or row.get("opted_out") == "yes"
+               or row.get("status") == "bounced" or row.get("reply_status")
+               or row.get("conversation_stage") in ("dead", "booked", "closed", "handoff")
+               for row in sheets_writer.rows_sharing_inbox(lead, leads))
 
 
 def _emailed_today(leads: list[dict]) -> int:
@@ -249,11 +262,16 @@ def send_deferred() -> int:
             sheets_writer.update_field(lead["slug"], "status", "off_target")
             print(f"    [DEFERRED] {company}: off-target ({why}), not sending")
             continue
+        if _inbox_used(lead, leads):
+            sheets_writer.update_field(lead["slug"], "status", "duplicate_email")
+            print(f"    [DEFERRED] {company}: that inbox was already used for another lead, not sending")
+            continue
         ok, msg_id, sender = email_sender.send(dict(lead))
         if not ok:
             print(f"    [DEFERRED] {company}: not sent, stays in the queue")
             continue
         _mark_emailed(lead["slug"], msg_id, sender, "deferred")
+        lead["email_sent"] = "TRUE"  # so a branch sharing this inbox is skipped later in the loop
         print(f"    [DEFERRED] emailed {company}")
         sent_n += 1
     return sent_n
@@ -407,6 +425,12 @@ def run():
 
                 # ── Enrichment + Scoring ─────────────────────────────────
                 data = researcher.run(job)
+                # The address is only known now, so the check above could not see it.
+                if sheets_writer.rows_sharing_inbox(data, existing):
+                    print(f"    [SKIP] {company} (its email address is already in Sheets)")
+                    audit.append("pipeline", "skip", company, ok=True,
+                                 detail={"reason": "duplicate_email", "slug": job.get("slug") or ""})
+                    continue
                 data = enricher.run(data)
                 data = scorer.run(data)
 
@@ -454,7 +478,8 @@ def run():
                     # clinic appearing in two cities' results inside ONE run
                     # passes the in-memory check twice.
                     existing.append({"domain": data.get("domain") or "",
-                                     "slug": data.get("slug") or ""})
+                                     "slug": data.get("slug") or "",
+                                     "email": data.get("email") or ""})
 
                     # Trigger optimizer every N leads
                     if total_saved % OPTIMIZER_INTERVAL == 0:
