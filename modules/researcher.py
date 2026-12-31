@@ -2,7 +2,7 @@ import logging
 import os
 import re
 import socket
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 import dns.resolver
 from firecrawl import FirecrawlApp
@@ -63,9 +63,10 @@ def _is_valid_email_domain(email: str) -> bool:
     if domain in _mx_cache:
         return _mx_cache[domain]
     try:
-        dns.resolver.resolve(domain, "MX", lifetime=4)
-        _mx_cache[domain] = True
-        return True
+        answers = dns.resolver.resolve(domain, "MX", lifetime=4)
+        # A single "." record is the domain saying it takes no mail (RFC 7505).
+        _mx_cache[domain] = any(str(r.exchange).rstrip(".") for r in answers)
+        return _mx_cache[domain]
     except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer, dns.resolver.NoNameservers,
             dns.exception.Timeout):
         _mx_cache[domain] = False
@@ -108,11 +109,24 @@ def is_generic_mailbox(email: str) -> bool:
     return local in _GENERIC_PREFIXES
 
 
+# Filler left in website themes. gmail.com and domain.com do have mail servers,
+# so the domain check alone lets these through and they bounce.
+_FILLER_LOCALS = {"yourname", "your.name", "youremail", "your.email", "your", "name", "firstname.lastname",
+                  "user", "username", "example", "test", "someone", "abc", "xyz", "johndoe", "john.doe"}
+_FILLER_DOMAINS = {"domain.com", "yourdomain.com", "example.com", "example.org", "email.com",
+                   "yoursite.com", "website.com", "company.com", "mysite.com"}
+
+
+def _is_filler(email: str) -> bool:
+    local, _, domain = email.lower().partition("@")
+    return local in _FILLER_LOCALS or domain in _FILLER_DOMAINS
+
+
 def extract_email_from_text(text: str) -> list[str]:
     """Extract personal contact emails from plain text — drops role mailboxes."""
     pattern = r'[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}'
     found = re.findall(pattern, text)
-    candidates = [e for e in found if not is_generic_mailbox(e)]
+    candidates = [e for e in found if not is_generic_mailbox(e) and not _is_filler(e)]
     return [e for e in candidates if _is_valid_email_domain(e)]
 
 
@@ -122,8 +136,10 @@ def extract_emails_from_html(html: str) -> list[str]:
     Running the plain-text regex on raw HTML pulls in CSS/JS artifacts.
     mailto: links are what site owners deliberately placed there.
     """
-    mailto = re.findall(r'mailto:([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})', html)
-    candidates = [e for e in mailto if not is_generic_mailbox(e)]
+    # Decoded first: "mailto:%20dr@clinic.in" is common, and "%20dr" is no mailbox.
+    links = [unquote(m) for m in re.findall(r'mailto:([^"\'<>\s?]+)', html)]
+    mailto = re.findall(r'[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}', " ".join(links))
+    candidates = [e for e in mailto if not is_generic_mailbox(e) and not _is_filler(e)]
     return [e for e in candidates if _is_valid_email_domain(e)]
 
 
