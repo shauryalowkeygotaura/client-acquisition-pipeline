@@ -375,23 +375,12 @@ def _send_reply(
     """
     from email.utils import formatdate, make_msgid
 
-    # Resolve credentials: prefer the stored sender_account, fall back to env default
+    from .email_sender import _load_accounts, _smtp_target
+
+    # The account that sent email 1, with its own relay and login. Else the env default.
     from_addr = sender_account or GMAIL_ADDRESS
-    password = None
-    if sender_account:
-        # Look up password from GMAIL_ACCOUNTS JSON
-        import json as _json
-        raw = os.getenv("GMAIL_ACCOUNTS")
-        if raw:
-            try:
-                accounts = _json.loads(raw)
-                match = next((a for a in accounts if a.get("address") == sender_account), None)
-                if match:
-                    password = match.get("password")
-            except Exception:
-                pass
-    if not password:
-        password = GMAIL_APP_PASSWORD
+    acct = next((a for a in _load_accounts() if a["address"] == sender_account), None) if sender_account else None
+    password = acct["password"] if acct else GMAIL_APP_PASSWORD
 
     if not from_addr or not password:
         log.error("No Gmail credentials available for reply send.")
@@ -421,9 +410,10 @@ def _send_reply(
         if in_reply_to:
             msg["In-Reply-To"] = in_reply_to
             msg["References"] = references or in_reply_to
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+        host, port, login = _smtp_target(acct or {"address": from_addr})
+        with smtplib.SMTP(host, port) as server:
             server.starttls()
-            server.login(from_addr, password)
+            server.login(login, password)
             server.send_message(msg)
         audit.append("reply_handler", "send", to_addr, ok=True,
                      detail={"channel": "email", "kind": "reply_or_followup",
