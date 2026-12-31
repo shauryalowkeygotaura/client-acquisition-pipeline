@@ -244,68 +244,98 @@ def _generate_response(lead: dict, classification: dict, reply_text: str = "") -
 
 # ── Gmail IMAP + SMTP ────────────────────────────────────────────────────────
 
+class InboxUnread(RuntimeError):
+    """An inbox could not be read. `messages` holds what did arrive from it and the others."""
+
+    def __init__(self, reason: str, messages: list[dict]):
+        super().__init__(reason)
+        self.messages = messages
+
+
+def _inboxes() -> list[tuple[str, str]]:
+    """Every Gmail account we send from. Relay accounts (smtp_host) forward their replies to Gmail."""
+    from .email_sender import _load_accounts
+    boxes = {}
+    if GMAIL_ADDRESS and GMAIL_APP_PASSWORD:
+        boxes[GMAIL_ADDRESS.lower()] = (GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
+    for acct in _load_accounts():
+        if (acct.get("smtp_host") or SMTP_HOST).strip().lower() == SMTP_HOST:
+            boxes.setdefault(acct["address"].lower(), (acct["address"], acct["password"]))
+    return list(boxes.values())
+
+
 def _fetch_inbox_replies(since_date: str) -> list[dict]:
     """
-    Fetch emails received since since_date (DD-Mon-YYYY format, e.g. '01-Apr-2026').
-    Returns list of {from_addr, subject, body, message_id}.
+    Fetch emails received since since_date (DD-Mon-YYYY format, e.g. '01-Apr-2026')
+    in every account we send from. Returns list of {from_addr, subject, body, message_id}.
+    Raises InboxUnread if any account failed: an unread inbox must not pass for an empty one,
+    or people who said STOP get a follow-up.
     """
-    if not GMAIL_ADDRESS or not GMAIL_APP_PASSWORD:
+    boxes = _inboxes()
+    if not boxes:
         log.error("Gmail credentials not set — cannot check inbox")
-        return []
-
-    replies = []
-    try:
-        mail = imaplib.IMAP4_SSL(IMAP_HOST)
-        mail.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
-        mail.select("INBOX")
-
-        _, data = mail.search(None, f'(SINCE "{since_date}" NOT FROM "{GMAIL_ADDRESS}")')
-        msg_ids = data[0].split()
-
-        for mid in msg_ids:
-            _, msg_data = mail.fetch(mid, "(RFC822)")
-            raw = msg_data[0][1]
-            msg = email_lib.message_from_bytes(raw)
-
-            from_addr = email_lib.utils.parseaddr(msg.get("From", ""))[1].lower()
-            subject = msg.get("Subject", "")
-            body = ""
-
-            if msg.is_multipart():
-                for part in msg.walk():
-                    if part.get_content_type() == "text/plain":
-                        payload = part.get_payload(decode=True)
-                        if payload:
-                            body = payload.decode(errors="replace")
-                            break
-            else:
-                payload = msg.get_payload(decode=True)
-                if payload:
-                    body = payload.decode(errors="replace")
-
-            # Strip quoted reply history (keep only the new content)
-            body = re.split(r'\n[>\-]{3,}|\nOn .+ wrote:', body)[0].strip()
-
-            try:
-                received = email_lib.utils.parsedate_to_datetime(msg.get("Date", ""))
-                if received.tzinfo is None:
-                    received = received.replace(tzinfo=timezone.utc)
-            except (TypeError, ValueError):
-                received = None
-
-            replies.append({
-                "from_addr": from_addr,
-                "subject": subject,
-                "body": body[:3000],
-                "message_id": msg.get("Message-ID", ""),
-                "received_at": received,
-            })
-
-        mail.logout()
-    except Exception as e:
-        log.error("IMAP fetch failed: %s", e)
-
+        raise InboxUnread("no Gmail credentials", [])
+    replies, failed = [], []
+    for address, password in boxes:
+        try:
+            _read_inbox(address, password, since_date, replies)
+        except Exception as e:
+            log.error("IMAP fetch failed: %s", e)
+            failed.append(type(e).__name__)
+    if failed:
+        raise InboxUnread(f"{len(failed)} of {len(boxes)} inboxes failed ({', '.join(failed)})", replies)
     return replies
+
+
+def _read_inbox(address: str, password: str, since_date: str, replies: list[dict]) -> None:
+    """Append one account's messages to `replies`."""
+    mail = imaplib.IMAP4_SSL(IMAP_HOST)
+    mail.login(address, password)
+    mail.select("INBOX")
+
+    _, data = mail.search(None, f'(SINCE "{since_date}" NOT FROM "{address}")')
+    msg_ids = data[0].split()
+
+    for mid in msg_ids:
+        _, msg_data = mail.fetch(mid, "(RFC822)")
+        raw = msg_data[0][1]
+        msg = email_lib.message_from_bytes(raw)
+
+        from_addr = email_lib.utils.parseaddr(msg.get("From", ""))[1].lower()
+        subject = msg.get("Subject", "")
+        body = ""
+
+        if msg.is_multipart():
+            for part in msg.walk():
+                if part.get_content_type() == "text/plain":
+                    payload = part.get_payload(decode=True)
+                    if payload:
+                        body = payload.decode(errors="replace")
+                        break
+        else:
+            payload = msg.get_payload(decode=True)
+            if payload:
+                body = payload.decode(errors="replace")
+
+        # Strip quoted reply history (keep only the new content)
+        body = re.split(r'\n[>\-]{3,}|\nOn .+ wrote:', body)[0].strip()
+
+        try:
+            received = email_lib.utils.parsedate_to_datetime(msg.get("Date", ""))
+            if received.tzinfo is None:
+                received = received.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            received = None
+
+        replies.append({
+            "from_addr": from_addr,
+            "subject": subject,
+            "body": body[:3000],
+            "message_id": msg.get("Message-ID", ""),
+            "received_at": received,
+        })
+
+    mail.logout()
 
 
 def _send_reply(
@@ -416,10 +446,14 @@ def run(since_days: int = 7):
     since_dt = datetime.now(timezone.utc) - timedelta(days=since_days)
     since_date = since_dt.strftime("%d-%b-%Y")
 
-    inbox = _fetch_inbox_replies(since_date)
+    unread = ""
+    try:
+        inbox = _fetch_inbox_replies(since_date)
+    except InboxUnread as e:  # handle what did arrive, and tell the caller
+        inbox, unread = e.messages, str(e)
     if not inbox:
         log.info("reply_handler: no new inbox messages since %s", since_date)
-        return {"inbox_msgs": 0, "replies_handled": 0, "optouts": 0}
+        return {"inbox_msgs": 0, "replies_handled": 0, "optouts": 0, "inbox_error": unread}
 
     # Build email→lead index from sheet
     leads = sheets_writer.get_all_leads()
@@ -510,6 +544,7 @@ def run(since_days: int = 7):
         "optouts": optouts,
         "handoffs": handoffs,
         "bounces": bounced_now,
+        "inbox_error": unread,
     }
 
 

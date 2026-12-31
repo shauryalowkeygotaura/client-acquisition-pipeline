@@ -745,9 +745,15 @@ def run_reply_handler():
     except Exception as e:
         errors.append(f"replies:{type(e).__name__}")
         print(f"    [replies] inbox check failed: {e}")
+    if reply_stats.get("inbox_error"):
+        errors.append(f"inbox:{reply_stats['inbox_error']}")
 
     try:
-        followups_sent = reply_handler.send_follow_ups(max_per_run=20) or 0
+        # Without the inbox we don't know who said STOP or answered already.
+        if errors:
+            print("    [followups] skipped: the replies could not be checked first")
+        else:
+            followups_sent = reply_handler.send_follow_ups(max_per_run=20) or 0
     except Exception as e:
         errors.append(f"followups:{type(e).__name__}")
         print(f"    [followups] send failed: {e}")
