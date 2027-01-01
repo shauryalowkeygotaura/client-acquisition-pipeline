@@ -1,16 +1,16 @@
 {
   "pipeline": "client-acquisition",
-  "ts": "2026-12-31T14:34:14Z",
-  "count": 37,
+  "ts": "2027-01-01T13:52:00Z",
+  "count": 31,
   "leads": [
     {
-      "label": "HEALTH POINT CLINIC - DR. NISHA KAPOOR",
-      "source": "osm",
+      "label": "Jaipur Advance Multispeciality Clinic",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+918107894582",
+      "whatsapp": "+918107894582",
       "website": "",
       "channels": {
         "email": false,
@@ -20,77 +20,13 @@
       }
     },
     {
-      "label": "Healing Bones Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Devendra Vartak",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9552566477",
-      "whatsapp": "+91-9552566477",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "New Horizons Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Aadhya Orthopaedic and Physiotherapy Care",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr Priyamvada Shah",
-      "source": "osm",
+      "label": "PRATAP NAGAR MULTISPECIALITY CLINIC",
+      "source": "tapline",
       "niche": "medical",
       "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-8975065252",
-      "whatsapp": "+91-8975065252",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+919680000263",
+      "whatsapp": "+919680000263",
       "website": "",
       "channels": {
         "email": false,
@@ -100,13 +36,13 @@
       }
     },
     {
-      "label": "The Spine Clinic",
-      "source": "osm",
+      "label": "Monu Multispeciality Clinic- Best Doctors OPD",
+      "source": "tapline",
       "niche": "medical",
       "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9422552350",
-      "whatsapp": "+91-9422552350",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91 9829381203",
+      "whatsapp": "+91 9829381203",
       "website": "",
       "channels": {
         "email": false,
@@ -116,29 +52,13 @@
       }
     },
     {
-      "label": "Happy Dent",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Sahu's Dental & Orthodontic Care",
-      "source": "osm",
+      "label": "Dr Mangal's Multi-speciality Centre",
+      "source": "tapline",
       "niche": "dental",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-8087726279",
-      "whatsapp": "+91-8087726279",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91 9799984888",
+      "whatsapp": "+91 9799984888",
       "website": "",
       "channels": {
         "email": false,
@@ -148,13 +68,13 @@
       }
     },
     {
-      "label": "HRIDAYASTH HEART CLINIC",
-      "source": "osm",
+      "label": "MD Multispeciality clinic",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+91 7737741578",
+      "whatsapp": "+91 7737741578",
       "website": "",
       "channels": {
         "email": false,
@@ -164,13 +84,29 @@
       }
     },
     {
-      "label": "Dr. Qaedjohar Dhariwal",
-      "source": "osm",
+      "label": "R N Multispeciality hospital",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 8,
+      "city": "Jaipur, Rajasthan",
+      "phone": "141 239 0320",
+      "whatsapp": "141 239 0320",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Manipal Hospital",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+919116656540",
+      "whatsapp": "+919116656540",
       "website": "",
       "channels": {
         "email": false,
@@ -180,13 +116,13 @@
       }
     },
     {
-      "label": "TEETHZ TANTRAS™",
-      "source": "osm",
+      "label": "Kutumb Care MULTISPECIALITY Hospital",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+918769541397",
+      "whatsapp": "+918769541397",
       "website": "",
       "channels": {
         "email": false,
@@ -196,13 +132,13 @@
       }
     },
     {
-      "label": "Dr. Mandar Dhamangaonkar",
-      "source": "osm",
+      "label": "Medihub Multispeciality Clinic",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9890939911",
-      "whatsapp": "+91-9890939911",
+      "city": "Jaipur, Rajasthan",
+      "phone": "70141 68348",
+      "whatsapp": "70141 68348",
       "website": "",
       "channels": {
         "email": false,
@@ -212,29 +148,13 @@
       }
     },
     {
-      "label": "Vardhaman Eye Care",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "THE DENTAL STUDIO",
-      "source": "osm",
+      "label": "SRG Multi-Specialty Hospital, Jaipur",
+      "source": "tapline",
       "niche": "dental",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "score": 7,
+      "city": "Jaipur, Rajasthan",
+      "phone": "+919730066234",
+      "whatsapp": "+919730066234",
       "website": "",
       "channels": {
         "email": false,
@@ -244,29 +164,13 @@
       }
     },
     {
-      "label": "THE SPECIALITY DENTAL CLINIC",
-      "source": "osm",
-      "niche": "dental",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Medinova Clinics",
-      "source": "osm",
+      "label": "Divisha Multispeciality Clinic By Dr R.L Chopra",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+917976663641",
+      "whatsapp": "+917976663641",
       "website": "",
       "channels": {
         "email": false,
@@ -276,29 +180,13 @@
       }
     },
     {
-      "label": "PRECISION DENTAL CARE",
-      "source": "osm",
-      "niche": "dental",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Grace Skin & Hair Transplant Center",
-      "source": "osm",
+      "label": "Dr. Ayush Multispeciality Clinic",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+918955547847",
+      "whatsapp": "+918955547847",
       "website": "",
       "channels": {
         "email": false,
@@ -308,13 +196,13 @@
       }
     },
     {
-      "label": "Physiotherapy Center Pune",
-      "source": "osm",
+      "label": "SRK ( Shri Rama Krishna ) Superspeciality Hospital",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "9887711224",
+      "whatsapp": "9887711224",
       "website": "",
       "channels": {
         "email": false,
@@ -324,13 +212,13 @@
       }
     },
     {
-      "label": "Morya clinic (Dr. Abhijit Baheti Hemato-Oncologist)",
-      "source": "osm",
+      "label": "Multi-specialty",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Jaipur, Rajasthan",
+      "phone": "+911412450837",
+      "whatsapp": "+911412450837",
       "website": "",
       "channels": {
         "email": false,
@@ -340,109 +228,13 @@
       }
     },
     {
-      "label": "Partly cloudy Dr. Sanjay Patil | Spine Surgeon",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9172207171",
-      "whatsapp": "+91-9172207171",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "dr kanchankumar Bhagyawant",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr.Pravin Survashe's",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9156738782",
-      "whatsapp": "+91-9156738782",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Pramod Bhilare Orthopaedic Spine Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Shreyas Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9607017177",
-      "whatsapp": "+91-9607017177",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Apollo Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9769617920",
-      "whatsapp": "+91-9769617920",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Hriday Siddhee Heart and Skin Superspeciality clinic",
-      "source": "osm",
+      "label": "Svastham Clinic | Multi Speciality Clinic in Greater Kailash Delhi | Best Physiotherapy Clinic in Greater Kailash",
+      "source": "tapline",
       "niche": "dental",
       "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91 87883 67080",
-      "whatsapp": "+91 87883 67080",
+      "city": "Delhi, Delhi",
+      "phone": "+919310795603",
+      "whatsapp": "+919310795603",
       "website": "",
       "channels": {
         "email": false,
@@ -452,13 +244,13 @@
       }
     },
     {
-      "label": "Surya Dignostic and Speciality Clinic",
-      "source": "osm",
+      "label": "SEHAT MULTISPECIALITY CLINIC DR.AMAN SETIYA",
+      "source": "tapline",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
+      "city": "Delhi, Delhi",
+      "phone": "+918770612938",
+      "whatsapp": "+918770612938",
       "website": "",
       "channels": {
         "email": false,
@@ -468,13 +260,221 @@
       }
     },
     {
-      "label": "Tapadiya's Dental Casa",
+      "label": "Womens Clinic & Multispeciality Clinic - Clinic in South Delhi",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+911147009619",
+      "whatsapp": "+911147009619",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "CITY MULTISPECIALITY CLINIC",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+919310971758",
+      "whatsapp": "+919310971758",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Avi Dental and Multispeciality Clinic",
+      "source": "tapline",
+      "niche": "dental",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "98994 56720",
+      "whatsapp": "98994 56720",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Healing Hands Multispeciality Clinic",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 6,
+      "city": "Delhi, Delhi",
+      "phone": "+91 84489 60011",
+      "whatsapp": "+91 84489 60011",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "KALPATARU MULTISPECIALITY CLINIC",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+918920296944",
+      "whatsapp": "+918920296944",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sethi's Multispeciality Clinic",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "011-45655444",
+      "whatsapp": "011-45655444",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Kvach Multispeciality Clinic",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+919667576216",
+      "whatsapp": "+919667576216",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Sarvodaya Medicentre, Greater Kailash – Multispeciality Clinic",
+      "source": "tapline",
+      "niche": "dental",
+      "score": 6,
+      "city": "Delhi, Delhi",
+      "phone": "9654511414",
+      "whatsapp": "9654511414",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "BLK-Max Super Speciality Hospital Delhi",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+911130403040",
+      "whatsapp": "+911130403040",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "DELHI MULTI SPECIALITY HOSPITAL",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+919999789099",
+      "whatsapp": "+919999789099",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Aadhya9 Multi-speciality Hospital",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 8,
+      "city": "Delhi, Delhi",
+      "phone": "011-40402424",
+      "whatsapp": "011-40402424",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Max Multi Speciality Centre",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+911146097200",
+      "whatsapp": "+911146097200",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Delhi Multi Speciality Clinic",
+      "source": "tapline",
+      "niche": "medical",
+      "score": 5,
+      "city": "Delhi, Delhi",
+      "phone": "+917011846534",
+      "whatsapp": "+917011846534",
+      "website": "",
+      "channels": {
+        "email": false,
+        "linkedin": false,
+        "whatsapp": false,
+        "instagram": false
+      }
+    },
+    {
+      "label": "Smile Dental Clinic",
       "source": "osm",
       "niche": "dental",
       "score": 6,
       "city": "Pune, Maharashtra",
-      "phone": "020-29522222",
-      "whatsapp": "020-29522222",
+      "phone": "7447471901",
+      "whatsapp": "7447471901",
       "website": "",
       "channels": {
         "email": false,
@@ -484,109 +484,13 @@
       }
     },
     {
-      "label": "Dr. Rajesh Badani",
+      "label": "Madhan homoeo clinic",
       "source": "osm",
       "niche": "medical",
       "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Ishaan Orthopedic Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Oasis Orthopaedic & Sonography Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "165272 7416",
-      "whatsapp": "165272 7416",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr.Sampat Dumbre Patil, orthopaedic surgeon",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Hridan Speciality Clinic",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "",
-      "whatsapp": "",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Jagdish Dhake",
-      "source": "osm",
-      "niche": "medical",
-      "score": 6,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-9022109518",
-      "whatsapp": "+91-9022109518",
-      "website": "",
-      "channels": {
-        "email": false,
-        "linkedin": false,
-        "whatsapp": false,
-        "instagram": false
-      }
-    },
-    {
-      "label": "Dr. Hasmukh Gujar",
-      "source": "osm",
-      "niche": "medical",
-      "score": 5,
-      "city": "Pune, Maharashtra",
-      "phone": "+91-8806421101",
-      "whatsapp": "+91-8806421101",
+      "city": "Chennai, Tamil Nadu",
+      "phone": "04422453333",
+      "whatsapp": "04422453333",
       "website": "",
       "channels": {
         "email": false,

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T14:34:19.084780+00:00",
+  "generated_at": "2027-01-01T13:52:04.874712+00:00",
   "min_score": 7,
   "target": 20,
   "count": 20,
   "skipped": {
-    "no_handle": 1066,
-    "below_a_tier": 58
+    "no_handle": 1089,
+    "below_a_tier": 66
   },
   "cities": [
     "unknown"
@@ -19,6 +19,24 @@
       "niche": "medical",
       "score": 9,
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists opening hours of 9am to 7pm.\ni built a thing that picks up the clinic phone when no one can + books the appointment\n\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "aadhya9-multi-speciality-hospital",
+      "company_name": "Aadhya9 Multi-speciality Hospital",
+      "handle": "aadhya9_hospital",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\ni noticed service businesses in delhi often miss after hours calls\ni built a thing that picks up the phone when no one can + books the appointment"
+    },
+    {
+      "slug": "ck-birla-hospital-delhi",
+      "company_name": "CK Birla Hospital, Delhi",
+      "handle": "ckbirlahospital",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm shaurya from dps rkp. doing a school project.\nyou run a service business in delhi.\ni built a thing that picks up the phone when no one can + books the slot.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
       "slug": "cloudnine",
@@ -66,6 +84,15 @@
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\ni saw your clinic is in mumbai, which is cool\ni built a thing that picks up the clinic phone when no one can + books the appointment\n can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
+      "slug": "eternal-multispeciality-hospital",
+      "company_name": "Eternal Multispeciality Hospital",
+      "handle": "eternalhospital",
+      "city": "unknown",
+      "niche": "dental",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya at DPS RKP doing a school project\nyour clinic is in Jaipur right\ni built a thing that picks up the phone when no one can and books the slot.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
       "slug": "eyemantra-hospital",
       "company_name": "EyeMantra Hospital",
       "handle": "eyemantra_hospital",
@@ -102,6 +129,15 @@
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\ni'm looking at service businesses in Jaipur, Rajasthan for it\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
+      "slug": "mediserve",
+      "company_name": "MediServe",
+      "handle": "mediserveclinic",
+      "city": "unknown",
+      "niche": "medical",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP doing a school project\nfound your clinic in Noida\ni built a thing that picks up the phone when no one can and books the appointment\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
       "slug": "medivision-eye-care-centre",
       "company_name": "MediVision Eye Care Centre",
       "handle": "medivisioneyecarecentre",
@@ -109,6 +145,15 @@
       "niche": "medical",
       "score": 8,
       "instagram_msg": "hey, i'm shaurya, i'm at dps rkp and doing a school project\nnoticed eye clinics in hyderabad, telangana miss late calls\ni built a thing that picks up the phone when no one can + books the slot\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "multispeciality-clinic-best-gynec-gastro-and-surgery-clinic",
+      "company_name": "Multispeciality clinic -Best gynec, gastro and surgery clinic",
+      "handle": "theclinics_official",
+      "city": "unknown",
+      "niche": "dental",
+      "score": 8,
+      "instagram_msg": "hey, im Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists opening hours of 9am to 9pm.\ni built a thing that picks up the phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
       "slug": "naavya-eye-care",
@@ -129,67 +174,22 @@
       "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Bangalore, Karnataka miss calls\ni built a thing that picks up the clinic phone when no one can + books the appointment\n can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     },
     {
-      "slug": "saatvik-netralaya-eye-hospital-in-jaipur",
-      "company_name": "Saatvik Netralaya - Eye Hospital in Jaipur",
-      "handle": "saatviknetralayae",
+      "slug": "nivik-neuro-trauma-multispeciality-hospital",
+      "company_name": "Nivik Neuro Trauma & Multispeciality Hospital",
+      "handle": "nivikhospital",
+      "city": "unknown",
+      "niche": "dental",
+      "score": 8,
+      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists opening hours of 9am to 7pm.\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+    },
+    {
+      "slug": "r-n-multispeciality-hospital",
+      "company_name": "R N Multispeciality hospital",
+      "handle": "drchitrasoni",
       "city": "unknown",
       "niche": "medical",
       "score": 8,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Jaipur, Rajasthan miss calls at night\ni built a thing that picks up the phone and books the appointment\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
-    },
-    {
-      "slug": "swarup-eye-centre",
-      "company_name": "Swarup Eye Centre",
-      "handle": "swarup_eye_centre",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 8,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\n\nYour website lists opening hours of 9am to 7pm.\n\ni built a thing that picks up the phone when no one can and books the appointment.\n\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
-    },
-    {
-      "slug": "the-sight-avenue-dr-suraj-munjal",
-      "company_name": "The Sight Avenue - Dr Suraj Munjal",
-      "handle": "thesightavenueeyehospital",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 8,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project. i built a thing that picks up the phone when no one can + books the appointment. can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries\n\nYour website lists opening hours of 9am to 7pm."
-    },
-    {
-      "slug": "vijaya-eye-clinic-super-speciality-eye-hospital-lasik-glaucoma-retina-cornea-specialist-in-vijayanagar-bangalore",
-      "company_name": "Vijaya Eye Clinic Super Speciality Eye Hospital | Lasik, Glaucoma, Retina, Cornea Specialist In Vijayanagar, Bangalore",
-      "handle": "vijayaeyeclinic",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 8,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in bangalore often miss calls\ni built a thing that picks up the clinic phone when no one can + books the appointment.\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
-    },
-    {
-      "slug": "win-vision-eye-hospitals",
-      "company_name": "Win Vision Eye Hospitals",
-      "handle": "winvisioneyehospitals",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 8,
-      "instagram_msg": "hey i'm shaurya, at dps rkp doing a school project\nservice businesses in hyderabad often miss late calls\ni built a thing that picks up the phone when no one can + books the appointment\ni need a real clinic to test it on for my project. can i set it up for yours this week? free. if not no worries"
-    },
-    {
-      "slug": "24byme-diabetes-treatment-clinic",
-      "company_name": "24byMe Diabetes Treatment Clinic",
-      "handle": "24byme",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 7,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nyou run a service business in Mumbai\ni built a thing that picks up the clinic phone when no one can + books the appointment\n can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
-    },
-    {
-      "slug": "anand-hospital-eye-centre",
-      "company_name": "Anand Hospital & Eye Centre",
-      "handle": "drsonugoel",
-      "city": "unknown",
-      "niche": "medical",
-      "score": 7,
-      "instagram_msg": "hey, i'm Shaurya, i'm at DPS RKP and i'm doing a school project\nservice businesses in Jaipur miss calls after hours\ni built a thing that picks up the clinic phone when no one can + books the appointment\n can i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
+      "instagram_msg": "hey, i'm shaurya at dps rkp doing a school project 🎓\nservice business businesses in jaipur miss calls after hours\ni built a thing that picks up the phone when no one can + books the slot\ncan i set it up for ur clinic this week? free, need a real clinic for my project. if not no worries"
     }
   ]
 }
